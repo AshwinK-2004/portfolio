@@ -26,13 +26,13 @@ const principles = [
 
 export function About() {
   return (
-    <section id="about" className="py-20 px-4 max-w-4xl mx-auto">
+    <section id="about" aria-labelledby="about-heading" className="py-20 px-4 max-w-4xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12">
         <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
           Background & Philosophy
         </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
+        <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
           Behind the Code
         </h2>
       </div>

@@ -33,12 +33,12 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 max-w-4xl mx-auto">
+    <section id="contact" aria-labelledby="contact-heading" className="py-20 px-4 max-w-4xl mx-auto">
       <div className="text-center mb-12">
         <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
           Get in Touch
         </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
+        <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
           Let&apos;s Build Something Resilient
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-lg mx-auto">
@@ -59,7 +59,8 @@ export function Contact() {
             </p>
             <button
               onClick={handleCopyEmail}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors shadow-sm"
+              aria-label={copied ? "Email address copied to clipboard" : "Copy email address"}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
             >
               {copied ? (
                 <>
@@ -90,7 +91,8 @@ export function Contact() {
               href={siteConfig.calendarUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-colors shadow-sm shadow-emerald-500/20"
+              aria-label="Open calendar to schedule video consultation"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-600 text-white transition-colors shadow-sm shadow-emerald-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
             >
               <span>Open Calendar</span>
               <Sparkles className="w-3.5 h-3.5" />
@@ -159,7 +161,8 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={formState === 'submitting'}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white transition-all shadow-md shadow-emerald-500/20 hover:scale-[1.01] active:scale-[0.99]"
+                aria-live="polite"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white transition-all shadow-md shadow-emerald-500/20 hover:scale-[1.01] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               >
                 {formState === 'submitting' ? (
                   <span>Transmitting...</span>

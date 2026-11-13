@@ -9,12 +9,12 @@ import { ExternalLink, Github, TrendingUp } from 'lucide-react';
 
 export function Projects() {
   return (
-    <section id="projects" className="py-20 px-4 max-w-4xl mx-auto">
+    <section id="projects" aria-labelledby="projects-heading" className="py-20 px-4 max-w-4xl mx-auto">
       <div className="text-center mb-12">
         <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
           Featured Work
         </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
+        <h2 id="projects-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
           Systems & Applications
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-lg mx-auto">
@@ -81,7 +81,8 @@ export function Projects() {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+                      aria-label={`View live demo of ${project.title}`}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
                     >
                       <span>Live Demo</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -93,8 +94,8 @@ export function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-                      aria-label={`Source code for ${project.title}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
+                      aria-label={`View source code for ${project.title}`}
                     >
                       <Github className="w-4 h-4" />
                       <span>Source</span>

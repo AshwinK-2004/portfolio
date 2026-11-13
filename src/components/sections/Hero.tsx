@@ -14,7 +14,7 @@ const iconMap: Record<string, React.ReactNode> = {
 
 export function Hero() {
   return (
-    <section className="relative min-h-[90vh] flex flex-col justify-center items-center text-center pt-28 pb-16 px-4 max-w-4xl mx-auto">
+    <section id="hero" aria-label="Introduction and Overview" className="relative min-h-[90vh] flex flex-col justify-center items-center text-center pt-28 pb-16 px-4 max-w-4xl mx-auto">
       {/* Background ambient glow circles */}
       <div
         aria-hidden="true"
@@ -86,14 +86,14 @@ export function Hero() {
       >
         <a
           href="#projects"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
         >
           <span>Explore Work</span>
           <ArrowDown className="w-4 h-4" />
         </a>
         <a
           href="#contact"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700/80 transition-all hover:scale-[1.02] active:scale-[0.98]"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700/80 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
         >
           <span>Get in Touch</span>
         </a>
@@ -113,7 +113,7 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={social.label}
-            className="p-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800/70 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-emerald-500 dark:hover:text-emerald-400 border border-zinc-200 dark:border-zinc-700/60 transition-all hover:-translate-y-0.5"
+            className="p-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800/70 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-emerald-500 dark:hover:text-emerald-400 border border-zinc-200 dark:border-zinc-700/60 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
           >
             {iconMap[social.icon] || <Sparkles className="w-4 h-4" />}
           </a>

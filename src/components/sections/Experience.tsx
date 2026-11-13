@@ -17,12 +17,12 @@ export function Experience() {
   const filterTabs: Array<'All' | 'Work' | 'Education' | 'Community'> = ['All', 'Work', 'Education', 'Community'];
 
   return (
-    <section id="experience" className="py-20 px-4 max-w-4xl mx-auto">
+    <section id="experience" aria-labelledby="experience-heading" className="py-20 px-4 max-w-4xl mx-auto">
       <div className="text-center mb-10">
         <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
           Career & Education
         </span>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
+        <h2 id="experience-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
           Milestones & Experience
         </h2>
         <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-lg mx-auto">
@@ -31,12 +31,14 @@ export function Experience() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex justify-center gap-2 mb-12">
+      <div role="tablist" aria-label="Experience filters" className="flex justify-center gap-2 mb-12">
         {filterTabs.map((tab) => (
           <button
             key={tab}
+            role="tab"
+            aria-selected={activeFilter === tab}
             onClick={() => setActiveFilter(tab)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
               activeFilter === tab
                 ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-sm'
                 : 'text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 hover:bg-zinc-200 dark:hover:bg-zinc-700/60'
