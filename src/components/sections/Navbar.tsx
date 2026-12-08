@@ -3,11 +3,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { Menu, X, ArrowUpRight, Calendar } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Check, Mail } from 'lucide-react';
 import { siteConfig } from '@/data/portfolioData';
 
 const navItems = [
   { label: 'Projects', href: '#projects' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
   { label: 'Connect', href: '#contact' },
@@ -16,6 +17,7 @@ const navItems = [
 export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [copiedCta, setCopiedCta] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -67,6 +69,19 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
+  const handleGetInTouch = async () => {
+    setMenuOpen(false);
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopiedCta(true);
+      setTimeout(() => setCopiedCta(false), 2600);
+    } catch {
+      // Fallback safely to scrolling even if clipboard access is unavailable
+    }
+    const contactEl = document.getElementById('contact');
+    contactEl?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <header
       ref={headerRef}
@@ -82,9 +97,9 @@ export function Navbar() {
 
       <nav
         aria-label="Primary Navigation"
-        className="glass-pill pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-4 sm:px-3"
+        className="glass-pill pointer-events-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3"
       >
-        {/* Left: Compact menu trigger + circular avatar placeholder */}
+        {/* Left: Compact menu trigger + AK geometric monogram avatar */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -100,10 +115,13 @@ export function Navbar() {
           <a
             href="#hero"
             aria-label={`${siteConfig.name} — Back to top`}
-            className="group flex items-center gap-2 rounded-full pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+            className="group relative flex items-center rounded-full p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950 text-xs font-bold tracking-tight text-white ring-2 ring-[#059669]/25 transition-transform duration-200 group-hover:scale-105 dark:bg-zinc-100 dark:text-zinc-950">
-              {siteConfig.initials}
+            {/* Ready to swap with public/images/portrait.png later */}
+            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#059669] via-emerald-600 to-[#d97706] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <span className="flex h-full w-full items-center justify-center rounded-full bg-zinc-950 font-mono text-[11px] font-bold tracking-tight text-white dark:bg-zinc-900">
+                {siteConfig.initials}
+              </span>
             </span>
           </a>
         </div>
@@ -117,7 +135,7 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
+                className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
                   isActive
                     ? 'text-zinc-950 dark:text-white'
                     : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
@@ -136,17 +154,28 @@ export function Navbar() {
           })}
         </div>
 
-        {/* Right: Theme Toggle + High-contrast Pill CTA */}
+        {/* Right: Theme Toggle + High-contrast Get in touch CTA (scrolls to #contact & copies email) */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
 
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={handleGetInTouch}
+            aria-live="polite"
             className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:text-sm"
           >
-            <span>Book a call</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            {copiedCta ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-[#047857]" aria-hidden="true" />
+                <span>Email copied!</span>
+              </>
+            ) : (
+              <>
+                <span>Get in touch</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </>
+            )}
+          </button>
         </div>
       </nav>
 
@@ -169,7 +198,7 @@ export function Navbar() {
                   Navigate
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  {siteConfig.name} • {siteConfig.location}
+                  {siteConfig.name} • Colombo, LK
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#059669]/10 px-2.5 py-1 text-[11px] font-medium text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300">
@@ -193,16 +222,14 @@ export function Navbar() {
             </div>
 
             <div className="mt-3 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
-              <a
-                href={siteConfig.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMenuOpen(false)}
+              <button
+                type="button"
+                onClick={handleGetInTouch}
                 className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
               >
-                <Calendar className="h-4 w-4" aria-hidden="true" />
-                <span>Schedule a 20-min call</span>
-              </a>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Get in touch &amp; copy email</span>
+              </button>
             </div>
           </motion.div>
         )}

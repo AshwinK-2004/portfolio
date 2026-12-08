@@ -7,17 +7,15 @@ import {
   Github,
   Linkedin,
   Mail,
-  Globe,
   ArrowUpRight,
   Sparkles,
-  UserRound,
+  Terminal,
 } from 'lucide-react';
 
 const iconMap: Record<string, React.ReactNode> = {
   github: <Github className="h-4 w-4" aria-hidden="true" />,
   linkedin: <Linkedin className="h-4 w-4" aria-hidden="true" />,
   mail: <Mail className="h-4 w-4" aria-hidden="true" />,
-  globe: <Globe className="h-4 w-4" aria-hidden="true" />,
 };
 
 export function Hero() {
@@ -39,15 +37,19 @@ export function Hero() {
             {siteConfig.greeting}
           </p>
 
-          <h1 className="mt-2 text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-zinc-950 dark:text-zinc-50 sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="mt-2 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-zinc-950 dark:text-zinc-50 sm:text-6xl lg:text-[4.25rem]">
             {siteConfig.name}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
+          <p className="mt-3 text-sm font-semibold tracking-tight text-zinc-800 dark:text-zinc-200 sm:text-base">
+            {siteConfig.title}
+          </p>
+
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
             {siteConfig.tagline}
           </p>
 
-          {/* Row of 4 circular glass social icon buttons */}
+          {/* Row of circular glass social icon buttons (GitHub, LinkedIn, Email) */}
           <div
             aria-label="Social links"
             className="mt-7 flex flex-wrap items-center gap-3"
@@ -64,7 +66,9 @@ export function Hero() {
                   title={social.platform}
                   className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-zinc-300 dark:hover:text-emerald-400 dark:focus-visible:ring-offset-zinc-950"
                 >
-                  {iconMap[social.icon] || <Sparkles className="h-4 w-4" aria-hidden="true" />}
+                  {iconMap[social.icon] || (
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </a>
               );
             })}
@@ -86,7 +90,10 @@ export function Hero() {
                   <span className="font-mono text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
                     {metric.value}
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-[#d97706]" aria-hidden="true" />
+                  <span
+                    className="h-2 w-2 rounded-full bg-[#d97706]"
+                    aria-hidden="true"
+                  />
                 </div>
                 <span className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {metric.label}
@@ -101,17 +108,17 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Large Rounded Portrait Frame + Edge Status Pills + Corner Action Badge */}
+        {/* Right Column: Geometric Developer Monogram Badge Frame + Edge Status Pills */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
           className="relative mx-auto w-full max-w-[410px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
-          {/* Portrait Frame */}
+          {/* Portrait / Developer Badge Frame (ready to swap in public/images/portrait.png later) */}
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215]">
             <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-br from-zinc-100 via-[#fafafa] to-emerald-50/70 dark:from-zinc-900 dark:via-[#141418] dark:to-emerald-950/30">
-              {/* Architectural subtle grid lines inside portrait placeholder */}
+              {/* Architectural subtle grid lines */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.04)_1px,transparent_1px)] bg-[size:28px_28px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
@@ -127,20 +134,45 @@ export function Hero() {
                 className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#d97706]/15 blur-2xl"
               />
 
-              {/* Clean Silhouette / Monogram Placeholder ready for real portrait */}
+              {/* Top technical coordinate bar */}
+              <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-zinc-400 dark:text-zinc-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <Terminal className="h-3 w-3 text-[#059669]" aria-hidden="true" />
+                  {siteConfig.handle}
+                </span>
+                <span>06.9271° N, 79.8612° E</span>
+              </div>
+
+              {/* Intentional Geometric Monogram Centerpiece (AK) */}
               <div className="relative z-10 flex flex-col items-center px-6 text-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border border-zinc-200/90 bg-white/90 shadow-sm dark:border-zinc-700/80 dark:bg-zinc-900/90">
-                  <UserRound
-                    className="h-11 w-11 text-zinc-400 dark:text-zinc-500"
-                    strokeWidth={1.5}
+                <div className="relative flex h-36 w-36 items-center justify-center">
+                  {/* Outer rotated geometric frame */}
+                  <div
                     aria-hidden="true"
+                    className="absolute inset-0 rotate-6 rounded-[2rem] border border-[#059669]/25 bg-[#059669]/[0.04] dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
                   />
+                  {/* Counter-rotated warm amber geometric frame */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-2 -rotate-6 rounded-[1.75rem] border border-[#d97706]/25 bg-[#d97706]/[0.04] dark:border-amber-500/25 dark:bg-amber-500/[0.05]"
+                  />
+                  {/* Core Monogram Medallion */}
+                  <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-zinc-200/90 bg-white/95 shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/95">
+                    <span className="text-4xl font-extrabold tracking-[-0.05em] text-zinc-950 dark:text-white">
+                      {siteConfig.initials}
+                    </span>
+                    <span className="mt-1 flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-4 font-mono text-xs font-medium tracking-wider text-zinc-500 dark:text-zinc-400">
-                  YOUR PORTRAIT FRAME
+
+                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
+                  AI • Full-Stack • Embedded
                 </p>
-                <p className="mt-1 font-handwriting text-xl text-[#059669] dark:text-emerald-400">
-                  Drop in your photo here
+                <p className="mt-1 font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
+                  SLIIT • Artificial Intelligence
                 </p>
               </div>
             </div>
@@ -160,10 +192,10 @@ export function Hero() {
             </a>
           </div>
 
-          {/* Stacked Mini-Status Pills along the left edge (cleanly positioned inside bounds on mobile, offset on sm+) */}
+          {/* Stacked Mini-Status Pills along the left edge */}
           <div
             aria-label="Quick profile highlights"
-            className="mt-3 flex flex-wrap gap-2 sm:absolute sm:-left-5 sm:top-8 sm:z-20 sm:mt-0 sm:flex-col sm:items-start"
+            className="mt-3 flex flex-wrap gap-2 sm:absolute sm:-left-5 sm:top-12 sm:z-20 sm:mt-0 sm:flex-col sm:items-start"
           >
             {siteConfig.heroStatusPills.map((pill, idx) => (
               <div

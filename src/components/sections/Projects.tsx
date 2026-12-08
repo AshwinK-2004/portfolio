@@ -150,7 +150,10 @@ export function Projects() {
                         {/* Bottom preview metric */}
                         {project.metrics ? (
                           <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-zinc-950/90 px-3 py-1 text-[11px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-950">
-                            <TrendingUp className="h-3 w-3 text-[#34d399] dark:text-[#059669]" aria-hidden="true" />
+                            <TrendingUp
+                              className="h-3 w-3 text-[#34d399] dark:text-[#059669]"
+                              aria-hidden="true"
+                            />
                             <span>{project.metrics}</span>
                           </div>
                         ) : (
@@ -189,7 +192,7 @@ export function Projects() {
                     </div>
                   </div>
 
-                  {/* Card Footer Links */}
+                  {/* Card Footer Links (hides Live Demo cleanly when no live URL exists) */}
                   <div className="mt-6 flex items-center justify-between border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
                     {project.demoUrl ? (
                       <a
@@ -203,7 +206,9 @@ export function Projects() {
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span />
+                      <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                        {project.category} • {project.year}
+                      </span>
                     )}
 
                     {project.githubUrl && (
@@ -212,10 +217,11 @@ export function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View GitHub repository for ${project.title}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-[#059669]/40 hover:bg-[#059669]/10 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>GitHub</span>
+                        <span>View on GitHub</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                     )}
                   </div>

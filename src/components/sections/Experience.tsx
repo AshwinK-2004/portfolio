@@ -12,7 +12,7 @@ import {
   MapPin,
   X,
   FileBadge2,
-  Briefcase,
+  Code2,
 } from 'lucide-react';
 
 export function Experience() {
@@ -69,7 +69,7 @@ export function Experience() {
                   </div>
                 </div>
 
-                {/* Degree Details + Horizontal Certificate/Achievement Preview Cards */}
+                {/* Degree Details + Optional Certificate/Achievement Preview Cards */}
                 <div className="lg:col-span-8">
                   <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-2xl">
                     {entry.degree}
@@ -86,7 +86,7 @@ export function Experience() {
                     ))}
                   </div>
 
-                  {/* Interactive Horizontal Certificate / Achievement Preview Cards */}
+                  {/* Cleanly hidden when credentials array is empty */}
                   {entry.credentials.length > 0 && (
                     <div className="mt-6">
                       <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
@@ -153,7 +153,7 @@ export function Experience() {
         </div>
       </section>
 
-      {/* WORK & COMMUNITY EXPERIENCE LEDGER */}
+      {/* ENGINEERING FOCUS & INDEPENDENT BUILDING LEDGER */}
       <section
         id="experience"
         aria-labelledby="experience-heading"
@@ -161,7 +161,7 @@ export function Experience() {
       >
         <div className="max-w-2xl">
           <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
-            Shipping in teams &amp; communities
+            Engineering focus &amp; independent building
           </p>
           <h2
             id="experience-heading"
@@ -177,7 +177,7 @@ export function Experience() {
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="flex items-start gap-4 lg:col-span-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-800 shadow-sm dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-200">
-                    <Briefcase className="h-5 w-5 text-[#059669]" aria-hidden="true" />
+                    <Code2 className="h-5 w-5 text-[#059669]" aria-hidden="true" />
                   </div>
                   <div>
                     <span className="font-mono text-xs font-medium text-[#059669] dark:text-emerald-400">
@@ -279,7 +279,6 @@ export function Experience() {
                 </button>
               </div>
 
-              {/* Preview Certificate Card Frame */}
               <div className="mt-5 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-900/60">
                 <p className="font-handwriting text-xl font-bold text-[#059669] dark:text-emerald-400">
                   Certificate Preview

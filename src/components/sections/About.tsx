@@ -10,47 +10,25 @@ import {
 import {
   Play,
   ArrowUpRight,
-  Layers,
+  BrainCircuit,
+  Server,
   Cpu,
-  Sparkles,
   X,
   CheckCircle2,
 } from 'lucide-react';
 
 const pillarIcons = [
-  <Layers key="layers" className="h-4 w-4" aria-hidden="true" />,
-  <Cpu key="cpu" className="h-4 w-4" aria-hidden="true" />,
-  <Sparkles key="sparkles" className="h-4 w-4" aria-hidden="true" />,
-];
-
-const reelChapters = [
-  {
-    id: 'arch',
-    time: '00:00',
-    title: 'Distributed Telemetry & API Architecture',
-    detail:
-      'End-to-end typed Next.js + Go telemetry service with zero-downtime canary rollouts and sub-50ms p95 latencies.',
-  },
-  {
-    id: 'ai',
-    time: '00:48',
-    title: 'Applied Vector Search & Citation Pipeline',
-    detail:
-      'Deterministic RAG pipeline combining semantic embeddings, re-ranking, and inline source verification.',
-  },
-  {
-    id: 'ui',
-    time: '01:35',
-    title: 'Tactile Editorial Motion & Accessibility',
-    detail:
-      'Hardware-accelerated motion values, zero-rerender hover surfaces, and WCAG 2.2 AA semantic landmarks.',
-  },
+  <BrainCircuit key="ai" className="h-4 w-4" aria-hidden="true" />,
+  <Server key="backend" className="h-4 w-4" aria-hidden="true" />,
+  <Cpu key="hardware" className="h-4 w-4" aria-hidden="true" />,
 ];
 
 export function About() {
   const [activePillarId, setActivePillarId] = useState(spotlightPillars[0].id);
   const [reelOpen, setReelOpen] = useState(false);
-  const [activeChapter, setActiveChapter] = useState(reelChapters[0].id);
+  const [activeChapter, setActiveChapter] = useState(
+    showcaseHighlight.chapters[0]?.id ?? ''
+  );
 
   const activePillar =
     spotlightPillars.find((p) => p.id === activePillarId) ?? spotlightPillars[0];
@@ -185,7 +163,7 @@ export function About() {
               </span>
             </div>
 
-            {/* Stats + Handle Pill */}
+            {/* Stats + Handle Pill (@AshwinK-2004 ↗) */}
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <a
                 href={showcaseHighlight.handleUrl}
@@ -212,12 +190,12 @@ export function About() {
             </div>
           </div>
 
-          {/* Right: Stylized Interactive Preview Card / Play-Reel Trigger */}
+          {/* Right: Stylized Interactive Architecture Walkthrough Trigger */}
           <div className="lg:col-span-6">
             <button
               type="button"
               onClick={() => setReelOpen(true)}
-              aria-label="Open interactive engineering reel preview"
+              aria-label="Open interactive engineering architecture overview"
               className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#059669] sm:p-6"
             >
               {/* Stylized Window Bar */}
@@ -248,16 +226,16 @@ export function About() {
                 </span>
 
                 <span className="mt-4 text-sm font-semibold text-white">
-                  Preview Build Walkthrough
+                  Inspect System Highlights
                 </span>
                 <span className="mt-0.5 text-xs text-emerald-100/85">
-                  Interactive 3-chapter architecture & UI reel
+                  Interactive overview of Backend, ML &amp; ESP32 builds
                 </span>
               </div>
 
               {/* Bottom Strip */}
               <div className="flex items-center justify-between border-t border-white/15 pt-3 text-xs text-emerald-50/90">
-                <span className="font-mono">YOUR_SHOWCASE_REEL.MP4</span>
+                <span className="font-mono">{showcaseHighlight.fileLabel}</span>
                 <span className="inline-flex items-center gap-1 font-semibold text-white">
                   Open <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
@@ -267,7 +245,7 @@ export function About() {
         </div>
       </div>
 
-      {/* Interactive Reel Preview Modal */}
+      {/* Interactive Architecture Preview Modal */}
       <AnimatePresence>
         {reelOpen && (
           <motion.div
@@ -291,19 +269,19 @@ export function About() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
-                    Interactive Walkthrough
+                    Architecture Breakdown
                   </p>
                   <h3
                     id="reel-modal-title"
                     className="text-xl font-extrabold text-zinc-950 dark:text-zinc-50"
                   >
-                    Engineering & Craft Highlights
+                    Selected System Highlights
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setReelOpen(false)}
-                  aria-label="Close walkthrough modal"
+                  aria-label="Close architecture overview modal"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                 >
                   <X className="h-4 w-4" />
@@ -311,7 +289,7 @@ export function About() {
               </div>
 
               <div className="mt-5 space-y-2.5">
-                {reelChapters.map((chapter) => {
+                {showcaseHighlight.chapters.map((chapter) => {
                   const selected = chapter.id === activeChapter;
                   return (
                     <button
@@ -329,7 +307,7 @@ export function About() {
                           {chapter.title}
                         </span>
                         <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-                          {chapter.time}
+                          {chapter.tag}
                         </span>
                       </div>
                       <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -341,9 +319,14 @@ export function About() {
               </div>
 
               <div className="mt-5 flex items-center justify-between border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                  Ready for your demo video or Loom embed
-                </span>
+                <a
+                  href={siteConfig.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-[#059669] dark:text-zinc-400 dark:hover:text-emerald-400"
+                >
+                  github.com/AshwinK-2004 ↗
+                </a>
                 <a
                   href="#projects"
                   onClick={() => setReelOpen(false)}

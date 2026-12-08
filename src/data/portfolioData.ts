@@ -10,294 +10,281 @@ import {
 } from "@/types/portfolio";
 
 export const siteConfig = {
-  name: "YOUR NAME",
-  initials: "YN",
-  handle: "@yourhandle",
-  handleUrl: "https://github.com/your-handle",
+  name: "Ashwin Ketheeswaran",
+  initials: "AK",
+  handle: "@AshwinK-2004",
+  handleUrl: "https://github.com/AshwinK-2004",
+  githubUrl: "https://github.com/AshwinK-2004",
+  linkedinUrl: "https://www.linkedin.com/in/ashwin-ketheeswaran-b33317208",
   greeting: "Hello, I'm",
-  title: "Systems & Full-Stack Builder",
-  headlineBanner: "SYSTEMS & FULL-STACK BUILDER",
+  title:
+    "AI & Full-Stack Software Developer | BSc (Hons) IT Undergraduate (AI Specialization)",
+  headlineBanner: "AI SYSTEMS & FULL-STACK BUILDER",
   editorialWordmark: "BUILD",
   tagline:
-    "Crafting resilient full-stack applications, applied AI pipelines, and tactile software interfaces designed to hold up at scale.",
-  bio: "I am a software engineer focused on building fast full-stack products, applied AI workflows, and thoughtful interfaces. Currently exploring low-latency systems, developer tooling, and hardware-software prototypes.",
-  location: "YOUR CITY, YOUR COUNTRY",
-  availability: "Open to Software Engineering Roles & Collaborations",
-  statusBadge: "Available for Work",
+    "AI & Full-Stack Software Developer pursuing a BSc (Hons) in IT (AI Specialization) at SLIIT — engineering ML pipelines, concurrency-safe backends, and embedded systems.",
+  bio: "Undergraduate pursuing a BSc (Hons) in Information Technology at SLIIT, specializing in Artificial Intelligence. Focused on machine learning pipelines, scalable backend engineering, full-stack web applications, and embedded hardware systems.",
+  location: "Colombo, Western Province, Sri Lanka",
+  availability: "Open to Software & AI Engineering Opportunities",
+  statusBadge: "Open to Opportunities",
   heroStatusPills: [
-    "Based in YOUR CITY",
-    "Full-Stack + AI Systems",
-    "Open to 2026 Roles",
+    "Colombo, Sri Lanka",
+    "BSc (Hons) IT (AI) • SLIIT",
+    "AI, Backend & Embedded",
   ],
-  email: "your.email@yourdomain.com",
-  calendarUrl: "https://cal.com/your-username",
-  portfolioUrl: "https://your-portfolio-domain.example",
-  resumeUrl: "/resume.pdf",
+  email: "ashwinkashwin11@gmail.com",
   dockMessage: "Let's build something impactful together",
-  dockBadge: "New",
+  dockBadge: "Connect",
 };
 
 export const socialLinks: SocialLink[] = [
   {
     platform: "GitHub",
-    url: "https://github.com/your-handle",
-    label: "Visit GitHub profile",
+    url: "https://github.com/AshwinK-2004",
+    label: "Visit Ashwin Ketheeswaran on GitHub",
     icon: "github",
   },
   {
     platform: "LinkedIn",
-    url: "https://linkedin.com/in/your-handle",
-    label: "Visit LinkedIn profile",
+    url: "https://www.linkedin.com/in/ashwin-ketheeswaran-b33317208",
+    label: "Connect with Ashwin Ketheeswaran on LinkedIn",
     icon: "linkedin",
   },
   {
     platform: "Email",
-    url: "mailto:your.email@yourdomain.com",
-    label: "Send an email",
+    url: "mailto:ashwinkashwin11@gmail.com",
+    label: "Email Ashwin Ketheeswaran",
     icon: "mail",
-  },
-  {
-    platform: "Portfolio",
-    url: "https://your-portfolio-domain.example",
-    label: "Visit live portfolio",
-    icon: "globe",
   },
 ];
 
 export const keyMetrics: Metric[] = [
   {
-    value: "10+",
-    label: "Projects & Systems Built",
-    description: "End-to-end apps, AI workflows, and prototypes",
+    value: "8+",
+    label: "Core Languages & Frameworks",
+    description: "Python, Java, TypeScript, C++, SQL, Next.js & React",
   },
   {
-    value: "15+",
-    label: "Core Technologies & Tools",
-    description: "TypeScript, Next.js, Python, Go, Cloud & Edge",
+    value: "4+",
+    label: "End-to-End Systems Built",
+    description: "Logistics backends, ML pipelines & ESP32 firmware",
   },
 ];
 
 export const spotlightPillars: PillarItem[] = [
   {
-    id: "pillar-systems",
-    title: "Resilient Architecture",
-    summary:
-      "Designing typed end-to-end APIs, streaming pipelines, and clean state models that stay fast under real load.",
-    tools: ["Next.js", "TypeScript", "Go", "PostgreSQL"],
-    highlightMetric: "Sub-50ms p95 API latency",
-  },
-  {
     id: "pillar-ai",
-    title: "Applied AI Engineering",
+    title: "Artificial Intelligence & ML",
     summary:
-      "Building practical retrieval, evaluation, and multimodal tools with transparent citations and deterministic guardrails.",
-    tools: ["Python", "FastAPI", "Vector DBs", "Eval Suites"],
-    highlightMetric: "3.2x faster retrieval throughput",
+      "Data preprocessing, predictive modeling, and applied AI workflows.",
+    tools: ["Python", "Scikit-Learn", "Pandas", "NumPy"],
+    highlightMetric: "Supervised ML Pipelines",
   },
   {
-    id: "pillar-craft",
-    title: "Tactile Interface Craft",
+    id: "pillar-backend",
+    title: "Backend & Full-Stack Engineering",
     summary:
-      "Pairing accessible semantic HTML with deliberate typography, crisp micro-interactions, and responsive precision.",
-    tools: ["React 19", "Tailwind CSS", "Framer Motion", "WCAG AA"],
-    highlightMetric: "Zero-rerender interactive surfaces",
+      "Type-safe web apps, REST APIs, relational schemas, and concurrency-safe transactions.",
+    tools: ["Next.js", "TypeScript", "Java", "MySQL", "REST APIs"],
+    highlightMetric: "Concurrency-Safe APIs",
+  },
+  {
+    id: "pillar-embedded",
+    title: "Embedded & Hardware Systems",
+    summary:
+      "Microcontroller firmware (ESP32 / Arduino) and real-time hardware-software integration.",
+    tools: ["C++", "ESP32", "Arduino", "Embedded I/O"],
+    highlightMetric: "Real-Time Firmware",
   },
 ];
 
 export const showcaseHighlight: ShowcaseHighlight = {
-  badge: "Featured Reel • 2026",
+  badge: "Engineering Focus • SLIIT AI",
   title: "Building through curiosity & code",
   description:
-    "A curated walkthrough of recent architecture diagrams, live interactive UI prototypes, and real-time telemetry dashboards.",
-  duration: "02:15 Interactive Overview",
-  handle: "@yourhandle",
-  handleUrl: "https://github.com/your-handle",
+    "Bridging supervised machine learning workflows, normalized relational backends, and real-time microcontroller firmware into dependable end-to-end systems.",
+  duration: "3 Engineering Domains",
+  fileLabel: "ASHWIN_ARCHITECTURE_NOTES.MD",
+  handle: "@AshwinK-2004",
+  handleUrl: "https://github.com/AshwinK-2004",
   stats: [
-    { label: "Deployments", value: "40+" },
-    { label: "Lighthouse", value: "99/100" },
-    { label: "Open Source", value: "12 Repos" },
+    { label: "Languages", value: "9" },
+    { label: "Systems Built", value: "4+" },
+    { label: "Track", value: "AI (Hons)" },
+  ],
+  chapters: [
+    {
+      id: "loadmate",
+      tag: "Backend",
+      title: "LoadMate Concurrency & Heuristic Matching",
+      detail:
+        "Combines heuristic vehicle scoring, rule-based dynamic pricing, and MySQL row-level locking with multilingual voice/text cargo ingestion.",
+    },
+    {
+      id: "ml-pipeline",
+      tag: "AI / ML",
+      title: "Purchasing Intention Classification Pipeline",
+      detail:
+        "Applies missing-value verification, np.log1p skewness transformations, and structured feature engineering across e-commerce session data.",
+    },
+    {
+      id: "esp32-sync",
+      tag: "Hardware",
+      title: "ESP32-D0WD-V3 Real-Time Bias Lighting",
+      detail:
+        "Streams live screen color zones from Prismatik over serial to custom C++ firmware driving addressable RGB LED strips.",
+    },
   ],
 };
 
+export const skillCategories: SkillCategory[] = [
+  {
+    category: "Languages",
+    icon: "code",
+    skills: [
+      { name: "Python", highlight: true },
+      { name: "Java", highlight: true },
+      { name: "TypeScript", highlight: true },
+      { name: "JavaScript" },
+      { name: "C++", highlight: true },
+      { name: "C#" },
+      { name: "SQL", highlight: true },
+      { name: "PHP" },
+      { name: "R" },
+    ],
+  },
+  {
+    category: "Web & Backend",
+    icon: "server",
+    skills: [
+      { name: "Next.js", highlight: true },
+      { name: "React", highlight: true },
+      { name: "Node.js" },
+      { name: "Tailwind CSS" },
+      { name: "MySQL", highlight: true },
+      { name: "REST APIs", highlight: true },
+      { name: "Git" },
+    ],
+  },
+  {
+    category: "AI, Data & Hardware",
+    icon: "cpu",
+    skills: [
+      { name: "Machine Learning", highlight: true },
+      { name: "Data Structures & OOP", highlight: true },
+      { name: "Data Analysis" },
+      { name: "ESP32 / Arduino", highlight: true },
+    ],
+  },
+];
+
 export const projects: Project[] = [
   {
-    id: "proj-1",
-    title: "YOUR PROJECT ONE — Cloud Telemetry Engine",
+    id: "proj-loadmate",
+    title: "LoadMate — Agricultural Cargo-Matching Backend",
     category: "Full-Stack",
     description:
-      "Distributed infrastructure dashboard featuring real-time WebSocket logs, automated canary rollout controls, and instant rollback triggers.",
-    tags: ["Next.js", "TypeScript", "Go", "Docker", "PostgreSQL"],
-    role: "Lead Builder",
-    year: "2026",
-    demoUrl: "https://demo.your-project-one.example",
-    githubUrl: "https://github.com/your-handle/cloud-telemetry-engine",
+      "Backend logistics and load-matching engine featuring heuristic vehicle scoring, rule-based dynamic pricing, concurrency-safe MySQL row-level locking, and multilingual voice/text ingestion.",
+    tags: ["Python", "MySQL", "REST APIs", "Heuristic Scoring"],
+    role: "Backend & Systems Developer",
+    year: "2025",
+    githubUrl: "https://github.com/AshwinK-2004",
     featured: true,
-    metrics: "45% faster incident recovery",
-    previewLabel: "LIVE TELEMETRY MATRIX",
+    metrics: "MySQL row-level concurrency locking",
+    previewLabel: "CARGO-MATCHING ENGINE",
     previewAccent: "emerald",
   },
   {
-    id: "proj-2",
-    title: "YOUR PROJECT TWO — Vector Knowledge Studio",
-    category: "AI / ML",
-    description:
-      "Hybrid retrieval-augmented workspace indexing technical documentation with semantic re-ranking, inline source verification, and latency telemetry.",
-    tags: ["Python", "FastAPI", "Qdrant", "React 19", "Tailwind"],
-    role: "AI & Frontend Engineer",
-    year: "2025",
-    demoUrl: "https://demo.your-project-two.example",
-    githubUrl: "https://github.com/your-handle/vector-knowledge-studio",
-    featured: true,
-    metrics: "3.2x faster semantic query speed",
-    previewLabel: "RETRIEVAL PIPELINE",
-    previewAccent: "amber",
-  },
-  {
-    id: "proj-3",
-    title: "YOUR PROJECT THREE — Collaborative Spec Canvas",
+    id: "proj-autospare",
+    title: "Auto Spare Pro — Spare-Parts Management System",
     category: "Full-Stack",
     description:
-      "Multiplayer architecture whiteboard backed by CRDT synchronization, keyboard-first shortcuts, and instant SVG/Markdown spec exports.",
-    tags: ["TypeScript", "Yjs CRDT", "WebSockets", "Canvas API", "Next.js"],
+      "End-to-end vehicle spare-parts inventory and order management platform backed by normalized EER database architecture and structured multi-module CRUD workflows.",
+    tags: ["Java", "SQL", "MySQL", "OOP", "System Design"],
     role: "Full-Stack Developer",
     year: "2025",
-    demoUrl: "https://demo.your-project-three.example",
-    githubUrl: "https://github.com/your-handle/collaborative-spec-canvas",
-    featured: false,
-    metrics: "Sub-15ms peer sync latency",
-    previewLabel: "MULTIPLAYER CRDT BOARD",
+    githubUrl: "https://github.com/AshwinK-2004",
+    featured: true,
+    metrics: "Normalized EER relational architecture",
+    previewLabel: "INVENTORY & EER PLATFORM",
     previewAccent: "zinc",
   },
   {
-    id: "proj-4",
-    title: "YOUR PROJECT FOUR — Edge Sensor Node Hub",
+    id: "proj-shoppers-ml",
+    title: "Online Shoppers Purchasing Intention ML",
+    category: "AI / ML",
+    description:
+      "Supervised machine learning classification pipeline featuring missing-value verification, np.log1p skewness transformations, feature engineering, and model evaluation.",
+    tags: ["Python", "Scikit-Learn", "Pandas", "NumPy"],
+    role: "AI & ML Developer",
+    year: "2025",
+    githubUrl: "https://github.com/AshwinK-2004",
+    featured: true,
+    metrics: "np.log1p skewness & feature pipeline",
+    previewLabel: "ML CLASSIFICATION PIPELINE",
+    previewAccent: "amber",
+  },
+  {
+    id: "proj-esp32-ambient",
+    title: "ESP32 Ambient Monitor Backlighting",
     category: "Hardware",
     description:
-      "Low-power microcontroller telemetry bridge streaming environmental sensor readings over MQTT to a live diagnostic companion web app.",
-    tags: ["C++ / ESP32", "MQTT", "Node.js", "TypeScript", "WebSerial"],
-    role: "Embedded & Web Builder",
+      "Real-time screen-synchronized bias lighting system powered by an ESP32-D0WD-V3 microcontroller, addressable RGB LEDs, custom C++ firmware, and Prismatik integration.",
+    tags: ["C++", "ESP32", "Arduino", "Embedded Systems"],
+    role: "Embedded Systems Builder",
     year: "2024",
-    demoUrl: "https://demo.your-project-four.example",
-    githubUrl: "https://github.com/your-handle/edge-sensor-hub",
+    githubUrl: "https://github.com/AshwinK-2004",
     featured: false,
-    metrics: "24/7 continuous telemetry uptime",
-    previewLabel: "EMBEDDED TELEMETRY BRIDGE",
+    metrics: "Real-time Prismatik RGB sync",
+    previewLabel: "ESP32-D0WD-V3 FIRMWARE",
     previewAccent: "emerald",
   },
 ];
 
 export const educationLedger: EducationEntry[] = [
   {
-    id: "edu-1",
-    initials: "YU",
-    degree: "YOUR DEGREE — B.S. in Computer Science & Engineering",
-    institution: "YOUR UNIVERSITY NAME",
-    location: "YOUR CITY, COUNTRY",
-    period: "Oct 2024 • Present",
+    id: "edu-sliit",
+    initials: "SL",
+    degree:
+      "BSc (Hons) in Information Technology — Specialization in Artificial Intelligence",
+    institution: "Sri Lanka Institute of Information Technology (SLIIT)",
+    location: "Colombo, Sri Lanka",
+    period: "Oct 2025 – Oct 2029",
     description:
-      "Focusing on distributed systems, machine learning foundations, compilers, and human-computer interaction while leading student engineering workshops.",
-    highlights: ["Distributed Systems", "Applied ML", "Systems Architecture"],
-    credentials: [
-      {
-        id: "cred-1",
-        title: "YOUR ACHIEVEMENT — Dean's Engineering Honors",
-        issuer: "YOUR UNIVERSITY",
-        date: "May 2025",
-        credentialId: "HONOR-2025-014",
-        summary:
-          "Awarded for top academic standing across core systems engineering, algorithms, and software architecture coursework.",
-        verifyUrl: "https://verify.your-credential.example/honor-2025",
-        accent: "emerald",
-      },
-      {
-        id: "cred-2",
-        title: "YOUR CERTIFICATE — Cloud Architecture & DevOps",
-        issuer: "YOUR ISSUER ORG",
-        date: "Jan 2025",
-        credentialId: "CERT-CLOUD-892",
-        summary:
-          "Hands-on certification covering containerized deployments, zero-downtime CI/CD pipelines, and observability.",
-        verifyUrl: "https://verify.your-credential.example/cloud-892",
-        accent: "amber",
-      },
+      "Coursework and hands-on engineering across Object-Oriented Programming, Data Structures & Algorithms, Relational Database Systems, Artificial Intelligence, and Machine Learning.",
+    highlights: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Relational Database Systems",
     ],
-  },
-  {
-    id: "edu-2",
-    initials: "HS",
-    degree: "YOUR PREVIOUS PROGRAM — STEM & Computing Track",
-    institution: "YOUR ACADEMY / COLLEGE",
-    location: "YOUR CITY, COUNTRY",
-    period: "Aug 2021 • Jun 2024",
-    description:
-      "Completed advanced mathematics, physics, and introductory software engineering projects; captained the robotics and hackathon team.",
-    highlights: ["Algorithms", "Robotics Prototyping", "Hackathon Lead"],
-    credentials: [
-      {
-        id: "cred-3",
-        title: "YOUR AWARD — First Place National Hackathon",
-        issuer: "YOUR HACKATHON ORG",
-        date: "Nov 2023",
-        credentialId: "HACK-2023-WIN",
-        summary:
-          "Built a real-time accessibility companion app in 36 hours selected as overall winner among 120+ student teams.",
-        verifyUrl: "https://verify.your-credential.example/hack-2023",
-        accent: "emerald",
-      },
-    ],
+    credentials: [],
   },
 ];
 
 export const experienceTimeline: ExperienceItem[] = [
   {
-    id: "exp-1",
-    initials: "YC",
-    role: "YOUR ROLE — Software Engineering Intern / Builder",
-    companyOrInstitution: "YOUR COMPANY OR LAB",
-    location: "YOUR CITY / REMOTE",
-    period: "May 2025 • Present",
+    id: "exp-independent",
+    initials: "AK",
+    role: "Independent Software & AI Developer",
+    companyOrInstitution: "Project-Based Engineering & Systems Building",
+    location: "Colombo, Western Province, Sri Lanka",
+    period: "2024 – Present",
     type: "Work",
     description: [
-      "Engineered customer-facing Next.js dashboards and typed API endpoints reducing page load times by 38%.",
-      "Automated end-to-end integration tests and preview environments across pull requests.",
+      "Engineered LoadMate, a logistics cargo-matching backend in Python and MySQL with heuristic vehicle scoring, dynamic pricing, and row-level transaction locking.",
+      "Built supervised machine learning pipelines in Python (Scikit-Learn, Pandas, NumPy) incorporating data cleaning, np.log1p skewness transformations, and model evaluation.",
+      "Designed normalized EER relational database schemas for Java/MySQL applications and developed real-time C++ firmware on ESP32 microcontrollers.",
     ],
-    badges: ["Next.js", "TypeScript", "PostgreSQL", "Docker"],
-  },
-  {
-    id: "exp-2",
-    initials: "OS",
-    role: "YOUR ROLE — Open Source & Community Maintainer",
-    companyOrInstitution: "YOUR DEVELOPER COMMUNITY",
-    location: "GLOBAL",
-    period: "Jan 2024 • Present",
-    type: "Community",
-    description: [
-      "Maintained modular UI primitives, documentation sites, and accessibility guides for student builders.",
-      "Hosted bi-weekly build sessions covering full-stack architecture and AI engineering workflows.",
-    ],
-    badges: ["Open Source", "Design Systems", "Mentorship"],
-  },
-];
-
-export const skillCategories: SkillCategory[] = [
-  {
-    category: "Frontend & Interfaces",
-    icon: "layout",
-    skills: [
-      { name: "TypeScript", level: "Advanced", highlight: true },
-      { name: "React 19 / Next.js", level: "Advanced", highlight: true },
-      { name: "Tailwind CSS", level: "Advanced", highlight: true },
-      { name: "Framer Motion", level: "Advanced", highlight: true },
-    ],
-  },
-  {
-    category: "Backend & Systems",
-    icon: "server",
-    skills: [
-      { name: "Node.js / Fastify", level: "Advanced", highlight: true },
-      { name: "Go (Golang)", level: "Proficient", highlight: true },
-      { name: "Python / FastAPI", level: "Proficient" },
-      { name: "PostgreSQL & Redis", level: "Advanced" },
+    badges: [
+      "Python",
+      "Java",
+      "TypeScript",
+      "Next.js",
+      "MySQL",
+      "Scikit-Learn",
+      "ESP32 / C++",
     ],
   },
 ];

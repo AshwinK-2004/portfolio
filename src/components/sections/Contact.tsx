@@ -5,10 +5,10 @@ import { siteConfig } from '@/data/portfolioData';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import {
   ArrowUpRight,
-  Calendar,
   Check,
   Copy,
   Github,
+  Linkedin,
   Send,
   FolderGit2,
 } from 'lucide-react';
@@ -37,11 +37,18 @@ export function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormState('submitting');
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
     setTimeout(() => {
       setFormState('submitted');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setFormState('idle'), 4000);
-    }, 650);
+    }, 450);
   };
 
   return (
@@ -68,7 +75,7 @@ export function Contact() {
           {/* Overlapping Floating Glass Pill Action Buttons */}
           <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 px-2">
             <a
-              href={siteConfig.handleUrl}
+              href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-zinc-950 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:text-sm"
@@ -102,7 +109,7 @@ export function Contact() {
           Connect
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-          Have a role, product collaboration, or engineering challenge in mind? Reach out directly or drop a message below.
+          Interested in software engineering internships, AI projects, or technical collaborations in {siteConfig.location}? Copy my email directly or reach out below.
         </p>
       </div>
 
@@ -126,8 +133,11 @@ export function Contact() {
             >
               {copied ? (
                 <>
-                  <Check className="h-4 w-4 text-emerald-400 dark:text-[#047857]" aria-hidden="true" />
-                  <span>Email copied</span>
+                  <Check
+                    className="h-4 w-4 text-emerald-400 dark:text-[#047857]"
+                    aria-hidden="true"
+                  />
+                  <span>Email copied!</span>
                 </>
               ) : (
                 <>
@@ -139,25 +149,37 @@ export function Contact() {
           </div>
 
           <div className="rounded-3xl border border-[#059669]/25 bg-[#059669]/[0.06] p-6 dark:border-emerald-500/30 dark:bg-emerald-950/25">
-            <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#059669] dark:text-emerald-400" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-300">
-                Book a call
-              </span>
-            </div>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-300">
+              Profiles &amp; Code
+            </span>
             <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Prefer talking live? Pick a 20-minute slot to discuss engineering roles, architecture, or project scope.
+              Explore repositories on GitHub or connect professionally on LinkedIn.
             </p>
-            <a
-              href={siteConfig.calendarUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open calendar to schedule a call"
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 sm:text-sm"
-            >
-              <span>Schedule a call</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Connect with Ashwin Ketheeswaran on LinkedIn"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 sm:text-sm"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+
+              <a
+                href={siteConfig.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View Ashwin Ketheeswaran on GitHub"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-xs font-semibold text-zinc-900 transition-colors hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-100 dark:hover:text-emerald-400 sm:text-sm"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -177,7 +199,7 @@ export function Contact() {
                     id="contact-name"
                     type="text"
                     required
-                    placeholder="Alex Rivera"
+                    placeholder="Enter your name"
                     value={formData.name}
                     onChange={(e) =>
                       setFormData({ ...formData, name: e.target.value })
@@ -197,7 +219,7 @@ export function Contact() {
                     id="contact-email"
                     type="email"
                     required
-                    placeholder="alex@company.com"
+                    placeholder="name@company.com"
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
@@ -218,7 +240,7 @@ export function Contact() {
                   id="contact-message"
                   required
                   rows={4}
-                  placeholder="Share a quick note about your team, project, or timeline..."
+                  placeholder="Share a quick note about your team, project, or inquiry..."
                   value={formData.message}
                   onChange={(e) =>
                     setFormData({ ...formData, message: e.target.value })
@@ -234,11 +256,11 @@ export function Contact() {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {formState === 'submitting' ? (
-                  <span>Sending message...</span>
+                  <span>Opening mail draft...</span>
                 ) : formState === 'submitted' ? (
                   <>
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Message sent</span>
+                    <span>Email draft opened</span>
                   </>
                 ) : (
                   <>

@@ -2,7 +2,7 @@ export interface SocialLink {
   platform: string;
   url: string;
   label: string;
-  icon: "github" | "linkedin" | "mail" | "globe" | "twitter";
+  icon: "github" | "linkedin" | "mail";
 }
 
 export interface Metric {
@@ -38,22 +38,31 @@ export interface PillarItem {
   highlightMetric: string;
 }
 
+export interface ShowcaseChapter {
+  id: string;
+  tag: string;
+  title: string;
+  detail: string;
+}
+
 export interface ShowcaseHighlight {
   badge: string;
   title: string;
   description: string;
   duration: string;
+  fileLabel: string;
   handle: string;
   handleUrl: string;
   stats: Array<{ label: string; value: string }>;
+  chapters: ShowcaseChapter[];
 }
 
 export interface SkillCategory {
   category: string;
-  icon: string;
+  icon: "code" | "server" | "cpu";
   skills: Array<{
     name: string;
-    level: "Advanced" | "Proficient" | "Familiar";
+    level?: "Advanced" | "Proficient" | "Familiar";
     highlight?: boolean;
   }>;
 }
