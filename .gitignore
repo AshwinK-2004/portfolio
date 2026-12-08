@@ -27,8 +27,9 @@ yarn-error.log*
 .env*.local
 !.env.example
 
-# vercel
+# vercel & cloudflare
 .vercel
+.wrangler/
 
 # typescript
 *.tsbuildinfo
