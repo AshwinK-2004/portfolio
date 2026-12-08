@@ -14,7 +14,10 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 animate-pulse rounded-md bg-zinc-200/50 dark:bg-zinc-800/50" />
+      <div
+        aria-hidden="true"
+        className="h-9 w-9 animate-pulse rounded-full bg-zinc-200/70 dark:bg-zinc-800/70"
+      />
     );
   }
 
@@ -22,15 +25,16 @@ export function ThemeToggle() {
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="relative rounded-md border border-zinc-200/80 bg-zinc-100 p-2 text-zinc-600 transition-colors hover:bg-zinc-200 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-zinc-700/60 dark:bg-zinc-800/70 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/90 text-zinc-700 transition-colors hover:bg-zinc-200/80 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus-visible:ring-offset-zinc-950"
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 rotate-0 text-amber-400 transition-transform duration-300 hover:rotate-45" />
+        <Sun className="h-4 w-4 text-[#f59e0b]" />
       ) : (
-        <Moon className="-rotate-12 h-4 w-4 text-indigo-600 transition-transform duration-300 hover:rotate-0" />
+        <Moon className="h-4 w-4 text-zinc-700" />
       )}
     </button>
   );

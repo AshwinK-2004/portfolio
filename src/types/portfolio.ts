@@ -2,7 +2,7 @@ export interface SocialLink {
   platform: string;
   url: string;
   label: string;
-  icon: string;
+  icon: "github" | "linkedin" | "mail" | "globe" | "twitter";
 }
 
 export interface Metric {
@@ -11,9 +11,12 @@ export interface Metric {
   description?: string;
 }
 
+export type ProjectCategory = "Full-Stack" | "AI / ML" | "Hardware";
+
 export interface Project {
   id: string;
   title: string;
+  category: ProjectCategory;
   description: string;
   fullDescription?: string;
   tags: string[];
@@ -23,6 +26,26 @@ export interface Project {
   githubUrl?: string;
   featured: boolean;
   metrics?: string;
+  previewLabel: string;
+  previewAccent: "emerald" | "amber" | "zinc";
+}
+
+export interface PillarItem {
+  id: string;
+  title: string;
+  summary: string;
+  tools: string[];
+  highlightMetric: string;
+}
+
+export interface ShowcaseHighlight {
+  badge: string;
+  title: string;
+  description: string;
+  duration: string;
+  handle: string;
+  handleUrl: string;
+  stats: Array<{ label: string; value: string }>;
 }
 
 export interface SkillCategory {
@@ -35,8 +58,32 @@ export interface SkillCategory {
   }>;
 }
 
+export interface CredentialPreview {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId: string;
+  summary: string;
+  verifyUrl?: string;
+  accent: "emerald" | "amber";
+}
+
+export interface EducationEntry {
+  id: string;
+  initials: string;
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  description: string;
+  highlights: string[];
+  credentials: CredentialPreview[];
+}
+
 export interface ExperienceItem {
   id: string;
+  initials: string;
   role: string;
   companyOrInstitution: string;
   location: string;

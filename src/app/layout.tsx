@@ -1,29 +1,36 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif } from 'next/font/google';
+import { Plus_Jakarta_Sans, Caveat, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { NoiseOverlay } from '@/components/ui/NoiseOverlay';
 import { siteConfig } from '@/data/portfolioData';
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans',
 });
 
-const display = Instrument_Serif({
+const caveat = Caveat({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
+  weight: ['500', '700'],
   display: 'swap',
-  variable: '--font-display',
+  variable: '--font-handwriting',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-mono',
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbfbfa' },
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
     { media: '(prefers-color-scheme: dark)', color: '#09090b' },
   ],
 };
@@ -36,15 +43,13 @@ export const metadata: Metadata = {
   keywords: [
     'Software Engineer',
     'Full-Stack Developer',
-    'Distributed Systems',
-    'React',
+    'AI Systems',
     'Next.js',
     'TypeScript',
-    'Go',
     'System Architecture',
   ],
   openGraph: {
-    title: `${siteConfig.name} - Portfolio`,
+    title: `${siteConfig.name} — Portfolio`,
     description: siteConfig.tagline,
     url: 'https://your-portfolio-domain.example',
     siteName: siteConfig.name,
@@ -53,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} - Portfolio`,
+    title: `${siteConfig.name} — Portfolio`,
     description: siteConfig.tagline,
   },
 };
@@ -67,10 +72,10 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${display.variable}`}
+      className={`${plusJakartaSans.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-600 dark:selection:text-emerald-400">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body className="min-h-screen font-sans antialiased selection:bg-[#059669]/20 selection:text-[#059669] dark:selection:text-emerald-400">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <NoiseOverlay />
           {children}
         </ThemeProvider>

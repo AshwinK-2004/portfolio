@@ -3,13 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --background: #fbfbfa;
+  --background: #fafafa;
   --foreground: #09090b;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --muted: #52525b;
+  --accent-primary: #059669;
+  --accent-secondary: #d97706;
 }
 
 .dark {
   --background: #09090b;
-  --foreground: #f4f4f5;
+  --foreground: #fafafa;
+  --surface: #121215;
+  --border: #27272a;
+  --muted: #a1a1aa;
+  --accent-primary: #10b981;
+  --accent-secondary: #f59e0b;
 }
 
 html {
@@ -19,7 +29,6 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
@@ -34,8 +43,14 @@ p {
   text-wrap: pretty;
 }
 
-.font-display {
-  font-feature-settings: "liga" 1, "kern" 1;
+@layer utilities {
+  .glass-pill {
+    @apply bg-white/80 backdrop-blur-md border border-zinc-200/80 shadow-glass-pill dark:bg-zinc-900/80 dark:border-zinc-800/90 dark:shadow-glass-pill-dark;
+  }
+
+  .tactile-surface {
+    @apply bg-white border border-zinc-200 shadow-tactile-card dark:bg-[#121215] dark:border-zinc-800;
+  }
 }
 
 /* Custom Scrollbar */
@@ -48,17 +63,17 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(160, 160, 160, 0.25);
+  background: rgba(113, 113, 122, 0.25);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(160, 160, 160, 0.45);
+  background: rgba(113, 113, 122, 0.45);
 }
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #059669;
   outline-offset: 2px;
 }
 

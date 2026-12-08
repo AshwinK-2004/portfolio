@@ -1,140 +1,175 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { siteConfig, socialLinks } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { siteConfig } from '@/data/portfolioData';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import {
   ArrowUpRight,
+  Calendar,
   Check,
   Copy,
   Github,
-  Linkedin,
-  Mail,
   Send,
-  Sparkles,
-  Twitter,
+  FolderGit2,
 } from 'lucide-react';
-
-const iconMap: Record<string, React.ReactNode> = {
-  github: <Github className="h-3.5 w-3.5" />,
-  linkedin: <Linkedin className="h-3.5 w-3.5" />,
-  twitter: <Twitter className="h-3.5 w-3.5" />,
-  mail: <Mail className="h-3.5 w-3.5" />,
-};
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'submitted'>('idle');
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formState, setFormState] = useState<'idle' | 'submitting' | 'submitted'>(
+    'idle'
+  );
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch (error) {
-      console.error('Failed to copy text', error);
+    } catch {
+      // Clipboard fallback ignored safely
     }
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
     setFormState('submitting');
     setTimeout(() => {
       setFormState('submitted');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setFormState('idle'), 4000);
-    }, 800);
+    }, 650);
   };
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            id="contact-heading"
-            index="06"
-            eyebrow="Contact"
-            title={
-              <>
-                Let&apos;s build
-                <br />
-                <span className="italic text-emerald-600 dark:text-emerald-400">
-                  something that lasts.
-                </span>
-              </>
-            }
-            description="Have an engineering project, an architectural question, or an open role? Reach out directly or send a message."
-          />
+      {/* Oversized Editorial Typographic Feature Banner */}
+      <div className="relative mb-20 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-zinc-200/90 bg-white px-4 py-14 text-center shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215] sm:py-20">
+        <p className="font-handwriting text-3xl font-bold text-zinc-700 dark:text-zinc-300 sm:text-4xl">
+          Always shipping what matters
+        </p>
 
-          <div className="mt-8">
+        {/* Giant Display Wordmark in Deep Emerald with Overlapping Floating Pill Action Buttons */}
+        <div className="relative mt-2 flex w-full items-center justify-center">
+          <span
+            aria-hidden="true"
+            className="select-none text-[24vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#059669] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
+          >
+            {siteConfig.editorialWordmark}
+          </span>
+
+          {/* Overlapping Floating Glass Pill Action Buttons */}
+          <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 px-2">
             <a
-              href={`mailto:${siteConfig.email}`}
-              className="group inline-flex max-w-full items-center gap-2 break-all font-display text-2xl tracking-tight text-zinc-900 transition-colors hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-50 dark:hover:text-emerald-400 sm:text-3xl"
+              href={siteConfig.handleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-zinc-950 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:text-sm"
             >
-              {siteConfig.email}
-              <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>View GitHub</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label={copied ? 'Email address copied to clipboard' : 'Copy email address'}
-                className="inline-flex items-center gap-2 border-b border-zinc-300 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600 transition-colors hover:border-emerald-500 hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700 dark:text-zinc-400 dark:hover:text-emerald-400"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy email'}</span>
-              </button>
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#d97706] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-amber-400 sm:text-sm"
+            >
+              <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+              <span>All Projects</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
 
-              <a
-                href={siteConfig.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-b border-zinc-300 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600 transition-colors hover:border-emerald-500 hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700 dark:text-zinc-400 dark:hover:text-emerald-400"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Schedule a call</span>
-              </a>
-            </div>
+      {/* Connect Header */}
+      <div className="max-w-2xl">
+        <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+          Start a conversation
+        </p>
+        <h2
+          id="contact-heading"
+          className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
+        >
+          Connect
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+          Have a role, product collaboration, or engineering challenge in mind? Reach out directly or drop a message below.
+        </p>
+      </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.platform}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-400 dark:hover:text-emerald-400"
-                >
-                  {iconMap[social.icon] || <Sparkles className="h-3.5 w-3.5" />}
-                  <span>{social.platform}</span>
-                </a>
-              ))}
+      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* Left Column: Direct Channels */}
+        <div className="space-y-4 lg:col-span-5">
+          <div className="tactile-surface rounded-3xl p-6">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Direct Email
+            </span>
+            <p className="mt-2 truncate font-mono text-sm font-semibold text-zinc-950 dark:text-zinc-100">
+              {siteConfig.email}
+            </p>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={
+                copied ? 'Email address copied to clipboard' : 'Copy email address'
+              }
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-zinc-950 px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 sm:text-sm"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-400 dark:text-[#047857]" aria-hidden="true" />
+                  <span>Email copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  <span>Copy email address</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="rounded-3xl border border-[#059669]/25 bg-[#059669]/[0.06] p-6 dark:border-emerald-500/30 dark:bg-emerald-950/25">
+            <div className="flex items-center gap-2">
+              <Calendar className="h-4 w-4 text-[#059669] dark:text-emerald-400" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-300">
+                Book a call
+              </span>
             </div>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Prefer talking live? Pick a 20-minute slot to discuss engineering roles, architecture, or project scope.
+            </p>
+            <a
+              href={siteConfig.calendarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open calendar to schedule a call"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 sm:text-sm"
+            >
+              <span>Schedule a call</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
+        {/* Right Column: Contact Form in SpotlightCard */}
         <div className="lg:col-span-7">
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="border border-zinc-200 bg-white/60 p-6 dark:border-zinc-800 dark:bg-white/[0.02] sm:p-8"
-          >
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid gap-5 sm:grid-cols-2">
+          <SpotlightCard className="h-full">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                   >
                     Your name
                   </label>
@@ -142,19 +177,19 @@ export function Contact() {
                     id="contact-name"
                     type="text"
                     required
-                    placeholder="e.g. Alex Morgan"
+                    placeholder="Alex Rivera"
                     value={formData.name}
-                    onChange={(event) =>
-                      setFormData({ ...formData, name: event.target.value })
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
                     }
-                    className="w-full rounded-md border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-zinc-800 dark:bg-white/[0.03] dark:text-zinc-100"
+                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400"
+                    className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                   >
                     Your email
                   </label>
@@ -164,10 +199,10 @@ export function Contact() {
                     required
                     placeholder="alex@company.com"
                     value={formData.email}
-                    onChange={(event) =>
-                      setFormData({ ...formData, email: event.target.value })
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full rounded-md border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-zinc-800 dark:bg-white/[0.03] dark:text-zinc-100"
+                    className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                   />
                 </div>
               </div>
@@ -175,20 +210,20 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400"
+                  className="mb-1.5 block text-xs font-semibold text-zinc-700 dark:text-zinc-300"
                 >
-                  Message / project overview
+                  Message
                 </label>
                 <textarea
                   id="contact-message"
                   required
-                  rows={6}
-                  placeholder="Tell me about what you are looking to build or achieve..."
+                  rows={4}
+                  placeholder="Share a quick note about your team, project, or timeline..."
                   value={formData.message}
-                  onChange={(event) =>
-                    setFormData({ ...formData, message: event.target.value })
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
                   }
-                  className="w-full resize-none rounded-md border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-zinc-800 dark:bg-white/[0.03] dark:text-zinc-100"
+                  className="w-full resize-none rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                 />
               </div>
 
@@ -196,24 +231,24 @@ export function Contact() {
                 type="submit"
                 disabled={formState === 'submitting'}
                 aria-live="polite"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-colors hover:bg-emerald-600 disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {formState === 'submitting' ? (
-                  <span>Transmitting...</span>
+                  <span>Sending message...</span>
                 ) : formState === 'submitted' ? (
                   <>
-                    <Check className="h-4 w-4" />
-                    <span>Message received</span>
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                    <span>Message sent</span>
                   </>
                 ) : (
                   <>
-                    <Send className="h-4 w-4" />
+                    <Send className="h-4 w-4" aria-hidden="true" />
                     <span>Send message</span>
                   </>
                 )}
               </button>
             </form>
-          </motion.div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

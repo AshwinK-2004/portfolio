@@ -1,42 +1,23 @@
 'use client';
 
 import React from 'react';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { siteConfig, socialLinks, keyMetrics } from '@/data/portfolioData';
 import {
-  ArrowDownRight,
-  ArrowUpRight,
   Github,
   Linkedin,
-  Twitter,
   Mail,
+  Globe,
+  ArrowUpRight,
   Sparkles,
+  UserRound,
 } from 'lucide-react';
 
 const iconMap: Record<string, React.ReactNode> = {
-  github: <Github className="h-3.5 w-3.5" />,
-  linkedin: <Linkedin className="h-3.5 w-3.5" />,
-  twitter: <Twitter className="h-3.5 w-3.5" />,
-  mail: <Mail className="h-3.5 w-3.5" />,
-};
-
-const nameParts = siteConfig.name.trim().split(/\s+/);
-const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
-const firstName =
-  nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : siteConfig.name;
-
-const container: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 140, damping: 20 },
-  },
+  github: <Github className="h-4 w-4" aria-hidden="true" />,
+  linkedin: <Linkedin className="h-4 w-4" aria-hidden="true" />,
+  mail: <Mail className="h-4 w-4" aria-hidden="true" />,
+  globe: <Globe className="h-4 w-4" aria-hidden="true" />,
 };
 
 export function Hero() {
@@ -44,185 +25,162 @@ export function Hero() {
     <section
       id="hero"
       aria-label="Introduction and overview"
-      className="relative px-6 pb-20 pt-28 sm:px-8 lg:px-12 lg:pb-28 lg:pt-32"
+      className="relative mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Left Column: Editorial Intro + Social Glass Row + 2-Col Metric Strip */}
         <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
           className="lg:col-span-7"
         >
-          <motion.div
-            variants={item}
-            className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400"
-          >
-            <span>01</span>
-            <span aria-hidden="true" className="h-px w-10 bg-emerald-500/40" />
-            <span>Portfolio / 2026</span>
-          </motion.div>
+          <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+            {siteConfig.greeting}
+          </p>
 
-          <motion.h1
-            variants={item}
-            className="mt-6 font-display text-[clamp(3.75rem,10vw,7.5rem)] leading-[0.88] tracking-tight text-zinc-900 dark:text-zinc-50"
-          >
-            {firstName}
-            {lastName ? (
-              <>
-                {' '}
-                <span className="italic text-emerald-600 dark:text-emerald-400">
-                  {lastName}
-                </span>
-              </>
-            ) : null}
-            <span className="text-emerald-500">.</span>
-          </motion.h1>
+          <h1 className="mt-2 text-5xl font-extrabold leading-[0.98] tracking-[-0.04em] text-zinc-950 dark:text-zinc-50 sm:text-6xl lg:text-[4.6rem]">
+            {siteConfig.name}
+          </h1>
 
-          <motion.p
-            variants={item}
-            className="mt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400 sm:text-[11px]"
-          >
-            {siteConfig.title}
-          </motion.p>
-
-          <motion.p
-            variants={item}
-            className="mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg"
-          >
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
             {siteConfig.tagline}
-          </motion.p>
+          </p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+          {/* Row of 4 circular glass social icon buttons */}
+          <div
+            aria-label="Social links"
+            className="mt-7 flex flex-wrap items-center gap-3"
+          >
+            {socialLinks.map((social) => {
+              const isMail = social.url.startsWith('mailto:');
+              return (
+                <a
+                  key={social.platform}
+                  href={social.url}
+                  target={isMail ? undefined : '_blank'}
+                  rel={isMail ? undefined : 'noopener noreferrer'}
+                  aria-label={social.label}
+                  title={social.platform}
+                  className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-zinc-300 dark:hover:text-emerald-400 dark:focus-visible:ring-offset-zinc-950"
+                >
+                  {iconMap[social.icon] || <Sparkles className="h-4 w-4" aria-hidden="true" />}
+                </a>
+              );
+            })}
+
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
             >
-              <span>Explore work</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white/60 px-5 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-zinc-700 dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-white/[0.06]"
-            >
-              <span>Start a conversation</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </motion.div>
-
-          <motion.div variants={item} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-            {socialLinks.map((social) => (
-              <a
-                key={social.platform}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="group inline-flex items-center gap-2 border-b border-transparent pb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-400 dark:hover:text-emerald-400"
-              >
-                {iconMap[social.icon] || <Sparkles className="h-3.5 w-3.5" />}
-                <span>{social.platform}</span>
-              </a>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        <motion.aside
-          variants={item}
-          initial="hidden"
-          animate="visible"
-          aria-label="Profile summary"
-          className="lg:col-span-5 lg:pl-4"
-        >
-          <div className="relative border border-zinc-200 bg-white/50 p-6 dark:border-zinc-800 dark:bg-white/[0.02] sm:p-8">
-            <span
-              aria-hidden="true"
-              className="absolute -left-px -top-px h-2 w-2 border-l border-t border-emerald-500/60"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -right-px -top-px h-2 w-2 border-r border-t border-emerald-500/60"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-px -left-px h-2 w-2 border-b border-l border-emerald-500/60"
-            />
-            <span
-              aria-hidden="true"
-              className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-emerald-500/60"
-            />
-
-            <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-400">
-                Dossier
-              </span>
-              <span className="inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-                {siteConfig.statusBadge}
-              </span>
-            </div>
-
-            <dl className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
-                  Base
-                </dt>
-                <dd className="text-sm text-zinc-700 dark:text-zinc-300">
-                  {siteConfig.location}
-                </dd>
-              </div>
-              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
-                  Focus
-                </dt>
-                <dd className="text-sm text-zinc-700 dark:text-zinc-300">
-                  {siteConfig.availability}
-                </dd>
-              </div>
-              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
-                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
-                  Email
-                </dt>
-                <dd className="truncate text-sm">
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-emerald-600 dark:text-zinc-300 dark:decoration-zinc-700 dark:hover:text-emerald-400"
-                  >
-                    {siteConfig.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
-              {keyMetrics.map((metric) => (
-                <div key={metric.label} className="bg-[#fbfbfa] p-4 dark:bg-[#09090b]">
-                  <p className="font-display text-3xl leading-none tracking-tight text-zinc-900 dark:text-zinc-50">
-                    {metric.value}
-                  </p>
-                  <p className="mt-1.5 text-[9px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                    {metric.label}
-                  </p>
-                  {metric.description ? (
-                    <p className="mt-1 text-[10px] leading-snug text-zinc-400 dark:text-zinc-500">
-                      {metric.description}
-                    </p>
-                  ) : null}
-                </div>
-              ))}
-            </div>
-
-            <a
-              href="#contact"
-              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-zinc-800 transition-colors hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-200 dark:hover:text-emerald-400"
-            >
-              <span>Start a conversation</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <span>Explore projects</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
-        </motion.aside>
+
+          {/* 2-Column Editorial Metric Strip */}
+          <div className="mt-10 grid max-w-xl grid-cols-1 gap-4 border-t border-zinc-200/90 pt-7 dark:border-zinc-800 sm:grid-cols-2 sm:gap-8">
+            {keyMetrics.map((metric) => (
+              <div key={metric.label} className="flex flex-col">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-mono text-3xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+                    {metric.value}
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-[#d97706]" aria-hidden="true" />
+                </div>
+                <span className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  {metric.label}
+                </span>
+                {metric.description && (
+                  <span className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                    {metric.description}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Right Column: Large Rounded Portrait Frame + Edge Status Pills + Corner Action Badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
+          className="relative mx-auto w-full max-w-[410px] lg:col-span-5 lg:ml-auto lg:mr-0"
+        >
+          {/* Portrait Frame */}
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215]">
+            <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-br from-zinc-100 via-[#fafafa] to-emerald-50/70 dark:from-zinc-900 dark:via-[#141418] dark:to-emerald-950/30">
+              {/* Architectural subtle grid lines inside portrait placeholder */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.04)_1px,transparent_1px)] bg-[size:28px_28px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
+              />
+
+              {/* Soft warm amber + emerald ambient washes */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#059669]/15 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#d97706]/15 blur-2xl"
+              />
+
+              {/* Clean Silhouette / Monogram Placeholder ready for real portrait */}
+              <div className="relative z-10 flex flex-col items-center px-6 text-center">
+                <div className="flex h-24 w-24 items-center justify-center rounded-full border border-zinc-200/90 bg-white/90 shadow-sm dark:border-zinc-700/80 dark:bg-zinc-900/90">
+                  <UserRound
+                    className="h-11 w-11 text-zinc-400 dark:text-zinc-500"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="mt-4 font-mono text-xs font-medium tracking-wider text-zinc-500 dark:text-zinc-400">
+                  YOUR PORTRAIT FRAME
+                </p>
+                <p className="mt-1 font-handwriting text-xl text-[#059669] dark:text-emerald-400">
+                  Drop in your photo here
+                </p>
+              </div>
+            </div>
+
+            {/* Subtle Floating Corner Action Badge (bottom-right) */}
+            <a
+              href="#contact"
+              aria-label="Open contact section to connect"
+              className="glass-pill absolute bottom-6 right-6 z-20 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-zinc-900 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-zinc-100 dark:hover:text-emerald-400"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#059669] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
+              </span>
+              <span>{siteConfig.statusBadge}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          {/* Stacked Mini-Status Pills along the left edge (cleanly positioned inside bounds on mobile, offset on sm+) */}
+          <div
+            aria-label="Quick profile highlights"
+            className="mt-3 flex flex-wrap gap-2 sm:absolute sm:-left-5 sm:top-8 sm:z-20 sm:mt-0 sm:flex-col sm:items-start"
+          >
+            {siteConfig.heroStatusPills.map((pill, idx) => (
+              <div
+                key={pill}
+                className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-zinc-800 dark:text-zinc-200"
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    idx === 1 ? 'bg-[#d97706]' : 'bg-[#059669]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{pill}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

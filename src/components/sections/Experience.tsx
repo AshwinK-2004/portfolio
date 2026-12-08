@@ -1,128 +1,324 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { experienceTimeline } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/SectionHeading';
-
-type Filter = 'All' | 'Work' | 'Education' | 'Community';
-
-const filterTabs: Filter[] = ['All', 'Work', 'Education', 'Community'];
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { educationLedger, experienceTimeline } from '@/data/portfolioData';
+import { CredentialPreview } from '@/types/portfolio';
+import { Badge } from '@/components/ui/Badge';
+import {
+  Award,
+  ArrowUpRight,
+  Calendar,
+  MapPin,
+  X,
+  FileBadge2,
+  Briefcase,
+} from 'lucide-react';
 
 export function Experience() {
-  const [activeFilter, setActiveFilter] = useState<Filter>('All');
+  const [activeCredential, setActiveCredential] =
+    useState<CredentialPreview | null>(null);
 
-  const filteredItems =
-    activeFilter === 'All'
-      ? experienceTimeline
-      : experienceTimeline.filter((item) => item.type === activeFilter);
+  useEffect(() => {
+    if (!activeCredential) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveCredential(null);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [activeCredential]);
 
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-heading"
-      className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28"
-    >
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <SectionHeading
-              id="experience-heading"
-              index="05"
-              eyebrow="Record"
-              title={
-                <>
-                  A record of
-                  <br />
-                  <span className="italic text-emerald-600 dark:text-emerald-400">
-                    building and learning.
-                  </span>
-                </>
-              }
-              description="Professional engineering leadership, formal computer science education, and community initiatives."
-            />
-          </div>
+    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      {/* EDUCATION & CREDENTIALS LEDGER */}
+      <section id="education" aria-labelledby="education-heading">
+        <div className="max-w-2xl">
+          <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+            My academic journey
+          </p>
+          <h2
+            id="education-heading"
+            className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
+          >
+            Education
+          </h2>
         </div>
 
-        <div className="lg:col-span-8">
-          <div className="flex flex-wrap gap-5 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-            {filterTabs.map((tab) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setActiveFilter(tab)}
-                aria-pressed={activeFilter === tab}
-                className={`border-b-2 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
-                  activeFilter === tab
-                    ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400'
-                    : 'border-transparent text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-
-          <div>
-            {filteredItems.map((entry, idx) => (
-              <motion.article
-                key={entry.id}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="grid gap-3 border-b border-zinc-200 py-7 dark:border-zinc-800 sm:grid-cols-[120px_1fr] sm:gap-6"
-              >
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
-                    {entry.period}
-                  </p>
-                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
-                    {entry.type}
-                  </p>
+        {/* Clean Horizontal Ledger Rows */}
+        <div className="mt-10 divide-y divide-zinc-200/90 border-y border-zinc-200/90 dark:divide-zinc-800 dark:border-zinc-800">
+          {educationLedger.map((entry) => (
+            <div key={entry.id} className="py-8 sm:py-10">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                {/* Institution Badge + Dates */}
+                <div className="flex items-start gap-4 lg:col-span-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white font-mono text-sm font-bold text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-100">
+                    {entry.initials}
+                  </div>
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#059669] dark:text-emerald-400">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      {entry.period}
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      {entry.institution}
+                    </p>
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      <MapPin className="h-3 w-3" aria-hidden="true" />
+                      {entry.location}
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl leading-tight text-zinc-900 dark:text-zinc-50">
-                      {entry.role}
-                    </h3>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
-                      {entry.location}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                    {entry.companyOrInstitution}
+                {/* Degree Details + Horizontal Certificate/Achievement Preview Cards */}
+                <div className="lg:col-span-8">
+                  <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50 sm:text-2xl">
+                    {entry.degree}
+                  </h3>
+                  <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {entry.description}
                   </p>
 
-                  <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
-                    {entry.description.map((bullet, bulletIdx) => (
-                      <li key={bulletIdx} className="flex gap-2">
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {entry.highlights.map((item) => (
+                      <Badge key={item} variant="default" size="sm">
+                        {item}
+                      </Badge>
+                    ))}
+                  </div>
+
+                  {/* Interactive Horizontal Certificate / Achievement Preview Cards */}
+                  {entry.credentials.length > 0 && (
+                    <div className="mt-6">
+                      <p className="mb-3 font-mono text-[11px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                        Certificates &amp; Achievements — Click to inspect
+                      </p>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {entry.credentials.map((cred) => (
+                          <button
+                            key={cred.id}
+                            type="button"
+                            onClick={() => setActiveCredential(cred)}
+                            aria-label={`Preview credential: ${cred.title}`}
+                            className="group flex items-center gap-3.5 rounded-2xl border border-zinc-200/90 bg-white p-3 text-left shadow-tactile-card transition-all hover:-translate-y-0.5 hover:border-[#059669]/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-[#121215] dark:hover:border-emerald-500/40 dark:focus-visible:ring-offset-zinc-950"
+                          >
+                            {/* Stylized Thumbnail Frame */}
+                            <div
+                              className={`relative flex h-16 w-20 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border p-2 ${
+                                cred.accent === 'amber'
+                                  ? 'border-[#d97706]/25 bg-amber-50/80 dark:border-amber-500/30 dark:bg-amber-950/30'
+                                  : 'border-[#059669]/25 bg-emerald-50/80 dark:border-emerald-500/30 dark:bg-emerald-950/30'
+                              }`}
+                            >
+                              <FileBadge2
+                                className={`h-5 w-5 ${
+                                  cred.accent === 'amber'
+                                    ? 'text-[#d97706] dark:text-amber-400'
+                                    : 'text-[#059669] dark:text-emerald-400'
+                                }`}
+                                aria-hidden="true"
+                              />
+                              <span className="mt-1 font-mono text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
+                                {cred.date}
+                              </span>
+                            </div>
+
+                            {/* Title + Issuer Badge */}
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-sm font-bold text-zinc-950 group-hover:text-[#059669] dark:text-zinc-100 dark:group-hover:text-emerald-400">
+                                {cred.title}
+                              </p>
+                              <div className="mt-1.5 flex items-center gap-2">
+                                <Badge
+                                  variant={cred.accent === 'amber' ? 'amber' : 'emerald'}
+                                  size="sm"
+                                >
+                                  {cred.issuer}
+                                </Badge>
+                              </div>
+                            </div>
+
+                            <ArrowUpRight
+                              className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#059669]"
+                              aria-hidden="true"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* WORK & COMMUNITY EXPERIENCE LEDGER */}
+      <section
+        id="experience"
+        aria-labelledby="experience-heading"
+        className="mt-20 sm:mt-28"
+      >
+        <div className="max-w-2xl">
+          <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+            Shipping in teams &amp; communities
+          </p>
+          <h2
+            id="experience-heading"
+            className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
+          >
+            Experience
+          </h2>
+        </div>
+
+        <div className="mt-10 divide-y divide-zinc-200/90 border-y border-zinc-200/90 dark:divide-zinc-800 dark:border-zinc-800">
+          {experienceTimeline.map((item) => (
+            <div key={item.id} className="py-8">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div className="flex items-start gap-4 lg:col-span-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-800 shadow-sm dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-200">
+                    <Briefcase className="h-5 w-5 text-[#059669]" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs font-medium text-[#059669] dark:text-emerald-400">
+                      {item.period}
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      {item.companyOrInstitution}
+                    </p>
+                    <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                      {item.location}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-8">
+                  <h3 className="text-xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    {item.role}
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+                    {item.description.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
                         <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d97706]"
                           aria-hidden="true"
-                          className="mt-2 h-px w-3 shrink-0 bg-emerald-500/60"
                         />
-                        <span>{bullet}</span>
+                        <span className="leading-relaxed">{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-4 flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
-                    {entry.badges.map((badge) => (
-                      <span
-                        key={badge}
-                        className="border border-zinc-200 px-2 py-0.5 dark:border-zinc-800"
-                      >
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {item.badges.map((badge) => (
+                      <Badge key={badge} variant="outline" size="sm">
                         {badge}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 </div>
-              </motion.article>
-            ))}
-          </div>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Credential / Achievement Preview Modal */}
+      <AnimatePresence>
+        {activeCredential && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="credential-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveCredential(null)}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#121215]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${
+                      activeCredential.accent === 'amber'
+                        ? 'bg-[#d97706]/15 text-[#d97706]'
+                        : 'bg-[#059669]/15 text-[#059669]'
+                    }`}
+                  >
+                    <Award className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <Badge
+                      variant={
+                        activeCredential.accent === 'amber' ? 'amber' : 'emerald'
+                      }
+                      size="sm"
+                    >
+                      {activeCredential.issuer}
+                    </Badge>
+                    <p className="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      Issued {activeCredential.date} • ID: {activeCredential.credentialId}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveCredential(null)}
+                  aria-label="Close credential preview"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Preview Certificate Card Frame */}
+              <div className="mt-5 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-900/60">
+                <p className="font-handwriting text-xl font-bold text-[#059669] dark:text-emerald-400">
+                  Certificate Preview
+                </p>
+                <h3
+                  id="credential-modal-title"
+                  className="mt-1 text-lg font-extrabold text-zinc-950 dark:text-zinc-50"
+                >
+                  {activeCredential.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  {activeCredential.summary}
+                </p>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveCredential(null)}
+                  className="rounded-full border border-zinc-200 px-4 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                >
+                  Close
+                </button>
+                {activeCredential.verifyUrl && (
+                  <a
+                    href={activeCredential.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#047857]"
+                  >
+                    <span>Verify Credential</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

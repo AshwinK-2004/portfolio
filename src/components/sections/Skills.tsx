@@ -1,84 +1,116 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { skillCategories } from '@/data/portfolioData';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Layout, Server, Database, Cpu, CheckCircle2 } from 'lucide-react';
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  layout: <Layout className="h-4 w-4 text-[#059669]" aria-hidden="true" />,
+  server: <Server className="h-4 w-4 text-[#d97706]" aria-hidden="true" />,
+  database: <Database className="h-4 w-4 text-[#059669]" aria-hidden="true" />,
+  cpu: <Cpu className="h-4 w-4 text-[#d97706]" aria-hidden="true" />,
+};
 
 export function Skills() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const categories = ['All', ...skillCategories.map((c) => c.category)];
+
+  const filteredCategories =
+    selectedCategory === 'All'
+      ? skillCategories
+      : skillCategories.filter((c) => c.category === selectedCategory);
+
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-28">
-            <SectionHeading
-              id="skills-heading"
-              index="03"
-              eyebrow="Capabilities"
-              title={
-                <>
-                  The toolkit,
-                  <br />
-                  <span className="italic text-emerald-600 dark:text-emerald-400">
-                    in practice.
-                  </span>
-                </>
-              }
-              description="Technologies and practices used across production systems, organized by where they do the work."
-            />
-          </div>
-        </div>
+      <div className="max-w-2xl">
+        <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400">
+          Tools of the trade
+        </p>
+        <h2
+          id="skills-heading"
+          className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-4xl"
+        >
+          Technologies
+        </h2>
+      </div>
 
-        <div className="lg:col-span-8">
-          <div className="border-t border-zinc-200 dark:border-zinc-800">
-            {skillCategories.map((group, idx) => (
-              <motion.div
-                key={group.category}
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="grid gap-4 border-b border-zinc-200 py-6 dark:border-zinc-800 sm:grid-cols-[170px_1fr] sm:gap-6"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 font-mono text-[10px] tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      {group.category}
-                    </h3>
-                    <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400 dark:text-zinc-500">
-                      {group.skills.length} entries
-                    </p>
-                  </div>
-                </div>
+      <div
+        role="tablist"
+        aria-label="Skill categories"
+        className="mt-6 flex flex-wrap gap-2"
+      >
+        {categories.map((cat) => {
+          const isSelected = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
+                isSelected
+                  ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                  : 'border border-zinc-200 bg-white text-zinc-600 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
 
-                <div className="flex flex-wrap gap-x-5 gap-y-2.5">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill.name}
-                      className={`inline-flex items-baseline gap-1.5 border-b pb-1 text-xs ${
-                        skill.highlight
-                          ? 'border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
-                          : 'border-zinc-200 text-zinc-600 dark:border-zinc-800 dark:text-zinc-400'
-                      }`}
-                    >
-                      <span>{skill.name}</span>
-                      <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-zinc-400 dark:text-zinc-500">
-                        {skill.level}
-                      </span>
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {filteredCategories.map((group) => (
+            <motion.div
+              key={group.category}
+              layout
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              className="tactile-surface rounded-3xl p-6"
+            >
+              <div className="mb-4 flex items-center gap-2.5 border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
+                <span className="rounded-xl bg-zinc-100 p-2 dark:bg-zinc-800">
+                  {categoryIcons[group.icon] || (
+                    <Cpu className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+                  )}
+                </span>
+                <h3 className="text-base font-bold text-zinc-950 dark:text-zinc-100">
+                  {group.category}
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium ${
+                      skill.highlight
+                        ? 'border-[#059669]/30 bg-[#059669]/10 text-[#047857] dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300'
+                        : 'border-zinc-200 bg-zinc-50 text-zinc-700 dark:border-zinc-700/70 dark:bg-zinc-800/70 dark:text-zinc-300'
+                    }`}
+                  >
+                    {skill.highlight && (
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                    )}
+                    <span>{skill.name}</span>
+                    <span className="font-mono text-[10px] text-zinc-500 dark:text-zinc-400">
+                      ({skill.level})
                     </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </section>
   );

@@ -1,45 +1,39 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
-import { Menu, X, ArrowUpRight, CalendarDays } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Calendar } from 'lucide-react';
 import { siteConfig } from '@/data/portfolioData';
 
 const navItems = [
-  { label: 'About', href: '#about', index: '02' },
-  { label: 'Skills', href: '#skills', index: '03' },
-  { label: 'Work', href: '#projects', index: '04' },
-  { label: 'Record', href: '#experience', index: '05' },
-  { label: 'Contact', href: '#contact', index: '06' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Connect', href: '#contact' },
 ];
 
-const initials = siteConfig.name
-  .split(/\s+/)
-  .map((part) => part[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
-
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const sectionIds = navItems.map((item) => item.href.slice(1));
-
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const sections = navItems.map((item) => item.href.substring(1));
+      const scrollPosition = window.scrollY + 240;
 
-      const marker = window.scrollY + window.innerHeight * 0.35;
+      if (window.scrollY < 320) {
+        setActiveSection('');
+        return;
+      }
 
-      for (const section of sectionIds) {
+      for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
-          if (marker >= top && marker < top + height) {
+          if (scrollPosition >= top && scrollPosition < top + height) {
             setActiveSection(section);
             break;
           }
@@ -47,156 +41,172 @@ export function Navbar() {
       }
     };
 
-    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+
+    const handleClickOutside = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [menuOpen]);
+
   return (
-    <>
+    <header
+      ref={headerRef}
+      className="pointer-events-none fixed inset-x-0 top-5 z-50 flex justify-center px-4"
+    >
+      {/* Skip to main content */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#059669] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
       >
         Skip to main content
       </a>
 
-      {/* Desktop rail */}
-      <header className="fixed inset-y-0 left-0 z-50 hidden w-20 flex-col items-center justify-between border-r border-zinc-200/80 bg-[#fbfbfa]/85 py-8 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#09090b]/85 lg:flex">
-        <a
-          href="#hero"
-          aria-label={`${siteConfig.name} — back to top`}
-          className="font-display text-xl tracking-tight text-zinc-900 transition-colors hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-50 dark:hover:text-emerald-400"
-        >
-          {initials}
-        </a>
+      <nav
+        aria-label="Primary Navigation"
+        className="glass-pill pointer-events-auto flex w-full max-w-2xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-4 sm:px-3"
+      >
+        {/* Left: Compact menu trigger + circular avatar placeholder */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/90 text-zinc-700 transition-colors hover:bg-zinc-200/80 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus-visible:ring-offset-zinc-950"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="floating-nav-drawer"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
 
-        <nav aria-label="Primary Navigation" className="flex flex-col items-center gap-7">
+          <a
+            href="#hero"
+            aria-label={`${siteConfig.name} — Back to top`}
+            className="group flex items-center gap-2 rounded-full pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-950 text-xs font-bold tracking-tight text-white ring-2 ring-[#059669]/25 transition-transform duration-200 group-hover:scale-105 dark:bg-zinc-100 dark:text-zinc-950">
+              {siteConfig.initials}
+            </span>
+          </a>
+        </div>
+
+        {/* Center Links */}
+        <div className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
-            const sectionId = item.href.slice(1);
+            const sectionId = item.href.substring(1);
             const isActive = activeSection === sectionId;
-
             return (
               <a
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? 'true' : undefined}
-                className="group flex flex-col items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-4 focus-visible:ring-offset-[#fbfbfa] dark:focus-visible:ring-offset-[#09090b]"
+                className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
+                  isActive
+                    ? 'text-zinc-950 dark:text-white'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
+                }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`h-4 w-px transition-colors ${
-                    isActive
-                      ? 'bg-emerald-500'
-                      : 'bg-transparent group-hover:bg-zinc-400 dark:group-hover:bg-zinc-600'
-                  }`}
-                />
-                <span className="font-mono text-[8px] tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
-                  {item.index}
-                </span>
-                <span
-                  className={`text-[9px] uppercase tracking-[0.18em] transition-colors ${
-                    isActive
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : 'text-zinc-500 group-hover:text-zinc-900 dark:text-zinc-400 dark:group-hover:text-zinc-100'
-                  }`}
-                >
-                  {item.label}
-                </span>
+                {isActive && (
+                  <motion.span
+                    layoutId="activeGlassNavPill"
+                    className="absolute inset-0 -z-10 rounded-full bg-zinc-900/[0.06] dark:bg-white/10"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {item.label}
               </a>
             );
           })}
-        </nav>
+        </div>
 
-        <div className="flex flex-col items-center gap-4">
+        {/* Right: Theme Toggle + High-contrast Pill CTA */}
+        <div className="flex items-center gap-2">
           <ThemeToggle />
+
           <a
-            href={siteConfig.calendarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Schedule a call"
-            className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-2 text-emerald-600 transition-colors hover:bg-emerald-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-emerald-400"
+            href="#contact"
+            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:text-sm"
           >
-            <CalendarDays className="h-4 w-4" />
+            <span>Book a call</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
-      </header>
+      </nav>
 
-      {/* Mobile bar */}
-      <header className="fixed inset-x-0 top-0 z-50 lg:hidden">
-        <div
-          className={`flex h-14 items-center justify-between border-b border-zinc-200/80 bg-[#fbfbfa]/90 px-4 backdrop-blur-xl transition-shadow dark:border-zinc-800/80 dark:bg-[#09090b]/90 ${
-            scrolled ? 'shadow-sm shadow-black/5 dark:shadow-black/20' : ''
-          }`}
-        >
-          <a
-            href="#hero"
-            aria-label={`${siteConfig.name} — back to top`}
-            className="font-display text-lg tracking-tight text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-50"
+      {/* Dropdown / Mobile Drawer below the glass pill */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="floating-nav-drawer"
+            role="dialog"
+            aria-label="Quick navigation drawer"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="glass-pill pointer-events-auto absolute top-[4.6rem] mx-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl p-4"
           >
-            {initials}
-          </a>
-
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-md border border-zinc-200/80 bg-zinc-100 p-2 text-zinc-700 transition-colors hover:bg-zinc-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:border-zinc-700/60 dark:bg-zinc-800/70 dark:text-zinc-300 dark:hover:bg-zinc-800"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation-menu"
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.nav
-              id="mobile-navigation-menu"
-              aria-label="Mobile Navigation"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-              className="fixed inset-0 top-14 z-40 flex flex-col bg-[#fbfbfa] px-6 pb-10 pt-8 dark:bg-[#09090b]"
-            >
-              <div className="flex flex-col divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-                {navItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="group flex items-baseline justify-between py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                  >
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-mono text-[9px] tracking-[0.2em] text-zinc-400">
-                        {item.index}
-                      </span>
-                      <span className="font-display text-3xl tracking-tight text-zinc-900 transition-colors group-hover:text-emerald-600 dark:text-zinc-50 dark:group-hover:text-emerald-400">
-                        {item.label}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400" />
-                  </a>
-                ))}
+            <div className="mb-3 flex items-center justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
+              <div>
+                <p className="font-handwriting text-xl font-bold leading-none text-[#059669] dark:text-emerald-400">
+                  Navigate
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  {siteConfig.name} • {siteConfig.location}
+                </p>
               </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#059669]/10 px-2.5 py-1 text-[11px] font-medium text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                {siteConfig.statusBadge}
+              </span>
+            </div>
 
+            <div className="flex flex-col gap-1">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-zinc-200 dark:hover:bg-zinc-800/80 dark:hover:text-emerald-400"
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-3 border-t border-zinc-200/80 pt-3 dark:border-zinc-800">
               <a
                 href={siteConfig.calendarUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                onClick={() => setMenuOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
               >
-                <CalendarDays className="h-4 w-4" />
-                Schedule a call
+                <Calendar className="h-4 w-4" aria-hidden="true" />
+                <span>Schedule a 20-min call</span>
               </a>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
