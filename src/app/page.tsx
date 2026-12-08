@@ -9,7 +9,7 @@ import { Footer } from '@/components/sections/Footer';
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col min-h-screen">
+    <div className="relative flex min-h-screen flex-col lg:pl-20">
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />

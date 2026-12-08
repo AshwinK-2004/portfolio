@@ -1,148 +1,229 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { siteConfig, socialLinks, keyMetrics } from '@/data/portfolioData';
-import { ArrowDown, Github, Linkedin, Twitter, Mail, Sparkles, Terminal } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Twitter,
+  Mail,
+  Sparkles,
+} from 'lucide-react';
 
 const iconMap: Record<string, React.ReactNode> = {
-  github: <Github className="w-4 h-4" />,
-  linkedin: <Linkedin className="w-4 h-4" />,
-  twitter: <Twitter className="w-4 h-4" />,
-  mail: <Mail className="w-4 h-4" />,
+  github: <Github className="h-3.5 w-3.5" />,
+  linkedin: <Linkedin className="h-3.5 w-3.5" />,
+  twitter: <Twitter className="h-3.5 w-3.5" />,
+  mail: <Mail className="h-3.5 w-3.5" />,
+};
+
+const nameParts = siteConfig.name.trim().split(/\s+/);
+const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : '';
+const firstName =
+  nameParts.length > 1 ? nameParts.slice(0, -1).join(' ') : siteConfig.name;
+
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+const item: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 140, damping: 20 },
+  },
 };
 
 export function Hero() {
   return (
-    <section id="hero" aria-label="Introduction and Overview" className="relative min-h-[90vh] flex flex-col justify-center items-center text-center pt-28 pb-16 px-4 max-w-4xl mx-auto">
-      {/* Background ambient glow circles */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[350px] bg-gradient-to-tr from-emerald-500/10 via-indigo-500/10 to-transparent blur-3xl rounded-full -z-10"
-      />
-
-      {/* Availability Status Badge */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/80 text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-6 shadow-sm"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-        </span>
-        <span>{siteConfig.statusBadge}</span>
-      </motion.div>
-
-      {/* Avatar / Visual Anchor */}
-      <motion.div
-        initial={{ scale: 0.85, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.1, type: 'spring', stiffness: 200 }}
-        className="relative mb-6"
-      >
-        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-500 via-indigo-500 to-emerald-400 shadow-xl shadow-emerald-500/10">
-          <div className="w-full h-full rounded-full bg-zinc-100 dark:bg-[#121215] flex items-center justify-center text-zinc-800 dark:text-zinc-200">
-            <Terminal className="w-10 h-10 text-emerald-500" />
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Main Title & Role */}
-      <motion.h1
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-4"
-      >
-        Hi, I&apos;m <span className="bg-gradient-to-r from-emerald-500 via-teal-400 to-indigo-500 bg-clip-text text-transparent">{siteConfig.name}</span>
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300 max-w-2xl mb-4 leading-relaxed"
-      >
-        {siteConfig.title}
-      </motion.p>
-
-      <motion.p
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.35 }}
-        className="text-sm sm:text-base text-zinc-500 dark:text-zinc-400 max-w-xl mb-8 leading-relaxed"
-      >
-        {siteConfig.tagline}
-      </motion.p>
-
-      {/* Action Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="flex flex-wrap items-center justify-center gap-3 mb-10"
-      >
-        <a
-          href="#projects"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+    <section
+      id="hero"
+      aria-label="Introduction and overview"
+      className="relative px-6 pb-20 pt-28 sm:px-8 lg:px-12 lg:pb-28 lg:pt-32"
+    >
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-10">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="visible"
+          className="lg:col-span-7"
         >
-          <span>Explore Work</span>
-          <ArrowDown className="w-4 h-4" />
-        </a>
-        <a
-          href="#contact"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-zinc-100 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700/80 transition-all hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
-        >
-          <span>Get in Touch</span>
-        </a>
-      </motion.div>
-
-      {/* Social Links Row */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.45 }}
-        className="flex items-center gap-3 mb-14"
-      >
-        {socialLinks.map((social) => (
-          <a
-            key={social.platform}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            className="p-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800/70 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-emerald-500 dark:hover:text-emerald-400 border border-zinc-200 dark:border-zinc-700/60 transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          <motion.div
+            variants={item}
+            className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400"
           >
-            {iconMap[social.icon] || <Sparkles className="w-4 h-4" />}
-          </a>
-        ))}
-      </motion.div>
+            <span>01</span>
+            <span aria-hidden="true" className="h-px w-10 bg-emerald-500/40" />
+            <span>Portfolio / 2026</span>
+          </motion.div>
 
-      {/* Key Metrics Strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.5 }}
-        className="w-full grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/40 border border-zinc-200/80 dark:border-zinc-800/80 backdrop-blur-sm"
-      >
-        {keyMetrics.map((metric, idx) => (
-          <div key={idx} className="flex flex-col items-center p-2 text-center">
-            <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 font-mono">
-              {metric.value}
-            </span>
-            <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mt-1">
-              {metric.label}
-            </span>
-            {metric.description && (
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 hidden sm:block">
-                {metric.description}
+          <motion.h1
+            variants={item}
+            className="mt-6 font-display text-[clamp(3.75rem,10vw,7.5rem)] leading-[0.88] tracking-tight text-zinc-900 dark:text-zinc-50"
+          >
+            {firstName}
+            {lastName ? (
+              <>
+                {' '}
+                <span className="italic text-emerald-600 dark:text-emerald-400">
+                  {lastName}
+                </span>
+              </>
+            ) : null}
+            <span className="text-emerald-500">.</span>
+          </motion.h1>
+
+          <motion.p
+            variants={item}
+            className="mt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400 sm:text-[11px]"
+          >
+            {siteConfig.title}
+          </motion.p>
+
+          <motion.p
+            variants={item}
+            className="mt-4 max-w-md text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg"
+          >
+            {siteConfig.tagline}
+          </motion.p>
+
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-md bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+            >
+              <span>Explore work</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-md border border-zinc-300 bg-white/60 px-5 py-3 text-sm font-semibold text-zinc-800 transition-colors hover:border-zinc-400 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-zinc-700 dark:bg-white/[0.03] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-white/[0.06]"
+            >
+              <span>Start a conversation</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </motion.div>
+
+          <motion.div variants={item} className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.platform}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="group inline-flex items-center gap-2 border-b border-transparent pb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-500 transition-colors hover:border-emerald-500/50 hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-400 dark:hover:text-emerald-400"
+              >
+                {iconMap[social.icon] || <Sparkles className="h-3.5 w-3.5" />}
+                <span>{social.platform}</span>
+              </a>
+            ))}
+          </motion.div>
+        </motion.div>
+
+        <motion.aside
+          variants={item}
+          initial="hidden"
+          animate="visible"
+          aria-label="Profile summary"
+          className="lg:col-span-5 lg:pl-4"
+        >
+          <div className="relative border border-zinc-200 bg-white/50 p-6 dark:border-zinc-800 dark:bg-white/[0.02] sm:p-8">
+            <span
+              aria-hidden="true"
+              className="absolute -left-px -top-px h-2 w-2 border-l border-t border-emerald-500/60"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -right-px -top-px h-2 w-2 border-r border-t border-emerald-500/60"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-px -left-px h-2 w-2 border-b border-l border-emerald-500/60"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-emerald-500/60"
+            />
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-400">
+                Dossier
               </span>
-            )}
+              <span className="inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                </span>
+                {siteConfig.statusBadge}
+              </span>
+            </div>
+
+            <dl className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
+                  Base
+                </dt>
+                <dd className="text-sm text-zinc-700 dark:text-zinc-300">
+                  {siteConfig.location}
+                </dd>
+              </div>
+              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
+                  Focus
+                </dt>
+                <dd className="text-sm text-zinc-700 dark:text-zinc-300">
+                  {siteConfig.availability}
+                </dd>
+              </div>
+              <div className="grid grid-cols-[72px_1fr] gap-4 py-3">
+                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-400">
+                  Email
+                </dt>
+                <dd className="truncate text-sm">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-emerald-600 dark:text-zinc-300 dark:decoration-zinc-700 dark:hover:text-emerald-400"
+                  >
+                    {siteConfig.email}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-zinc-200 bg-zinc-200 dark:border-zinc-800 dark:bg-zinc-800">
+              {keyMetrics.map((metric) => (
+                <div key={metric.label} className="bg-[#fbfbfa] p-4 dark:bg-[#09090b]">
+                  <p className="font-display text-3xl leading-none tracking-tight text-zinc-900 dark:text-zinc-50">
+                    {metric.value}
+                  </p>
+                  <p className="mt-1.5 text-[9px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                    {metric.label}
+                  </p>
+                  {metric.description ? (
+                    <p className="mt-1 text-[10px] leading-snug text-zinc-400 dark:text-zinc-500">
+                      {metric.description}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="#contact"
+              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-zinc-800 transition-colors hover:text-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:text-zinc-200 dark:hover:text-emerald-400"
+            >
+              <span>Start a conversation</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </div>
-        ))}
-      </motion.div>
+        </motion.aside>
+      </div>
     </section>
   );
 }

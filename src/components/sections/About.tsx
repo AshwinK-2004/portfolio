@@ -3,114 +3,117 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { siteConfig, philosophyQuote } from '@/data/portfolioData';
-import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { ShieldCheck, Cpu, Layers, Heart, Sparkles, Rocket } from 'lucide-react';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 
 const principles = [
   {
-    icon: <Cpu className="w-5 h-5 text-emerald-500" />,
-    title: 'Systems-First Mindset',
-    description: 'Prioritizing architectural clarity, failure isolation, and measurable latency over premature complexity.',
+    title: 'Systems-first mindset',
+    description:
+      'Prioritizing architectural clarity, failure isolation, and measurable latency over premature complexity.',
   },
   {
-    icon: <ShieldCheck className="w-5 h-5 text-indigo-500" />,
-    title: 'Strict Type Soundness',
-    description: 'Leveraging end-to-end typed contracts between databases, microservices, and frontends for robust releases.',
+    title: 'Strict type soundness',
+    description:
+      'Leveraging end-to-end typed contracts between databases, services, and frontends for robust releases.',
   },
   {
-    icon: <Layers className="w-5 h-5 text-teal-500" />,
-    title: 'Tactile Polish & Craft',
-    description: 'Treating responsiveness, WCAG accessibility, and fluid spring micro-interactions as first-class citizens.',
+    title: 'Tactile polish and craft',
+    description:
+      'Treating responsiveness, WCAG accessibility, and fluid micro-interactions as first-class citizens.',
   },
 ];
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-20 px-4 max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-          Background & Philosophy
-        </span>
-        <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
-          Behind the Code
-        </h2>
-      </div>
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading
+              id="about-heading"
+              index="02"
+              eyebrow="Profile"
+              title={
+                <>
+                  Systems first.
+                  <br />
+                  <span className="italic text-emerald-600 dark:text-emerald-400">
+                    Surface second.
+                  </span>
+                </>
+              }
+              description="A working note on how I approach product engineering, from architecture to the last interaction."
+            />
+          </div>
+        </div>
 
-      {/* Main Bio Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8"
-      >
-        <SpotlightCard className="p-1">
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
-              <span>Architecting Digital Products</span>
-              <Sparkles className="w-4 h-4 text-emerald-500" />
-            </h3>
-            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm sm:text-base">
+        <div className="lg:col-span-8">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+          >
+            <p className="text-lg leading-relaxed text-zinc-700 first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.7] first-letter:text-emerald-500 dark:text-zinc-300">
               {siteConfig.bio}
             </p>
-            <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm sm:text-base">
-              Based in <span className="text-zinc-900 dark:text-zinc-200 font-medium">{siteConfig.location}</span>, I bridge the gap between heavy distributed backend pipelines and intuitive, accessible user interfaces. I believe the best engineering solutions don&apos;t just function correctly under high load—they feel responsive, effortless, and dependable for every user.
+            <p className="mt-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Based in{' '}
+              <span className="font-medium text-zinc-900 dark:text-zinc-200">
+                {siteConfig.location}
+              </span>
+              , I bridge heavy distributed backends and intuitive, accessible
+              interfaces. The best engineering solutions do not just hold up under
+              load; they feel responsive, effortless, and dependable for every user.
             </p>
-          </div>
-        </SpotlightCard>
-      </motion.div>
-
-      {/* Principles 3-col Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-        {principles.map((item, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: idx * 0.1 }}
-          >
-            <div className="h-full p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
-              <div className="p-2 w-fit rounded-xl bg-white dark:bg-zinc-800 shadow-sm border border-zinc-200/50 dark:border-zinc-700/50 mb-3">
-                {item.icon}
-              </div>
-              <h4 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm mb-1.5">
-                {item.title}
-              </h4>
-              <p className="text-zinc-500 dark:text-zinc-400 text-xs leading-relaxed">
-                {item.description}
-              </p>
-            </div>
           </motion.div>
-        ))}
-      </div>
 
-      {/* Philosophy Quote Banner with inline iconography chips */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-zinc-100 dark:via-zinc-900 to-indigo-500/10 border border-zinc-200 dark:border-zinc-800 text-center"
-      >
-        <blockquote className="text-lg sm:text-2xl font-medium tracking-tight text-zinc-800 dark:text-zinc-200 leading-snug">
-          &ldquo;{philosophyQuote.prefix}{' '}
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-semibold text-base sm:text-xl align-middle mx-1">
-            <Heart className="w-4 h-4 text-emerald-500" />
-            {philosophyQuote.highlightA}
-          </span>{' '}
-          {philosophyQuote.midfix}{' '}
-          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-semibold text-base sm:text-xl align-middle mx-1">
-            <Rocket className="w-4 h-4 text-indigo-500" />
-            {philosophyQuote.highlightB}
-          </span>
-          &rdquo;
-        </blockquote>
-        <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mt-4">
-          — {philosophyQuote.author}
-        </p>
-      </motion.div>
+          <div className="mt-12 border-y border-zinc-200 dark:border-zinc-800">
+            {principles.map((principle, idx) => (
+              <motion.div
+                key={principle.title}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="grid gap-3 border-b border-zinc-200 py-6 last:border-b-0 dark:border-zinc-800 sm:grid-cols-[3rem_1fr]"
+              >
+                <span className="font-mono text-[10px] tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                    {principle.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.blockquote
+            initial={{ opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
+            className="mt-12 border-l-2 border-emerald-500 pl-6"
+          >
+            <p className="font-display text-2xl italic leading-snug text-zinc-800 dark:text-zinc-200 sm:text-3xl">
+              &ldquo;{philosophyQuote.prefix} {philosophyQuote.highlightA}{' '}
+              {philosophyQuote.midfix} {philosophyQuote.highlightB}&rdquo;
+            </p>
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">
+              — <cite className="not-italic">{philosophyQuote.author}</cite>
+            </p>
+          </motion.blockquote>
+        </div>
+      </div>
     </section>
   );
 }

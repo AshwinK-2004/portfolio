@@ -1,123 +1,127 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { experienceTimeline } from '@/data/portfolioData';
-import { Badge } from '@/components/ui/Badge';
-import { Briefcase, GraduationCap, Users, MapPin, Calendar } from 'lucide-react';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+
+type Filter = 'All' | 'Work' | 'Education' | 'Community';
+
+const filterTabs: Filter[] = ['All', 'Work', 'Education', 'Community'];
 
 export function Experience() {
-  const [activeFilter, setActiveFilter] = useState<'All' | 'Work' | 'Education' | 'Community'>('All');
+  const [activeFilter, setActiveFilter] = useState<Filter>('All');
 
   const filteredItems =
     activeFilter === 'All'
       ? experienceTimeline
       : experienceTimeline.filter((item) => item.type === activeFilter);
 
-  const filterTabs: Array<'All' | 'Work' | 'Education' | 'Community'> = ['All', 'Work', 'Education', 'Community'];
-
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="py-20 px-4 max-w-4xl mx-auto">
-      <div className="text-center mb-10">
-        <span className="text-xs font-semibold tracking-wider uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-          Career & Education
-        </span>
-        <h2 id="experience-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mt-3">
-          Milestones & Experience
-        </h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-lg mx-auto">
-          A timeline of professional engineering leadership, formal computer science education, and community initiatives.
-        </p>
-      </div>
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="px-6 py-20 sm:px-8 lg:px-12 lg:py-28"
+    >
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading
+              id="experience-heading"
+              index="05"
+              eyebrow="Record"
+              title={
+                <>
+                  A record of
+                  <br />
+                  <span className="italic text-emerald-600 dark:text-emerald-400">
+                    building and learning.
+                  </span>
+                </>
+              }
+              description="Professional engineering leadership, formal computer science education, and community initiatives."
+            />
+          </div>
+        </div>
 
-      {/* Filter Tabs */}
-      <div role="tablist" aria-label="Experience filters" className="flex justify-center gap-2 mb-12">
-        {filterTabs.map((tab) => (
-          <button
-            key={tab}
-            role="tab"
-            aria-selected={activeFilter === tab}
-            onClick={() => setActiveFilter(tab)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
-              activeFilter === tab
-                ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-sm'
-                : 'text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/60 hover:bg-zinc-200 dark:hover:bg-zinc-700/60'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      {/* Vertical Timeline */}
-      <div className="relative pl-6 sm:pl-8 border-l-2 border-zinc-200 dark:border-zinc-800 space-y-12">
-        <AnimatePresence mode="popLayout">
-          {filteredItems.map((item, idx) => {
-            const isWork = item.type === 'Work';
-            const isEdu = item.type === 'Education';
-
-            return (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="relative group"
+        <div className="lg:col-span-8">
+          <div className="flex flex-wrap gap-5 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveFilter(tab)}
+                aria-pressed={activeFilter === tab}
+                className={`border-b-2 pb-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                  activeFilter === tab
+                    ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400'
+                    : 'border-transparent text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-200'
+                }`}
               >
-                {/* Node circle on timeline */}
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1 flex items-center justify-center w-8 h-8 rounded-full bg-white dark:bg-[#121215] border-2 border-emerald-500 shadow-md shadow-emerald-500/10">
-                  {isWork ? (
-                    <Briefcase className="w-3.5 h-3.5 text-emerald-500" />
-                  ) : isEdu ? (
-                    <GraduationCap className="w-3.5 h-3.5 text-indigo-500" />
-                  ) : (
-                    <Users className="w-3.5 h-3.5 text-teal-500" />
-                  )}
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          <div>
+            {filteredItems.map((entry, idx) => (
+              <motion.article
+                key={entry.id}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                className="grid gap-3 border-b border-zinc-200 py-7 dark:border-zinc-800 sm:grid-cols-[120px_1fr] sm:gap-6"
+              >
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+                    {entry.period}
+                  </p>
+                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
+                    {entry.type}
+                  </p>
                 </div>
 
-                {/* Content Box */}
-                <div className="p-6 rounded-2xl bg-zinc-50/80 dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800/80 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">
-                      <Calendar className="w-3 h-3" />
-                      {item.period}
-                    </span>
-                    <span className="text-xs font-medium text-zinc-500 flex items-center gap-1">
-                      <MapPin className="w-3 h-3" />
-                      {item.location}
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="font-display text-2xl leading-tight text-zinc-900 dark:text-zinc-50">
+                      {entry.role}
+                    </h3>
+                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500">
+                      {entry.location}
                     </span>
                   </div>
+                  <p className="mt-1 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    {entry.companyOrInstitution}
+                  </p>
 
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                    {item.role}
-                  </h3>
-                  <h4 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3">
-                    {item.companyOrInstitution}
-                  </h4>
-
-                  <ul className="space-y-1.5 mb-4 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                    {item.description.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2">
-                        <span className="text-emerald-500 font-bold mt-0.5">•</span>
+                  <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
+                    {entry.description.map((bullet, bulletIdx) => (
+                      <li key={bulletIdx} className="flex gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-px w-3 shrink-0 bg-emerald-500/60"
+                        />
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-zinc-200/60 dark:border-zinc-800/60">
-                    {item.badges.map((badge) => (
-                      <Badge key={badge} variant="outline" size="sm">
+                  <div className="mt-4 flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400">
+                    {entry.badges.map((badge) => (
+                      <span
+                        key={badge}
+                        className="border border-zinc-200 px-2 py-0.5 dark:border-zinc-800"
+                      >
                         {badge}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
                 </div>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
+              </motion.article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

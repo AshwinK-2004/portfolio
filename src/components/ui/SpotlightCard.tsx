@@ -11,7 +11,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function SpotlightCard({
   children,
-  spotlightColor = 'rgba(16, 185, 129, 0.15)', // subtle emerald glow
+  spotlightColor = 'rgba(16, 185, 129, 0.16)',
   className = '',
   ...props
 }: SpotlightCardProps) {
@@ -35,7 +35,7 @@ export function SpotlightCard({
     opacity.set(0);
   };
 
-  const background = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 80%)`;
+  const background = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 78%)`;
 
   return (
     <div
@@ -43,11 +43,11 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative rounded-2xl p-[1px] overflow-hidden bg-zinc-200/80 dark:bg-zinc-800/80 transition-shadow duration-300 ${className}`}
+      className={`relative overflow-hidden rounded-lg border border-zinc-200/90 bg-zinc-200/60 p-px transition-colors duration-300 hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-zinc-800/60 dark:hover:border-zinc-700 ${className}`}
       {...props}
     >
-      {/* Spotlight layer */}
       <motion.div
+        aria-hidden="true"
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity,
@@ -55,8 +55,7 @@ export function SpotlightCard({
         }}
       />
 
-      {/* Surface content */}
-      <div className="relative rounded-[15px] bg-white dark:bg-[#121215] p-6 h-full flex flex-col justify-between">
+      <div className="relative flex h-full flex-col rounded-md bg-white p-6 dark:bg-[#0f0f11] sm:p-7">
         {children}
       </div>
     </div>
