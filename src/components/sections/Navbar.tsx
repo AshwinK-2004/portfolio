@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Menu, X, ArrowUpRight, Check, Mail } from 'lucide-react';
@@ -18,6 +19,7 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedCta, setCopiedCta] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -99,7 +101,7 @@ export function Navbar() {
         aria-label="Primary Navigation"
         className="glass-pill pointer-events-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3"
       >
-        {/* Left: Compact menu trigger + AK geometric monogram avatar */}
+        {/* Left: Compact menu trigger + circular portrait avatar (/images/portrait.jpg with AK fallback) */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -117,10 +119,20 @@ export function Navbar() {
             aria-label={`${siteConfig.name} — Back to top`}
             className="group relative flex items-center rounded-full p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
           >
-            {/* Ready to swap with public/images/portrait.png later */}
             <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#059669] via-emerald-600 to-[#d97706] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105">
-              <span className="flex h-full w-full items-center justify-center rounded-full bg-zinc-950 font-mono text-[11px] font-bold tracking-tight text-white dark:bg-zinc-900">
-                {siteConfig.initials}
+              <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 font-mono text-[11px] font-bold tracking-tight text-white dark:bg-zinc-900">
+                {!avatarError ? (
+                  <Image
+                    src="/images/portrait.jpg"
+                    alt={`${siteConfig.name} avatar`}
+                    fill
+                    sizes="36px"
+                    className="object-cover object-top"
+                    onError={() => setAvatarError(true)}
+                  />
+                ) : (
+                  siteConfig.initials
+                )}
               </span>
             </span>
           </a>

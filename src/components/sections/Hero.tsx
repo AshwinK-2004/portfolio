@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { siteConfig, socialLinks, keyMetrics } from '@/data/portfolioData';
 import {
@@ -19,6 +20,8 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export function Hero() {
+  const [portraitError, setPortraitError] = useState(false);
+
   return (
     <section
       id="hero"
@@ -108,73 +111,86 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Column: Geometric Developer Monogram Badge Frame + Edge Status Pills */}
+        {/* Right Column: Portrait Frame (/images/portrait.jpg) with AK Monogram Fallback + Edge Status Pills */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
           className="relative mx-auto w-full max-w-[410px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
-          {/* Portrait / Developer Badge Frame (ready to swap in public/images/portrait.png later) */}
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215]">
             <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-br from-zinc-100 via-[#fafafa] to-emerald-50/70 dark:from-zinc-900 dark:via-[#141418] dark:to-emerald-950/30">
-              {/* Architectural subtle grid lines */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.04)_1px,transparent_1px)] bg-[size:28px_28px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
-              />
-
-              {/* Soft warm amber + emerald ambient washes */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#059669]/15 blur-2xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#d97706]/15 blur-2xl"
-              />
-
-              {/* Top technical coordinate bar */}
-              <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-zinc-400 dark:text-zinc-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <Terminal className="h-3 w-3 text-[#059669]" aria-hidden="true" />
-                  {siteConfig.handle}
-                </span>
-                <span>06.9271° N, 79.8612° E</span>
-              </div>
-
-              {/* Intentional Geometric Monogram Centerpiece (AK) */}
-              <div className="relative z-10 flex flex-col items-center px-6 text-center">
-                <div className="relative flex h-36 w-36 items-center justify-center">
-                  {/* Outer rotated geometric frame */}
+              {!portraitError ? (
+                <>
+                  <Image
+                    src="/images/portrait.jpg"
+                    alt={`${siteConfig.name} portrait`}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 410px, 390px"
+                    className="object-cover object-top transition-transform duration-500"
+                    onError={() => setPortraitError(true)}
+                  />
+                  {/* Subtle bottom vignette to keep floating corner status pill legible */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 rotate-6 rounded-[2rem] border border-[#059669]/25 bg-[#059669]/[0.04] dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-zinc-950/30 via-transparent to-transparent"
                   />
-                  {/* Counter-rotated warm amber geometric frame */}
+                </>
+              ) : (
+                <>
+                  {/* Fallback Architectural Grid & AK Monogram if portrait fails to load */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-2 -rotate-6 rounded-[1.75rem] border border-[#d97706]/25 bg-[#d97706]/[0.04] dark:border-amber-500/25 dark:bg-amber-500/[0.05]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(9,9,11,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(9,9,11,0.04)_1px,transparent_1px)] bg-[size:28px_28px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
                   />
-                  {/* Core Monogram Medallion */}
-                  <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-zinc-200/90 bg-white/95 shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/95">
-                    <span className="text-4xl font-extrabold tracking-[-0.05em] text-zinc-950 dark:text-white">
-                      {siteConfig.initials}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#059669]/15 blur-2xl"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#d97706]/15 blur-2xl"
+                  />
+
+                  <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-zinc-400 dark:text-zinc-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Terminal className="h-3 w-3 text-[#059669]" aria-hidden="true" />
+                      {siteConfig.handle}
                     </span>
-                    <span className="mt-1 flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
-                    </span>
+                    <span>06.9271° N, 79.8612° E</span>
                   </div>
-                </div>
 
-                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
-                  AI • Full-Stack • Embedded
-                </p>
-                <p className="mt-1 font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
-                  SLIIT • Artificial Intelligence
-                </p>
-              </div>
+                  <div className="relative z-10 flex flex-col items-center px-6 text-center">
+                    <div className="relative flex h-36 w-36 items-center justify-center">
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 rotate-6 rounded-[2rem] border border-[#059669]/25 bg-[#059669]/[0.04] dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-2 -rotate-6 rounded-[1.75rem] border border-[#d97706]/25 bg-[#d97706]/[0.04] dark:border-amber-500/25 dark:bg-amber-500/[0.05]"
+                      />
+                      <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-zinc-200/90 bg-white/95 shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/95">
+                        <span className="text-4xl font-extrabold tracking-[-0.05em] text-zinc-950 dark:text-white">
+                          {siteConfig.initials}
+                        </span>
+                        <span className="mt-1 flex items-center gap-1">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
+                      AI • Full-Stack • Embedded
+                    </p>
+                    <p className="mt-1 font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
+                      SLIIT • Artificial Intelligence
+                    </p>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Subtle Floating Corner Action Badge (bottom-right) */}

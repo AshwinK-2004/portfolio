@@ -12,6 +12,7 @@ import {
 export const siteConfig = {
   name: "Ashwin Ketheeswaran",
   initials: "AK",
+  portraitUrl: "/images/portrait.jpg",
   handle: "@AshwinK-2004",
   handleUrl: "https://github.com/AshwinK-2004",
   githubUrl: "https://github.com/AshwinK-2004",
