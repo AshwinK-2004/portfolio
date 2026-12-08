@@ -174,7 +174,7 @@ export function Navbar() {
             type="button"
             onClick={handleGetInTouch}
             aria-live="polite"
-            className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:px-4 sm:text-sm"
           >
             {copiedCta ? (
               <>

@@ -77,7 +77,7 @@ export function FloatingBottomDock() {
             transition={{ duration: 0.25, ease: 'easeOut' }}
             className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
           >
-            <div className="glass-pill pointer-events-auto flex max-w-full items-center gap-2.5 rounded-full py-2 pl-3 pr-2 sm:gap-3.5 sm:pl-4">
+            <div className="glass-pill pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full py-2 pl-3 pr-2 sm:max-w-full sm:gap-3.5 sm:pl-4">
               {/* Handwritten accent badge */}
               <span className="inline-flex shrink-0 items-center rounded-full bg-[#d97706]/15 px-2.5 py-0.5 font-handwriting text-base font-bold leading-none text-[#b45309] dark:bg-amber-500/20 dark:text-amber-300">
                 {siteConfig.dockBadge}

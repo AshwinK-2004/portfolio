@@ -26,7 +26,7 @@ export function Hero() {
     <section
       id="hero"
       aria-label="Introduction and overview"
-      className="relative mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8"
+      className="relative mx-auto max-w-6xl scroll-mt-28 px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8"
     >
       <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Editorial Intro + Social Glass Row + 2-Col Metric Strip */}

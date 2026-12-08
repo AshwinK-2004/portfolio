@@ -31,7 +31,11 @@ export function Experience() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       {/* EDUCATION & CREDENTIALS LEDGER */}
-      <section id="education" aria-labelledby="education-heading">
+      <section
+        id="education"
+        aria-labelledby="education-heading"
+        className="scroll-mt-28"
+      >
         <div className="max-w-2xl">
           <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
             My academic journey
@@ -103,18 +107,16 @@ export function Experience() {
                           >
                             {/* Stylized Thumbnail Frame */}
                             <div
-                              className={`relative flex h-16 w-20 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border p-2 ${
-                                cred.accent === 'amber'
+                              className={`relative flex h-16 w-20 shrink-0 flex-col items-center justify-center overflow-hidden rounded-xl border p-2 ${cred.accent === 'amber'
                                   ? 'border-[#d97706]/25 bg-amber-50/80 dark:border-amber-500/30 dark:bg-amber-950/30'
                                   : 'border-[#059669]/25 bg-emerald-50/80 dark:border-emerald-500/30 dark:bg-emerald-950/30'
-                              }`}
+                                }`}
                             >
                               <FileBadge2
-                                className={`h-5 w-5 ${
-                                  cred.accent === 'amber'
+                                className={`h-5 w-5 ${cred.accent === 'amber'
                                     ? 'text-[#d97706] dark:text-amber-400'
                                     : 'text-[#059669] dark:text-emerald-400'
-                                }`}
+                                  }`}
                                 aria-hidden="true"
                               />
                               <span className="mt-1 font-mono text-[9px] font-semibold text-zinc-500 dark:text-zinc-400">
@@ -157,7 +159,7 @@ export function Experience() {
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="mt-20 sm:mt-28"
+        className="mt-20 scroll-mt-28 sm:mt-28"
       >
         <div className="max-w-2xl">
           <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
@@ -246,11 +248,10 @@ export function Experience() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span
-                    className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${
-                      activeCredential.accent === 'amber'
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${activeCredential.accent === 'amber'
                         ? 'bg-[#d97706]/15 text-[#d97706]'
                         : 'bg-[#059669]/15 text-[#059669]'
-                    }`}
+                      }`}
                   >
                     <Award className="h-5 w-5" aria-hidden="true" />
                   </span>

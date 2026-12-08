@@ -46,7 +46,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Centered Editorial Statement */}
       <div className="mx-auto max-w-4xl text-center">
@@ -175,7 +175,7 @@ export function About() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <div className="flex flex-wrap items-center gap-4 border-l border-white/25 pl-4">
+              <div className="flex flex-wrap items-center gap-4 sm:border-l sm:border-white/25 sm:pl-4">
                 {showcaseHighlight.stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <span className="font-mono text-sm font-bold text-white">

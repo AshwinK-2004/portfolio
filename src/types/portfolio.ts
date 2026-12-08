@@ -15,10 +15,13 @@ export type ProjectCategory = "Full-Stack" | "AI / ML" | "Hardware";
 
 export interface Project {
   id: string;
+  slug: string;
   title: string;
   category: ProjectCategory;
   description: string;
-  fullDescription?: string;
+  problem: string;
+  architectureHighlights: string[];
+  outcome: string;
   tags: string[];
   role: string;
   year: string;

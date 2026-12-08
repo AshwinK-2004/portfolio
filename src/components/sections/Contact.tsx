@@ -11,13 +11,26 @@ import {
   Linkedin,
   Send,
   FolderGit2,
+  AlertCircle,
+  Mail,
+  Loader2,
 } from 'lucide-react';
+
+type FormStatus =
+  | 'idle'
+  | 'submitting'
+  | 'submitted'
+  | 'fallback'
+  | 'error';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formState, setFormState] = useState<'idle' | 'submitting' | 'submitted'>(
-    'idle'
-  );
+  const [formState, setFormState] = useState<FormStatus>('idle');
+  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [validationError, setValidationError] = useState<string>('');
+  const [botcheck, setBotcheck] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -34,28 +47,113 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormState('submitting');
-    const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${formData.name}`
-    );
+  const buildFallbackMailto = () => {
+    const trimmedName = formData.name.trim() || 'Visitor';
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
     );
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    setTimeout(() => {
+    return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+  };
+
+  const validateFields = (): string | null => {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (name.length < 2) {
+      return 'Please enter your name (at least 2 characters).';
+    }
+    if (!EMAIL_REGEX.test(email)) {
+      return 'Please enter a valid email address.';
+    }
+    if (message.length < 10) {
+      return 'Please enter a message of at least 10 characters.';
+    }
+    return null;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setValidationError('');
+    setStatusMessage('');
+
+    const fieldError = validateFields();
+    if (fieldError) {
+      setValidationError(fieldError);
+      return;
+    }
+
+    // Honeypot spam trap: silently resolve if botchecked
+    if (botcheck) {
       setFormState('submitted');
+      setStatusMessage('Thank you! Your message has been received.');
       setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setFormState('idle'), 4000);
-    }, 450);
+      return;
+    }
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+
+    // Graceful fallback when Web3Forms key is not yet configured in .env.local
+    if (!accessKey) {
+      setFormState('fallback');
+      setStatusMessage(
+        'Direct form delivery is not configured in this environment yet. Use the button below to open your pre-filled email draft directly.'
+      );
+      return;
+    }
+
+    setFormState('submitting');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          subject: `Portfolio Inquiry from ${formData.name.trim()}`,
+          from_name: `${siteConfig.name} Portfolio`,
+          botcheck: false,
+        }),
+      });
+
+      const result: { success?: boolean; message?: string } =
+        await response.json();
+
+      if (response.ok && result.success) {
+        setFormState('submitted');
+        setStatusMessage(
+          'Message sent! Thank you for reaching out — I will get back to you soon.'
+        );
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setFormState('error');
+        setStatusMessage(
+          result.message ||
+            'Could not deliver the form right now. You can send your pre-filled message directly via email below.'
+        );
+      }
+    } catch {
+      setFormState('error');
+      setStatusMessage(
+        'Network error while sending message. You can send your pre-filled message directly via email below.'
+      );
+    }
   };
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
       {/* Oversized Editorial Typographic Feature Banner */}
       <div className="relative mb-20 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-zinc-200/90 bg-white px-4 py-14 text-center shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215] sm:py-20">
@@ -67,18 +165,18 @@ export function Contact() {
         <div className="relative mt-2 flex w-full items-center justify-center">
           <span
             aria-hidden="true"
-            className="select-none text-[24vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#059669] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
+            className="select-none text-[22vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#059669] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
           >
             {siteConfig.editorialWordmark}
           </span>
 
           {/* Overlapping Floating Glass Pill Action Buttons */}
-          <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 px-2">
+          <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-2.5 px-2 sm:gap-3">
             <a
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-zinc-950 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:text-sm"
+              className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-zinc-950 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
               <span>View GitHub</span>
@@ -87,7 +185,7 @@ export function Contact() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-xs font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#d97706] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-amber-400 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-xs font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#d97706] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-amber-400 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <FolderGit2 className="h-4 w-4" aria-hidden="true" />
               <span>All Projects</span>
@@ -109,7 +207,7 @@ export function Contact() {
           Connect
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-          Interested in software engineering internships, AI projects, or technical collaborations in {siteConfig.location}? Copy my email directly or reach out below.
+          Interested in software engineering internships, AI projects, or technical collaborations in {siteConfig.location}? Copy my email directly or send a message below.
         </p>
       </div>
 
@@ -183,10 +281,22 @@ export function Contact() {
           </div>
         </div>
 
-        {/* Right Column: Contact Form in SpotlightCard */}
+        {/* Right Column: Web3Forms Contact Form in SpotlightCard */}
         <div className="lg:col-span-7">
           <SpotlightCard className="h-full">
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {/* Hidden Honeypot Input for Spam Protection */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -197,13 +307,19 @@ export function Contact() {
                   </label>
                   <input
                     id="contact-name"
+                    name="name"
                     type="text"
                     required
+                    minLength={2}
                     placeholder="Enter your name"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setFormData({ ...formData, name: e.target.value });
+                      if (validationError) setValidationError('');
+                      if (formState !== 'idle' && formState !== 'submitting') {
+                        setFormState('idle');
+                      }
+                    }}
                     className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                   />
                 </div>
@@ -217,13 +333,18 @@ export function Contact() {
                   </label>
                   <input
                     id="contact-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="name@company.com"
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
+                    onChange={(e) => {
+                      setFormData({ ...formData, email: e.target.value });
+                      if (validationError) setValidationError('');
+                      if (formState !== 'idle' && formState !== 'submitting') {
+                        setFormState('idle');
+                      }
+                    }}
                     className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                   />
                 </div>
@@ -238,29 +359,78 @@ export function Contact() {
                 </label>
                 <textarea
                   id="contact-message"
+                  name="message"
                   required
+                  minLength={10}
                   rows={4}
                   placeholder="Share a quick note about your team, project, or inquiry..."
                   value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
+                  onChange={(e) => {
+                    setFormData({ ...formData, message: e.target.value });
+                    if (validationError) setValidationError('');
+                    if (formState !== 'idle' && formState !== 'submitting') {
+                      setFormState('idle');
+                    }
+                  }}
                   className="w-full resize-none rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 placeholder-zinc-400 transition-colors focus:border-[#059669] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#059669]/25 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100 dark:focus:bg-zinc-900"
                 />
+              </div>
+
+              {/* Accessible Validation / Submission Feedback Region */}
+              <div aria-live="polite" className="space-y-2">
+                {validationError && (
+                  <div className="flex items-start gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-800 dark:text-amber-300">
+                    <AlertCircle
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{validationError}</span>
+                  </div>
+                )}
+
+                {formState === 'submitted' && statusMessage && (
+                  <div className="flex items-start gap-2 rounded-2xl border border-[#059669]/30 bg-[#059669]/10 px-4 py-3 text-xs font-medium text-[#047857] dark:text-emerald-300">
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{statusMessage}</span>
+                  </div>
+                )}
+
+                {(formState === 'fallback' || formState === 'error') &&
+                  statusMessage && (
+                    <div className="space-y-2.5 rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300">
+                      <p className="leading-relaxed">{statusMessage}</p>
+                      <a
+                        href={buildFallbackMailto()}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#059669] dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Send via {siteConfig.email}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                  )}
               </div>
 
               <button
                 type="submit"
                 disabled={formState === 'submitting'}
-                aria-live="polite"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 disabled:opacity-60"
               >
                 {formState === 'submitting' ? (
-                  <span>Opening mail draft...</span>
+                  <>
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Sending message...</span>
+                  </>
                 ) : formState === 'submitted' ? (
                   <>
                     <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Email draft opened</span>
+                    <span>Message sent</span>
                   </>
                 ) : (
                   <>

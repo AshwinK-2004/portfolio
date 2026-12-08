@@ -24,7 +24,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 lg:px-8"
     >
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
