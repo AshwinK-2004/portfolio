@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useTransform } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useHeroIntro } from '@/components/ui/HeroIntroContext';
 import { Menu, X, ArrowUpRight, Check, Mail } from 'lucide-react';
 import { siteConfig } from '@/data/portfolioData';
 
@@ -21,7 +22,30 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedCta, setCopiedCta] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
+  const [navInteractive, setNavInteractive] = useState(true);
   const headerRef = useRef<HTMLElement>(null);
+
+  const { heroProgress, isFullScreenIntro } = useHeroIntro();
+  const navOpacity = useTransform(heroProgress, [0, 0.72, 0.9, 1], [0, 0, 1, 1]);
+  const navY = useTransform(heroProgress, [0, 0.72, 0.9, 1], [-14, -14, 0, 0]);
+
+  useEffect(() => {
+    if (!isFullScreenIntro) {
+      setNavInteractive(true);
+      return;
+    }
+
+    const syncInteractive = (value: number) => {
+      const next = value >= 0.74;
+      setNavInteractive((prev) => (prev === next ? prev : next));
+      if (value < 0.72) {
+        setMenuOpen((prev) => (prev ? false : prev));
+      }
+    };
+
+    syncInteractive(heroProgress.get());
+    return heroProgress.on('change', syncInteractive);
+  }, [heroProgress, isFullScreenIntro]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,9 +122,14 @@ export function Navbar() {
         Skip to main content
       </a>
 
-      <nav
+      <motion.nav
         aria-label="Primary Navigation"
-        className="glass-pill pointer-events-auto flex w-full max-w-4xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3"
+        style={isFullScreenIntro ? { opacity: navOpacity, y: navY } : undefined}
+        className={`glass-pill flex w-full max-w-4xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3 ${
+          !isFullScreenIntro || navInteractive
+            ? 'pointer-events-auto'
+            : 'pointer-events-none'
+        }`}
       >
         {/* Left: Compact menu trigger + circular portrait avatar (/images/portrait.jpg with AK fallback) */}
         <div className="flex items-center gap-2">
@@ -190,7 +219,7 @@ export function Navbar() {
             )}
           </button>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Dropdown / Mobile Drawer below the glass pill */}
       <AnimatePresence>

@@ -3,12 +3,33 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '@/data/portfolioData';
+import { useHeroIntro } from '@/components/ui/HeroIntroContext';
 import { X, Check, ArrowUpRight } from 'lucide-react';
 
 export function FloatingBottomDock() {
   const [dismissed, setDismissed] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [introDockUnlocked, setIntroDockUnlocked] = useState(true);
+  const { heroProgress, isFullScreenIntro } = useHeroIntro();
+
+  useEffect(() => {
+    if (!isFullScreenIntro) {
+      setIntroDockUnlocked(true);
+      return;
+    }
+
+    const current = heroProgress.get();
+    setIntroDockUnlocked(current >= 0.86);
+
+    return heroProgress.on('change', (v) => {
+      setIntroDockUnlocked((prev) => {
+        if (!prev && v >= 0.86) return true;
+        if (prev && v < 0.78) return false;
+        return prev;
+      });
+    });
+  }, [heroProgress, isFullScreenIntro]);
 
   useEffect(() => {
     const footerEl = document.getElementById('site-footer');
@@ -40,7 +61,8 @@ export function FloatingBottomDock() {
     contactEl?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const isVisible = !dismissed && !footerVisible;
+  const isVisible =
+    !dismissed && !footerVisible && (!isFullScreenIntro || introDockUnlocked);
 
   return (
     <>

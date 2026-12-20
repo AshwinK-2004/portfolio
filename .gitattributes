@@ -6,6 +6,7 @@
 *.webp binary
 *.avif binary
 *.ico binary
+*.mp4 binary
 *.pdf binary
 *.woff binary
 *.woff2 binary
