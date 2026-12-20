@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { skillCategories } from '@/data/portfolioData';
-import { Code2, Server, Cpu } from 'lucide-react';
+import { Code2, Server, Cpu, CheckCircle2 } from 'lucide-react';
 
 const categoryIcons: Record<string, React.ReactNode> = {
   code: <Code2 className="h-4 w-4 text-[#047857] dark:text-emerald-400" aria-hidden="true" />,
@@ -98,11 +98,15 @@ export function Skills() {
                 {group.skills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200/90 bg-zinc-50/90 px-3 py-1.5 text-xs font-medium text-zinc-800 dark:border-zinc-700/70 dark:bg-zinc-800/80 dark:text-zinc-200"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-[#047857] dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300"
                   >
+                    <CheckCircle2
+                      className="h-3.5 w-3.5 shrink-0 text-[#047857] dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
                     <span>{skill.name}</span>
                     {skill.level && (
-                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      <span className="font-mono text-xs text-[#047857]/80 dark:text-emerald-300/80">
                         ({skill.level})
                       </span>
                     )}
