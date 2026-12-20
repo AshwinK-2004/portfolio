@@ -7,7 +7,17 @@ import {
   SkillCategory,
   EducationEntry,
   ExperienceItem,
+  AvailabilityInfo,
+  TechnicalNote,
 } from "@/types/portfolio";
+
+const availabilityDetails: AvailabilityInfo = {
+  badge: "Seeking 6-Mo Internship",
+  roleType: "Software Engineering / Full-Stack / AI & ML Internship",
+  duration: "6 months",
+  startDate: "Immediate / Flexible",
+  workMode: "Remote, Hybrid, or On-site (Colombo / Malabe)",
+};
 
 export const siteConfig = {
   name: "Ashwin Ketheeswaran",
@@ -18,20 +28,21 @@ export const siteConfig = {
   githubUrl: "https://github.com/AshwinK-2004",
   linkedinUrl: "https://www.linkedin.com/in/ashwin-ketheeswaran-b33317208",
   greeting: "Hello, I'm",
-  title:
-    "AI & Full-Stack Software Developer | BSc (Hons) IT Undergraduate (AI Specialization)",
-  headlineBanner: "AI SYSTEMS & FULL-STACK BUILDER",
+  title: "AI & Full-Stack Developer | BSc (Hons) IT (AI Track)",
+  headlineBanner: "AI Systems & Full-Stack Builder",
   editorialWordmark: "BUILD",
   tagline:
-    "AI & Full-Stack Software Developer pursuing a BSc (Hons) in IT (AI Specialization) at SLIIT — engineering ML pipelines, concurrency-safe backends, and embedded systems.",
-  bio: "Undergraduate pursuing a BSc (Hons) in Information Technology at SLIIT, specializing in Artificial Intelligence. Focused on machine learning pipelines, scalable backend engineering, full-stack web applications, and embedded hardware systems.",
+    "Building ML pipelines, reliable backends, and embedded systems as a BSc (Hons) IT student at SLIIT.",
+  bio: "I study IT (AI) at SLIIT. I build machine learning pipelines, full-stack web apps, and embedded hardware.",
   location: "Colombo, Western Province, Sri Lanka",
-  availability: "Open to Software & AI Engineering Opportunities",
-  statusBadge: "Open to Opportunities",
+  availability:
+    "Seeking a 6-month Software Engineering, Full-Stack, or AI & ML Internship — Immediate / Flexible (Remote, Hybrid, or On-site in Colombo / Malabe)",
+  availabilityDetails,
+  statusBadge: "Seeking 6-Mo Internship",
   heroStatusPills: [
-    "Colombo, Sri Lanka",
-    "BSc (Hons) IT (AI) • SLIIT",
-    "AI, Backend & Embedded",
+    "Colombo / Malabe, Sri Lanka",
+    "SLIIT • Year 2 Sem 2 (Jan 2028)",
+    "6-Mo SWE / Full-Stack / AI Intern",
   ],
   email: "ashwinkashwin11@gmail.com",
   dockMessage: "Let's build something impactful together",
@@ -103,9 +114,9 @@ export const showcaseHighlight: ShowcaseHighlight = {
   badge: "Engineering Focus • SLIIT AI",
   title: "Building through curiosity & code",
   description:
-    "Bridging supervised machine learning workflows, normalized relational backends, and real-time microcontroller firmware into dependable end-to-end systems.",
+    "Turning ML models, SQL databases, and ESP32 firmware into working systems.",
   duration: "3 Engineering Domains",
-  fileLabel: "ASHWIN_ARCHITECTURE_NOTES.MD",
+  fileLabel: "ashwin_architecture_notes.md",
   handle: "@AshwinK-2004",
   handleUrl: "https://github.com/AshwinK-2004",
   stats: [
@@ -143,13 +154,13 @@ export const skillCategories: SkillCategory[] = [
     category: "Languages",
     icon: "code",
     skills: [
-      { name: "Python", highlight: true },
-      { name: "Java", highlight: true },
-      { name: "TypeScript", highlight: true },
+      { name: "Python" },
+      { name: "Java" },
+      { name: "TypeScript" },
       { name: "JavaScript" },
-      { name: "C++", highlight: true },
+      { name: "C++" },
       { name: "C#" },
-      { name: "SQL", highlight: true },
+      { name: "SQL" },
       { name: "PHP" },
       { name: "R" },
     ],
@@ -158,12 +169,12 @@ export const skillCategories: SkillCategory[] = [
     category: "Web & Backend",
     icon: "server",
     skills: [
-      { name: "Next.js", highlight: true },
-      { name: "React", highlight: true },
+      { name: "Next.js" },
+      { name: "React" },
       { name: "Node.js" },
       { name: "Tailwind CSS" },
-      { name: "MySQL", highlight: true },
-      { name: "REST APIs", highlight: true },
+      { name: "MySQL" },
+      { name: "REST APIs" },
       { name: "Git" },
     ],
   },
@@ -171,10 +182,10 @@ export const skillCategories: SkillCategory[] = [
     category: "AI, Data & Hardware",
     icon: "cpu",
     skills: [
-      { name: "Machine Learning", highlight: true },
-      { name: "Data Structures & OOP", highlight: true },
+      { name: "Machine Learning" },
+      { name: "Data Structures & OOP" },
       { name: "Data Analysis" },
-      { name: "ESP32 / Arduino", highlight: true },
+      { name: "ESP32 / Arduino" },
     ],
   },
 ];
@@ -186,7 +197,7 @@ export const projects: Project[] = [
     title: "LoadMate — Agricultural Cargo-Matching Backend",
     category: "Full-Stack",
     description:
-      "Backend logistics and load-matching engine featuring heuristic vehicle scoring, rule-based dynamic pricing, concurrency-safe MySQL row-level locking, and multilingual voice/text ingestion.",
+      "A cargo-matching backend with smart vehicle scoring, dynamic pricing, safe MySQL booking locks, and voice/text input.",
     problem:
       "Agricultural shippers and transport operators needed a dependable backend to match variable cargo loads with suitable vehicles without double-booking under simultaneous requests or limiting input to single-language forms.",
     architectureHighlights: [
@@ -212,7 +223,7 @@ export const projects: Project[] = [
     title: "Auto Spare Pro — Spare-Parts Management System",
     category: "Full-Stack",
     description:
-      "End-to-end vehicle spare-parts inventory and order management platform backed by normalized EER database architecture and structured multi-module CRUD workflows.",
+      "A spare-parts inventory and order app built on a clean EER database and structured CRUD workflows.",
     problem:
       "Fragmented spare-parts catalogs and manual order tracking lead to stock inconsistencies, duplicate records, and error-prone supplier and customer workflows.",
     architectureHighlights: [
@@ -238,7 +249,7 @@ export const projects: Project[] = [
     title: "Online Shoppers Purchasing Intention ML",
     category: "AI / ML",
     description:
-      "Supervised machine learning classification pipeline featuring missing-value verification, np.log1p skewness transformations, feature engineering, and model evaluation.",
+      "An ML pipeline that checks missing data, cleans skewed values with np.log1p, and predicts buyer intent.",
     problem:
       "Raw e-commerce session telemetry contains heavily right-skewed page-duration metrics, mixed categorical and numerical attributes, and noisy behavioral signals when predicting session conversion.",
     architectureHighlights: [
@@ -264,7 +275,7 @@ export const projects: Project[] = [
     title: "ESP32 Ambient Monitor Backlighting",
     category: "Hardware",
     description:
-      "Real-time screen-synchronized bias lighting system powered by an ESP32-D0WD-V3 microcontroller, addressable RGB LEDs, custom C++ firmware, and Prismatik integration.",
+      "Screen-synced RGB lighting built with an ESP32 chip, C++ firmware, LED strips, and Prismatik.",
     problem:
       "High-contrast monitor usage in low-light workspaces causes visual strain, while generic LED controllers lack responsive per-zone screen synchronization.",
     architectureHighlights: [
@@ -286,6 +297,79 @@ export const projects: Project[] = [
   },
 ];
 
+export const technicalNotes: TechnicalNote[] = [
+  {
+    id: "note-loadmate",
+    slug: "loadmate-scoring-locking",
+    title: "Heuristic Vehicle Scoring & MySQL Pessimistic Locking in LoadMate",
+    category: "Full-Stack",
+    date: "2025",
+    readTime: "4 min read",
+    summary:
+      "How LoadMate ranks cargo matches and uses MySQL row locks to stop double-bookings.",
+    takeaways: [
+      "Weighted heuristic scoring evaluates payload fit, vehicle type, and route alignment without opaque black-box logic.",
+      "Rule-based dynamic pricing produces transparent, reproducible transport estimates from cargo and route inputs.",
+      "MySQL row-level locking (SELECT ... FOR UPDATE) inside transactions prevents race conditions on simultaneous dispatches.",
+      "Multilingual voice and text ingestion lowers friction for local shippers beyond single-language forms.",
+    ],
+    body: [
+      "Agricultural logistics matching breaks down quickly when two shippers request the same vehicle at the same moment or when matching logic relies on fragile manual lookups. In LoadMate, the backend isolates ranking, pricing, and reservation locking into distinct stages so every dispatch decision stays auditable.",
+      "Candidate vehicles first pass through a heuristic scoring engine that weighs payload compatibility, vehicle category, and route alignment. Because the pricing engine is rule-based, transport cost estimates can be explained directly from the cargo parameters and route conditions rather than behaving like a black box.",
+      "To make reservations safe under concurrency, booking writes execute inside MySQL transactions using row-level pessimistic locking (SELECT ... FOR UPDATE). Locking only the target row serializes conflicting claims cleanly while avoiding unnecessary table-wide contention, ensuring a vehicle cannot be double-allocated.",
+    ],
+    tags: ["Python", "MySQL", "REST APIs", "Concurrency"],
+    relatedProjectSlug: "loadmate",
+    accent: "emerald",
+  },
+  {
+    id: "note-esp32",
+    slug: "esp32-ambient-backlight",
+    title: "Engineering a Real-Time ESP32-D0WD-V3 Screen-Sync Backlight",
+    category: "Hardware",
+    date: "2024",
+    readTime: "3 min read",
+    summary:
+      "Sending screen colors from Prismatik over fast serial to custom C++ code on an ESP32.",
+    takeaways: [
+      "ESP32-D0WD-V3 firmware parses incoming Prismatik serial color frames continuously in C++ / Arduino.",
+      "Screen perimeter capture regions map directly to physical addressable LED indices around the monitor frame.",
+      "Structured serial framing and idle fallback states eliminate flicker between desktop capture updates.",
+    ],
+    body: [
+      "Generic monitor LED strips rely on static presets or slow app polling, which disconnects ambient lighting from what is actually on screen. This build pairs Prismatik desktop screen capture with custom C++ firmware running on an ESP32-D0WD-V3 microcontroller.",
+      "Prismatik samples perimeter screen zones and transmits compact color packets over a high-baud serial link. On the microcontroller side, the firmware validates frame boundaries before updating the addressable RGB strip so partial or noisy reads never flash incorrect colors.",
+      "Explicit coordinate mapping ties each physical LED index to its corresponding edge zone on the display, while clean idle fallback logic keeps illumination steady when desktop capture pauses or the host sleeps.",
+    ],
+    tags: ["C++", "ESP32", "Arduino", "Prismatik"],
+    relatedProjectSlug: "esp32-backlight",
+    accent: "zinc",
+  },
+  {
+    id: "note-log1p",
+    slug: "shoppers-log1p-skewness",
+    title: "Handling Right-Skewed Session Telemetry with np.log1p",
+    category: "AI / ML",
+    date: "2025",
+    readTime: "3 min read",
+    summary:
+      "Why raw page-time data hurts ML models, and how Pandas plus np.log1p fix it.",
+    takeaways: [
+      "Page-duration metrics in e-commerce sessions cluster near zero with long tails from idle or deep-browsing tabs.",
+      "np.log1p(x) compresses extreme right-skew safely without failing on zero-duration sessions.",
+      "Pairing skewness correction with missing-value checks and encoded categoricals stabilizes Scikit-Learn evaluation.",
+    ],
+    body: [
+      "In the Online Shoppers Purchasing Intention dataset, duration features for administrative, informational, and product-related pages are heavily right-skewed: many sessions record zero or brief visits, while outliers stretch orders of magnitude longer.",
+      "Before training classifiers, Pandas integrity checks verify missing values and confirm clean feature types across numerical and session-context columns. Applying np.log1p with NumPy computes log(1 + x), safely compressing heavy positive tails while keeping zero-valued observations finite and well-behaved.",
+      "Once transformed and combined with encoded categorical attributes, the feature pipeline feeds into supervised Scikit-Learn classifiers evaluated on held-out validation splits to measure predictive discrimination fairly.",
+    ],
+    tags: ["Python", "Scikit-Learn", "Pandas", "NumPy"],
+    relatedProjectSlug: "online-shoppers-ml",
+    accent: "amber",
+  },
+];
+
 export const educationLedger: EducationEntry[] = [
   {
     id: "edu-sliit",
@@ -293,16 +377,30 @@ export const educationLedger: EducationEntry[] = [
     degree:
       "BSc (Hons) in Information Technology — Specialization in Artificial Intelligence",
     institution: "Sri Lanka Institute of Information Technology (SLIIT)",
-    location: "Colombo, Sri Lanka",
-    period: "Oct 2025 – Oct 2029",
+    campus: "Malabe Campus",
+    location: "Malabe, Colombo, Sri Lanka",
+    period: "Year 2, Semester 2 • Expected Graduation: January 2028",
+    standing: "Year 2, Semester 2",
+    expectedGraduation: "January 2028",
     description:
-      "Coursework and hands-on engineering across Object-Oriented Programming, Data Structures & Algorithms, Relational Database Systems, Artificial Intelligence, and Machine Learning.",
-    highlights: [
-      "Artificial Intelligence",
-      "Machine Learning",
+      "I'm pursuing an Honours IT degree in AI at SLIIT Malabe Campus. I pair core CS classes with hands-on full-stack, ML, and hardware builds.",
+    modules: [
       "Data Structures & Algorithms",
+      "Database Management Systems (EER/SQL)",
+      "Software Engineering",
       "Object-Oriented Programming",
-      "Relational Database Systems",
+      "Machine Learning",
+    ],
+    highlights: [
+      "Data Structures & Algorithms",
+      "Database Management Systems (EER/SQL)",
+      "Software Engineering",
+      "Object-Oriented Programming",
+      "Machine Learning",
+    ],
+    activities: [
+      "Microsoft Learn Student Ambassador (MLSA) applicant",
+      "Novitech R&D — AI/ML & Data Analytics internships",
     ],
     credentials: [],
   },

@@ -45,7 +45,7 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`group relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-zinc-200/50 p-px shadow-tactile-card transition-colors duration-300 hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-zinc-800/60 dark:hover:border-zinc-700 ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-zinc-200/50 p-px shadow-tactile-card transition-colors duration-300 hover:border-zinc-300 dark:border-zinc-800/90 dark:bg-zinc-800/60 dark:hover:border-zinc-700 ${className}`}
       {...props}
     >
       <motion.div
@@ -58,7 +58,7 @@ export function SpotlightCard({
       />
 
       <div
-        className={`relative flex h-full flex-col rounded-[23px] bg-white p-6 dark:bg-[#121215] sm:p-7 ${contentClassName}`}
+        className={`relative flex h-full flex-col rounded-[15px] bg-white p-6 dark:bg-[#121215] sm:p-7 ${contentClassName}`}
       >
         {children}
       </div>

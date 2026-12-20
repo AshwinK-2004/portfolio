@@ -21,10 +21,10 @@ const config: Config = {
           950: "#09090b",
         },
         brand: {
-          emerald: "#059669",
-          emeraldDark: "#047857",
-          amber: "#d97706",
-          amberDark: "#b45309",
+          emerald: "#047857",
+          emeraldDark: "#065f46",
+          amber: "#b45309",
+          amberDark: "#92400e",
         },
       },
       fontFamily: {

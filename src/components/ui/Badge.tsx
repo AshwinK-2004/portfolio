@@ -23,9 +23,9 @@ export function Badge({
     default:
       'bg-zinc-100 text-zinc-700 border border-zinc-200/90 dark:bg-zinc-800/90 dark:text-zinc-300 dark:border-zinc-700/70',
     emerald:
-      'bg-[#059669]/10 text-[#047857] border border-[#059669]/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+      'bg-[#047857]/10 text-[#047857] border border-[#047857]/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
     amber:
-      'bg-[#d97706]/10 text-[#b45309] border border-[#d97706]/25 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+      'bg-[#f7ede2] text-[#92400e] border border-[#d97706]/25 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
     outline:
       'bg-transparent text-zinc-600 border border-zinc-300/90 dark:text-zinc-400 dark:border-zinc-700',
   }[variant];

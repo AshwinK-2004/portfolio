@@ -36,7 +36,7 @@ export function Hero() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="lg:col-span-7"
         >
-          <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+          <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
             {siteConfig.greeting}
           </p>
 
@@ -54,6 +54,7 @@ export function Hero() {
 
           {/* Row of circular glass social icon buttons (GitHub, LinkedIn, Email) */}
           <div
+            role="group"
             aria-label="Social links"
             className="mt-7 flex flex-wrap items-center gap-3"
           >
@@ -67,7 +68,7 @@ export function Hero() {
                   rel={isMail ? undefined : 'noopener noreferrer'}
                   aria-label={social.label}
                   title={social.platform}
-                  className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:text-zinc-300 dark:hover:text-emerald-400 dark:focus-visible:ring-offset-zinc-950"
+                  className="glass-pill inline-flex h-11 w-11 items-center justify-center rounded-full text-zinc-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#047857]/40 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:text-zinc-300 dark:hover:text-emerald-400 dark:focus-visible:ring-offset-zinc-950"
                 >
                   {iconMap[social.icon] || (
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +79,7 @@ export function Hero() {
 
             <a
               href="#projects"
-              className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+              className="btn-primary ml-1 px-5 py-2.5 text-sm"
             >
               <span>Explore projects</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -109,6 +110,54 @@ export function Hero() {
               </div>
             ))}
           </div>
+
+          {/* Specific Internship Availability Panel */}
+          <div className="mt-7 max-w-xl rounded-2xl border border-[#047857]/25 bg-[#047857]/[0.05] p-4 dark:border-emerald-500/30 dark:bg-emerald-950/25">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#047857] opacity-60 dark:bg-emerald-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#047857] dark:bg-emerald-400" />
+              </span>
+              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-emerald-300">
+                {siteConfig.availabilityDetails.badge}
+              </span>
+            </div>
+
+            <dl className="mt-3 grid grid-cols-1 gap-3 border-t border-[#047857]/15 pt-3 text-xs dark:border-emerald-500/20 sm:grid-cols-2">
+              <div>
+                <dt className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                  Role Type
+                </dt>
+                <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                  {siteConfig.availabilityDetails.roleType}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                  Duration
+                </dt>
+                <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                  {siteConfig.availabilityDetails.duration}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                  Availability
+                </dt>
+                <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                  {siteConfig.availabilityDetails.startDate}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                  Work Mode
+                </dt>
+                <dd className="mt-0.5 font-semibold text-zinc-900 dark:text-zinc-100">
+                  {siteConfig.availabilityDetails.workMode}
+                </dd>
+              </div>
+            </dl>
+          </div>
         </motion.div>
 
         {/* Right Column: Portrait Frame (/images/portrait.jpg) with AK Monogram Fallback + Edge Status Pills */}
@@ -118,8 +167,8 @@ export function Hero() {
           transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
           className="relative mx-auto w-full max-w-[410px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white p-3 shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215]">
-            <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[20px] bg-gradient-to-br from-zinc-100 via-[#fafafa] to-emerald-50/70 dark:from-zinc-900 dark:via-[#141418] dark:to-emerald-950/30">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-white p-3 shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215]">
+            <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-zinc-100 via-[#fafafa] to-emerald-50/70 dark:from-zinc-900 dark:via-[#141418] dark:to-emerald-950/30">
               {!portraitError ? (
                 <>
                   <Image
@@ -153,9 +202,9 @@ export function Hero() {
                     className="pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rounded-full bg-[#d97706]/15 blur-2xl"
                   />
 
-                  <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between font-mono text-[10px] font-medium tracking-wider text-zinc-400 dark:text-zinc-500">
+                  <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between font-mono text-xs font-medium tracking-wider text-zinc-600 dark:text-zinc-400">
                     <span className="inline-flex items-center gap-1.5">
-                      <Terminal className="h-3 w-3 text-[#059669]" aria-hidden="true" />
+                      <Terminal className="h-3.5 w-3.5 text-[#047857] dark:text-emerald-400" aria-hidden="true" />
                       {siteConfig.handle}
                     </span>
                     <span>06.9271° N, 79.8612° E</span>
@@ -165,27 +214,27 @@ export function Hero() {
                     <div className="relative flex h-36 w-36 items-center justify-center">
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 rotate-6 rounded-[2rem] border border-[#059669]/25 bg-[#059669]/[0.04] dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
+                        className="absolute inset-0 rotate-6 rounded-2xl border border-[#047857]/25 bg-[#047857]/[0.04] dark:border-emerald-500/25 dark:bg-emerald-500/[0.06]"
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-2 -rotate-6 rounded-[1.75rem] border border-[#d97706]/25 bg-[#d97706]/[0.04] dark:border-amber-500/25 dark:bg-amber-500/[0.05]"
+                        className="absolute inset-2 -rotate-6 rounded-2xl border border-[#d97706]/25 bg-[#d97706]/[0.04] dark:border-amber-500/25 dark:bg-amber-500/[0.05]"
                       />
-                      <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-zinc-200/90 bg-white/95 shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/95">
+                      <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-2xl border border-zinc-200/90 bg-white/95 shadow-md dark:border-zinc-700/80 dark:bg-zinc-900/95">
                         <span className="text-4xl font-extrabold tracking-[-0.05em] text-zinc-950 dark:text-white">
                           {siteConfig.initials}
                         </span>
                         <span className="mt-1 flex items-center gap-1">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#d97706]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#047857]" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#b45309]" />
                         </span>
                       </div>
                     </div>
 
-                    <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-700 dark:text-zinc-300">
+                    <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-700 dark:text-zinc-300">
                       AI • Full-Stack • Embedded
                     </p>
-                    <p className="mt-1 font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
+                    <p className="mt-1 font-handwriting text-2xl font-bold text-[#047857] dark:text-emerald-400">
                       SLIIT • Artificial Intelligence
                     </p>
                   </div>
@@ -197,11 +246,11 @@ export function Hero() {
             <a
               href="#contact"
               aria-label="Open contact section to connect"
-              className="glass-pill absolute bottom-6 right-6 z-20 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-zinc-900 transition-transform hover:-translate-y-0.5 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-zinc-100 dark:hover:text-emerald-400"
+              className="glass-pill absolute bottom-6 right-6 z-20 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-zinc-900 transition-transform hover:-translate-y-0.5 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:text-zinc-100 dark:hover:text-emerald-400"
             >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#059669] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#059669]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#047857] opacity-60 dark:bg-emerald-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#047857] dark:bg-emerald-400" />
               </span>
               <span>{siteConfig.statusBadge}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -210,6 +259,7 @@ export function Hero() {
 
           {/* Stacked Mini-Status Pills along the left edge */}
           <div
+            role="group"
             aria-label="Quick profile highlights"
             className="mt-3 flex flex-wrap gap-2 sm:absolute sm:-left-5 sm:top-12 sm:z-20 sm:mt-0 sm:flex-col sm:items-start"
           >
@@ -220,7 +270,7 @@ export function Hero() {
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    idx === 1 ? 'bg-[#d97706]' : 'bg-[#059669]'
+                    idx === 1 ? 'bg-[#b45309] dark:bg-amber-400' : 'bg-[#047857] dark:bg-emerald-400'
                   }`}
                   aria-hidden="true"
                 />

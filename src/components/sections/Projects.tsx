@@ -176,7 +176,7 @@ export function Projects() {
       {/* Editorial Section Header + Filter Pills */}
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+          <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
             Selected engineering &amp; AI builds
           </p>
           <h2
@@ -202,7 +202,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:text-sm ${
+                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:text-sm ${
                   isSelected
                     ? 'text-white dark:text-zinc-950'
                     : 'border border-zinc-200/90 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white'
@@ -234,7 +234,7 @@ export function Projects() {
                 : 'from-zinc-100 via-[#fafafa] to-zinc-200/50 dark:from-zinc-900 dark:via-[#141418] dark:to-zinc-800/40';
 
             const dotAccent =
-              project.previewAccent === 'amber' ? 'bg-[#d97706]' : 'bg-[#059669]';
+              project.previewAccent === 'amber' ? 'bg-[#b45309] dark:bg-amber-400' : 'bg-[#047857] dark:bg-emerald-400';
 
             return (
               <motion.article
@@ -258,7 +258,7 @@ export function Projects() {
                   <div>
                     {/* Crisp Visual Preview Frame */}
                     <div
-                      className={`relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-zinc-200/80 bg-gradient-to-br p-4 dark:border-zinc-800/90 ${previewGradient}`}
+                      className={`relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-gradient-to-br p-4 dark:border-zinc-800/90 ${previewGradient}`}
                     >
                       {/* Architectural dot grid inside preview frame */}
                       <div
@@ -269,22 +269,22 @@ export function Projects() {
                       <div className="relative z-10 flex h-full flex-col justify-between">
                         {/* Top preview chrome */}
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/90 dark:text-zinc-300">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-2.5 py-1 font-mono text-xs font-medium text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/90 dark:text-zinc-300">
                             <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
                             {project.category}
                           </span>
-                          <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
                             {project.year}
                           </span>
                         </div>
 
                         {/* Stylized interactive wireframe/mockup centerpiece */}
                         <div className="mx-auto my-2 w-full max-w-[85%] rounded-xl border border-zinc-200/90 bg-white/90 p-3 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-900/90">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10px] font-semibold tracking-wider text-zinc-500 dark:text-zinc-400">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate font-mono text-xs font-semibold tracking-wider text-zinc-600 dark:text-zinc-400">
                               {project.previewLabel}
                             </span>
-                            <div className="flex gap-1" aria-hidden="true">
+                            <div className="flex shrink-0 gap-1" aria-hidden="true">
                               <span className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                               <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
                             </div>
@@ -293,7 +293,7 @@ export function Projects() {
                             <div className="h-2 w-3/4 rounded-full bg-zinc-200/90 dark:bg-zinc-800" />
                             <div className="grid grid-cols-3 gap-1.5">
                               <div className="h-7 rounded-lg bg-zinc-100 dark:bg-zinc-800/80" />
-                              <div className="h-7 rounded-lg bg-[#059669]/15 dark:bg-emerald-500/15" />
+                              <div className="h-7 rounded-lg bg-[#047857]/15 dark:bg-emerald-500/15" />
                               <div className="h-7 rounded-lg bg-[#d97706]/15 dark:bg-amber-500/15" />
                             </div>
                           </div>
@@ -301,9 +301,9 @@ export function Projects() {
 
                         {/* Bottom preview metric */}
                         {project.metrics ? (
-                          <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-zinc-950/90 px-3 py-1 text-[11px] font-medium text-white dark:bg-zinc-100 dark:text-zinc-950">
+                          <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-zinc-950/90 px-3 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-950">
                             <TrendingUp
-                              className="h-3 w-3 text-[#34d399] dark:text-[#059669]"
+                              className="h-3.5 w-3.5 text-[#34d399] dark:text-[#047857]"
                               aria-hidden="true"
                             />
                             <span>{project.metrics}</span>
@@ -316,7 +316,7 @@ export function Projects() {
 
                     {/* Role + Title + Description */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
                         {project.role}
                       </span>
                       {project.featured && (
@@ -326,7 +326,7 @@ export function Projects() {
                       )}
                     </div>
 
-                    <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-[#059669] dark:text-zinc-50 dark:group-hover:text-emerald-400 sm:text-xl">
+                    <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-[#047857] dark:text-zinc-50 dark:group-hover:text-emerald-400 sm:text-xl">
                       <button
                         type="button"
                         onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
@@ -356,7 +356,7 @@ export function Projects() {
                       type="button"
                       onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
                       aria-label={`Open architecture case study for ${project.title}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400"
                     >
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Case Study</span>
@@ -369,7 +369,7 @@ export function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open live demo for ${project.title}`}
-                          className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-emerald-400"
+                          className="btn-secondary px-3 py-1.5 text-xs"
                         >
                           <span>Live Demo</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -382,7 +382,7 @@ export function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View GitHub repository for ${project.title}`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 px-3.5 py-1.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-[#059669]/40 hover:bg-[#059669]/10 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-300"
+                          className="btn-secondary px-3.5 py-1.5 text-xs"
                         >
                           <Github className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>GitHub</span>
@@ -418,7 +418,7 @@ export function Projects() {
               exit={{ opacity: 0, y: 28, scale: 0.98 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#121215] sm:max-h-[86vh] sm:rounded-3xl"
+              className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-[#121215] sm:max-h-[86vh] sm:rounded-2xl"
             >
               {/* Modal Sticky Header */}
               <div className="flex items-start justify-between gap-4 border-b border-zinc-200/90 px-5 py-4 dark:border-zinc-800 sm:px-7 sm:py-5">
@@ -452,12 +452,12 @@ export function Projects() {
                     onClick={handleCopyShareLink}
                     aria-label="Copy direct link to this case study"
                     title="Copy shareable case-study link"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-zinc-200 px-3 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+                    className="btn-secondary h-9 px-3 text-xs"
                   >
                     {linkCopied ? (
                       <>
                         <Check
-                          className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400"
+                          className="h-3.5 w-3.5 text-[#047857] dark:text-emerald-400"
                           aria-hidden="true"
                         />
                         <span className="hidden sm:inline">Copied</span>
@@ -475,7 +475,7 @@ export function Projects() {
                     type="button"
                     onClick={closeCaseStudy}
                     aria-label="Close project case study"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                    className="btn-icon h-9 w-9"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -486,7 +486,7 @@ export function Projects() {
               <div className="flex-1 space-y-6 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
                 {/* Key Highlight Pill */}
                 {activeProject.metrics && (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-[#059669]/[0.07] px-3.5 py-1.5 text-xs font-semibold text-[#047857] dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#047857]/25 bg-[#047857]/[0.07] px-3.5 py-1.5 text-xs font-semibold text-[#047857] dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
                     <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{activeProject.metrics}</span>
                   </div>
@@ -494,7 +494,7 @@ export function Projects() {
 
                 {/* Problem Context */}
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                     Problem &amp; Context
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -506,7 +506,7 @@ export function Projects() {
                 <div className="rounded-2xl border border-zinc-200/90 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-5">
                   <div className="flex items-center gap-2">
                     <Layers
-                      className="h-4 w-4 text-[#059669] dark:text-emerald-400"
+                      className="h-4 w-4 text-[#047857] dark:text-emerald-400"
                       aria-hidden="true"
                     />
                     <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
@@ -521,7 +521,7 @@ export function Projects() {
                         className="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300"
                       >
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#059669] dark:text-emerald-400"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#047857] dark:text-emerald-400"
                           aria-hidden="true"
                         />
                         <span>{bullet}</span>
@@ -532,7 +532,7 @@ export function Projects() {
 
                 {/* Outcome */}
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                     Outcome
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
@@ -542,7 +542,7 @@ export function Projects() {
 
                 {/* Stack Chips */}
                 <div>
-                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                     Technologies Used
                   </h4>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -562,13 +562,13 @@ export function Projects() {
                     type="button"
                     onClick={() => navigateCaseStudy(-1)}
                     aria-label="Previous project case study"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:text-white"
+                    className="btn-secondary px-3.5 py-1.5 text-xs"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Prev</span>
                   </button>
 
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
                     {activeIndex + 1} / {projects.length}
                   </span>
 
@@ -576,7 +576,7 @@ export function Projects() {
                     type="button"
                     onClick={() => navigateCaseStudy(1)}
                     aria-label="Next project case study"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-300 dark:hover:text-white"
+                    className="btn-secondary px-3.5 py-1.5 text-xs"
                   >
                     <span>Next</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -589,7 +589,7 @@ export function Projects() {
                       href={activeProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                      className="btn-secondary px-4 py-2 text-xs"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -601,7 +601,7 @@ export function Projects() {
                       href={activeProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+                      className="btn-primary px-4 py-2 text-xs"
                     >
                       <Github className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>

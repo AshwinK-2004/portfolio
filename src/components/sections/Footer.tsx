@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Clock } from 'lucide-react';
+import { ArrowUp, Clock, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '@/data/portfolioData';
 
 export function Footer() {
@@ -43,15 +43,15 @@ export function Footer() {
             <span aria-hidden="true">•</span>
             <span>© {new Date().getFullYear()} All rights reserved</span>
           </div>
-          <span className="font-handwriting text-lg text-[#059669] dark:text-emerald-400">
+          <span className="font-handwriting text-lg text-[#047857] dark:text-emerald-400">
             Designed &amp; built with care
           </span>
         </div>
 
         {/* Local Time Pill */}
         {timeString && (
-          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            <Clock className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+            <Clock className="h-3.5 w-3.5 text-[#047857] dark:text-emerald-400" aria-hidden="true" />
             <span>LOCAL TIME {timeString}</span>
           </div>
         )}
@@ -60,12 +60,30 @@ export function Footer() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 font-semibold text-zinc-700 transition-colors hover:border-[#059669]/40 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-emerald-400"
+          className="btn-secondary px-3.5 py-1.5 text-xs"
           aria-label="Back to top"
         >
           <span>Back to top</span>
           <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
+      </div>
+
+      {/* Privacy & Contact Form Notice */}
+      <div className="mx-auto mt-8 max-w-6xl border-t border-zinc-200/80 px-4 pt-6 dark:border-zinc-800/80 sm:px-6 lg:px-8">
+        <p className="flex items-start justify-center gap-2 text-center text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:justify-start sm:text-left">
+          <ShieldCheck
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#047857] dark:text-emerald-400"
+            aria-hidden="true"
+          />
+          <span>
+            <strong className="font-semibold text-zinc-700 dark:text-zinc-300">
+              Privacy:
+            </strong>{' '}
+            Contact form messages are processed via Web3Forms solely to deliver
+            your inquiry by email and are never sold or used for tracking. This
+            site uses no advertising or analytics cookies.
+          </span>
+        </p>
       </div>
     </footer>
   );

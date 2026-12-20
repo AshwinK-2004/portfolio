@@ -10,6 +10,7 @@ import { siteConfig } from '@/data/portfolioData';
 const navItems = [
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Writing', href: '#writing' },
   { label: 'Education', href: '#education' },
   { label: 'Experience', href: '#experience' },
   { label: 'Connect', href: '#contact' },
@@ -92,21 +93,21 @@ export function Navbar() {
       {/* Skip to main content */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#059669] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:pointer-events-auto focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#047857] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
       >
         Skip to main content
       </a>
 
       <nav
         aria-label="Primary Navigation"
-        className="glass-pill pointer-events-auto flex w-full max-w-3xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3"
+        className="glass-pill pointer-events-auto flex w-full max-w-4xl items-center justify-between gap-2 rounded-full px-2.5 py-2 sm:w-auto sm:gap-3.5 sm:px-3"
       >
         {/* Left: Compact menu trigger + circular portrait avatar (/images/portrait.jpg with AK fallback) */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/90 text-zinc-700 transition-colors hover:bg-zinc-200/80 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus-visible:ring-offset-zinc-950"
+            className="btn-icon h-9 w-9"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
             aria-controls="floating-nav-drawer"
@@ -117,10 +118,10 @@ export function Navbar() {
           <a
             href="#hero"
             aria-label={`${siteConfig.name} — Back to top`}
-            className="group relative flex items-center rounded-full p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+            className="group relative flex items-center rounded-full p-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#059669] via-emerald-600 to-[#d97706] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105">
-              <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 font-mono text-[11px] font-bold tracking-tight text-white dark:bg-zinc-900">
+            <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#047857] via-emerald-600 to-[#b45309] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 font-mono text-xs font-bold tracking-tight text-white dark:bg-zinc-900">
                 {!avatarError ? (
                   <Image
                     src="/images/portrait.jpg"
@@ -147,7 +148,7 @@ export function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] ${
+                className={`relative rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] lg:px-3 ${
                   isActive
                     ? 'text-zinc-950 dark:text-white'
                     : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white'
@@ -174,7 +175,7 @@ export function Navbar() {
             type="button"
             onClick={handleGetInTouch}
             aria-live="polite"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:px-4 sm:text-sm"
           >
             {copiedCta ? (
               <>
@@ -202,19 +203,19 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="glass-pill pointer-events-auto absolute top-[4.6rem] mx-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl p-4"
+            className="glass-pill pointer-events-auto absolute top-[4.6rem] mx-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl p-4"
           >
             <div className="mb-3 flex items-center justify-between border-b border-zinc-200/80 pb-3 dark:border-zinc-800">
               <div>
-                <p className="font-handwriting text-xl font-bold leading-none text-[#059669] dark:text-emerald-400">
+                <p className="font-handwriting text-xl font-bold leading-none text-[#047857] dark:text-emerald-400">
                   Navigate
                 </p>
-                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
                   {siteConfig.name} • Colombo, LK
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#059669]/10 px-2.5 py-1 text-[11px] font-medium text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#047857]/10 px-2.5 py-1 text-xs font-medium text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#047857] dark:bg-emerald-400" />
                 {siteConfig.statusBadge}
               </span>
             </div>
@@ -225,7 +226,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-zinc-200 dark:hover:bg-zinc-800/80 dark:hover:text-emerald-400"
+                  className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold text-zinc-800 transition-colors hover:bg-zinc-100 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:text-zinc-200 dark:hover:bg-zinc-800/80 dark:hover:text-emerald-400"
                 >
                   <span>{item.label}</span>
                   <ArrowUpRight className="h-4 w-4 text-zinc-400" aria-hidden="true" />
@@ -237,7 +238,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleGetInTouch}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#059669] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2"
+                className="btn-primary w-full px-4 py-2.5 text-sm"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Get in touch &amp; copy email</span>

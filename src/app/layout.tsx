@@ -147,7 +147,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen font-sans antialiased selection:bg-[#059669]/20 selection:text-[#059669] dark:selection:text-emerald-400">
+      <body className="min-h-screen font-sans antialiased selection:bg-[#047857]/20 selection:text-[#047857] dark:selection:text-emerald-400">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

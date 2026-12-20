@@ -57,7 +57,7 @@ export function FloatingBottomDock() {
           >
             <span className="inline-flex items-center gap-2">
               <Check
-                className="h-3.5 w-3.5 text-[#34d399] dark:text-[#059669]"
+                className="h-3.5 w-3.5 text-[#34d399] dark:text-[#047857]"
                 aria-hidden="true"
               />
               Copied {siteConfig.email}
@@ -79,7 +79,7 @@ export function FloatingBottomDock() {
           >
             <div className="glass-pill pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-2 rounded-full py-2 pl-3 pr-2 sm:max-w-full sm:gap-3.5 sm:pl-4">
               {/* Handwritten accent badge */}
-              <span className="inline-flex shrink-0 items-center rounded-full bg-[#d97706]/15 px-2.5 py-0.5 font-handwriting text-base font-bold leading-none text-[#b45309] dark:bg-amber-500/20 dark:text-amber-300">
+              <span className="inline-flex shrink-0 items-center rounded-full bg-[#f7ede2] px-2.5 py-0.5 font-handwriting text-base font-bold leading-none text-[#92400e] dark:bg-amber-500/20 dark:text-amber-300">
                 {siteConfig.dockBadge}
               </span>
 
@@ -94,7 +94,7 @@ export function FloatingBottomDock() {
                   type="button"
                   onClick={handleConnectClick}
                   aria-label="Scroll to contact section and copy email address"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#059669] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400"
                 >
                   {copied ? (
                     <>
@@ -113,7 +113,7 @@ export function FloatingBottomDock() {
                   type="button"
                   onClick={() => setDismissed(true)}
                   aria-label="Dismiss quick connect dock"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

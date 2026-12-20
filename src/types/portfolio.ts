@@ -60,13 +60,20 @@ export interface ShowcaseHighlight {
   chapters: ShowcaseChapter[];
 }
 
+export interface AvailabilityInfo {
+  badge: string;
+  roleType: string;
+  duration: string;
+  startDate: string;
+  workMode: string;
+}
+
 export interface SkillCategory {
   category: string;
   icon: "code" | "server" | "cpu";
   skills: Array<{
     name: string;
     level?: "Advanced" | "Proficient" | "Familiar";
-    highlight?: boolean;
   }>;
 }
 
@@ -86,11 +93,32 @@ export interface EducationEntry {
   initials: string;
   degree: string;
   institution: string;
+  campus?: string;
   location: string;
   period: string;
+  standing?: string;
+  expectedGraduation?: string;
+  gpa?: string;
   description: string;
+  modules?: string[];
   highlights: string[];
+  activities?: string[];
   credentials: CredentialPreview[];
+}
+
+export interface TechnicalNote {
+  id: string;
+  slug: string;
+  title: string;
+  category: ProjectCategory;
+  date: string;
+  readTime: string;
+  summary: string;
+  takeaways: string[];
+  body: string[];
+  tags: string[];
+  relatedProjectSlug?: string;
+  accent: "emerald" | "amber" | "zinc";
 }
 
 export interface ExperienceItem {

@@ -19,7 +19,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={className}>
-      <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
+      <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-[#047857] dark:text-emerald-400">
         <span>{index}</span>
         <span aria-hidden="true" className="h-px w-10 bg-emerald-500/40" />
         <span>{eyebrow}</span>

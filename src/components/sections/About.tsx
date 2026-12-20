@@ -50,12 +50,12 @@ export function About() {
     >
       {/* Centered Editorial Statement */}
       <div className="mx-auto max-w-4xl text-center">
-        <p className="font-handwriting text-3xl font-bold text-[#059669] dark:text-emerald-400 sm:text-4xl">
+        <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
           What drives me
         </p>
         <h2
           id="about-heading"
-          className="mt-2 text-3xl font-extrabold uppercase leading-[1.03] tracking-[-0.035em] text-zinc-950 dark:text-zinc-50 sm:text-5xl lg:text-6xl"
+          className="mt-2 text-3xl font-extrabold leading-[1.03] tracking-[-0.035em] text-zinc-950 dark:text-zinc-50 sm:text-5xl lg:text-6xl"
         >
           {siteConfig.headlineBanner}
         </h2>
@@ -80,23 +80,23 @@ export function About() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActivePillarId(pillar.id)}
-                className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 ${
+                className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 ${
                   isSelected
-                    ? 'border-[#059669]/40 bg-white shadow-tactile-card dark:border-emerald-500/40 dark:bg-[#121215]'
+                    ? 'border-[#047857]/40 bg-white shadow-tactile-card dark:border-emerald-500/40 dark:bg-[#121215]'
                     : 'border-zinc-200/80 bg-zinc-50/70 hover:border-zinc-300 hover:bg-white dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-700 dark:hover:bg-[#121215]'
                 }`}
               >
-                <div className="flex w-full items-center justify-between">
+                <div className="flex w-full items-center justify-between gap-2">
                   <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors ${
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                       isSelected
-                        ? 'bg-[#059669] text-white'
+                        ? 'bg-[#047857] text-white'
                         : 'bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                     }`}
                   >
                     {pillarIcons[idx]}
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-[#d97706] dark:text-amber-400">
+                  <span className="font-mono text-xs font-medium text-[#b45309] dark:text-amber-400">
                     {pillar.highlightMetric}
                   </span>
                 </div>
@@ -112,10 +112,10 @@ export function About() {
                   {pillar.tools.map((tool) => (
                     <span
                       key={tool}
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
+                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
                         isSelected
-                          ? 'bg-[#059669]/10 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300'
-                          : 'bg-zinc-200/60 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'
+                          ? 'bg-[#047857]/10 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300'
+                          : 'bg-zinc-200/60 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                       }`}
                     >
                       {tool}
@@ -128,8 +128,8 @@ export function About() {
         </div>
       </div>
 
-      {/* Full-Width Deep Emerald (#059669) Rounded Showcase Block */}
-      <div className="relative mt-8 overflow-hidden rounded-3xl bg-[#059669] p-6 text-white shadow-tactile-card sm:p-10 lg:p-12">
+      {/* Full-Width Deep Emerald (#047857) Showcase Block */}
+      <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#047857] p-6 text-white shadow-tactile-card sm:p-10 lg:p-12">
         {/* Subtle geometric surface accent inside color-block */}
         <div
           aria-hidden="true"
@@ -169,7 +169,7 @@ export function About() {
                 href={showcaseHighlight.handleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#047857] shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#059669] sm:text-sm"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#047857] shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:text-sm"
               >
                 <span>{showcaseHighlight.handle}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +181,7 @@ export function About() {
                     <span className="font-mono text-sm font-bold text-white">
                       {stat.value}
                     </span>
-                    <span className="text-[11px] text-emerald-100/85">
+                    <span className="text-xs text-emerald-100/90">
                       {stat.label}
                     </span>
                   </div>
@@ -196,7 +196,7 @@ export function About() {
               type="button"
               onClick={() => setReelOpen(true)}
               aria-label="Open interactive engineering architecture overview"
-              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#059669] sm:p-6"
+              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:p-6"
             >
               {/* Stylized Window Bar */}
               <div className="flex items-center justify-between border-b border-white/15 pb-3">
@@ -205,7 +205,7 @@ export function About() {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]" />
                 </div>
-                <span className="font-mono text-[11px] text-emerald-100/90">
+                <span className="font-mono text-xs text-emerald-100/90">
                   {showcaseHighlight.duration}
                 </span>
               </div>
@@ -221,7 +221,7 @@ export function About() {
                   <div className="h-2 rounded-full bg-white/30" />
                 </div>
 
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#059669] shadow-lg transition-transform duration-200 group-hover:scale-105">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#047857] shadow-lg transition-transform duration-200 group-hover:scale-105">
                   <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
                 </span>
 
@@ -264,11 +264,11 @@ export function About() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#121215]"
+              className="w-full max-w-xl rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#121215]"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-handwriting text-2xl font-bold text-[#059669] dark:text-emerald-400">
+                  <p className="font-handwriting text-2xl font-bold text-[#047857] dark:text-emerald-400">
                     Architecture Breakdown
                   </p>
                   <h3
@@ -282,7 +282,7 @@ export function About() {
                   type="button"
                   onClick={() => setReelOpen(false)}
                   aria-label="Close architecture overview modal"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="btn-icon h-9 w-9"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -296,9 +296,9 @@ export function About() {
                       key={chapter.id}
                       type="button"
                       onClick={() => setActiveChapter(chapter.id)}
-                      className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+                      className={`w-full rounded-xl border p-4 text-left transition-colors ${
                         selected
-                          ? 'border-[#059669]/40 bg-[#059669]/[0.06] dark:border-emerald-500/40 dark:bg-emerald-500/10'
+                          ? 'border-[#047857]/40 bg-[#047857]/[0.06] dark:border-emerald-500/40 dark:bg-emerald-500/10'
                           : 'border-zinc-200 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900/60'
                       }`}
                     >
@@ -306,7 +306,7 @@ export function About() {
                         <span className="text-sm font-bold text-zinc-950 dark:text-zinc-100">
                           {chapter.title}
                         </span>
-                        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+                        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                           {chapter.tag}
                         </span>
                       </div>
@@ -323,14 +323,14 @@ export function About() {
                   href={siteConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-[#059669] dark:text-zinc-400 dark:hover:text-emerald-400"
+                  className="btn-link font-mono text-xs"
                 >
                   github.com/AshwinK-2004 ↗
                 </a>
                 <a
                   href="#projects"
                   onClick={() => setReelOpen(false)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#059669] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#047857]"
+                  className="btn-primary px-4 py-2 text-xs"
                 >
                   <span>Jump to Projects</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
