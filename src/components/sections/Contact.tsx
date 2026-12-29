@@ -5,6 +5,7 @@ import { siteConfig } from '@/data/portfolioData';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { TextReveal } from '@/components/ui/TextReveal';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { BuildPixelTrail } from '@/components/ui/BuildPixelTrail';
 import {
   ArrowUpRight,
   Check,
@@ -159,12 +160,14 @@ export function Contact() {
     >
       {/* Oversized Editorial Typographic Feature Banner */}
       <div className="group/banner relative mb-20 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/75 px-4 py-14 text-center shadow-tactile-card backdrop-blur-xl transition-shadow duration-300 hover:shadow-tactile-card-hover dark:border-white/10 dark:bg-zinc-900/65 dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark sm:py-20">
-        <p className="font-handwriting text-3xl font-bold text-zinc-700 transition-[letter-spacing] duration-300 group-hover/banner:tracking-[0.02em] dark:text-zinc-300 sm:text-4xl">
+        <BuildPixelTrail />
+
+        <p className="relative z-10 font-handwriting text-3xl font-bold text-zinc-700 transition-[letter-spacing] duration-300 group-hover/banner:tracking-[0.02em] dark:text-zinc-300 sm:text-4xl">
           Always shipping what matters
         </p>
 
         {/* Giant Display Wordmark in Deep Emerald with Overlapping Floating Pill Action Buttons */}
-        <div className="relative mt-2 flex w-full items-center justify-center">
+        <div className="relative z-10 mt-2 flex w-full items-center justify-center">
           <span
             aria-hidden="true"
             className="select-none text-[22vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#047857] transition-[letter-spacing,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/banner:scale-[1.015] group-hover/banner:tracking-[-0.02em] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
