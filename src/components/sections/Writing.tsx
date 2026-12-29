@@ -7,6 +7,7 @@ import { technicalNotes } from '@/data/portfolioData';
 import { TechnicalNote } from '@/types/portfolio';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Badge } from '@/components/ui/Badge';
+import { TextReveal } from '@/components/ui/TextReveal';
 import {
   ArrowLeft,
   ArrowRight,
@@ -114,18 +115,20 @@ export function Writing() {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <div className="max-w-2xl">
         <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
           Notes from building
         </p>
-        <h2
-          id="writing-heading"
-          className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
-        >
-          Technical Notes
-        </h2>
+        <TextReveal className="mt-1">
+          <h2
+            id="writing-heading"
+            className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
+          >
+            Technical Notes
+          </h2>
+        </TextReveal>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
           Short notes on backend locking, ESP32 serial firmware, and ML data prep.
         </p>

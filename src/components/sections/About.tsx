@@ -1,12 +1,19 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from 'framer-motion';
 import {
   siteConfig,
   spotlightPillars,
   showcaseHighlight,
 } from '@/data/portfolioData';
+import { TextReveal } from '@/components/ui/TextReveal';
 import {
   Play,
   ArrowUpRight,
@@ -29,6 +36,13 @@ export function About() {
   const [activeChapter, setActiveChapter] = useState(
     showcaseHighlight.chapters[0]?.id ?? ''
   );
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress: showcaseScrollProgress } = useScroll({
+    target: showcaseRef,
+    offset: ['start end', 'end start'],
+  });
+  const showcaseParallaxY = useTransform(showcaseScrollProgress, [0, 1], [-12, 12]);
 
   const activePillar =
     spotlightPillars.find((p) => p.id === activePillarId) ?? spotlightPillars[0];
@@ -46,94 +60,116 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
-      {/* Centered Editorial Statement */}
-      <div className="mx-auto max-w-4xl text-center">
-        <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-          What drives me
-        </p>
-        <h2
-          id="about-heading"
-          className="mt-2 text-3xl font-extrabold leading-[1.03] tracking-[-0.035em] text-zinc-950 dark:text-zinc-50 sm:text-5xl lg:text-6xl"
-        >
-          {siteConfig.headlineBanner}
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-          {siteConfig.bio}
-        </p>
-      </div>
+      {/* Asymmetric Sticky Split: Statement Anchor (Left) + Capability Pillars (Right) */}
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
+            What drives me
+          </p>
+          <TextReveal className="mt-2">
+            <h2
+              id="about-heading"
+              className="text-display-banner font-extrabold text-zinc-950 dark:text-zinc-50"
+            >
+              {siteConfig.headlineBanner}
+            </h2>
+          </TextReveal>
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+            {siteConfig.bio}
+          </p>
 
-      {/* Clean 3-Pillar Interactive Card/Pill Row */}
-      <div className="mt-10">
-        <div
-          role="tablist"
-          aria-label="Core engineering pillars"
-          className="grid grid-cols-1 gap-3 md:grid-cols-3"
-        >
-          {spotlightPillars.map((pillar, idx) => {
-            const isSelected = pillar.id === activePillarId;
-            return (
-              <button
-                key={pillar.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActivePillarId(pillar.id)}
-                className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 ${
-                  isSelected
-                    ? 'border-[#047857]/40 bg-white shadow-tactile-card dark:border-emerald-500/40 dark:bg-[#121215]'
-                    : 'border-zinc-200/80 bg-zinc-50/70 hover:border-zinc-300 hover:bg-white dark:border-zinc-800/80 dark:bg-zinc-900/40 dark:hover:border-zinc-700 dark:hover:bg-[#121215]'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                      isSelected
-                        ? 'bg-[#047857] text-white'
-                        : 'bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
-                    }`}
-                  >
-                    {pillarIcons[idx]}
-                  </span>
-                  <span className="font-mono text-xs font-medium text-[#b45309] dark:text-amber-400">
-                    {pillar.highlightMetric}
-                  </span>
-                </div>
+          {/* Live active pillar indicator */}
+          <div className="tactile-surface mt-6 inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs text-zinc-700 dark:text-zinc-300">
+            <span
+              className="h-2 w-2 shrink-0 rounded-full bg-[#047857] dark:bg-emerald-400"
+              aria-hidden="true"
+            />
+            <span>
+              Focusing on:{' '}
+              <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
+                {activePillar.title}
+              </strong>
+            </span>
+          </div>
+        </div>
 
-                <h3 className="mt-4 text-base font-bold text-zinc-950 dark:text-zinc-100">
-                  {pillar.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
-                  {pillar.summary}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {pillar.tools.map((tool) => (
+        {/* Clean 3-Pillar Vertical Interactive Stack */}
+        <div className="lg:col-span-7">
+          <div
+            role="tablist"
+            aria-label="Core engineering pillars"
+            className="flex flex-col gap-3.5"
+          >
+            {spotlightPillars.map((pillar, idx) => {
+              const isSelected = pillar.id === activePillarId;
+              return (
+                <button
+                  key={pillar.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActivePillarId(pillar.id)}
+                  className={`group flex flex-col items-start rounded-2xl border p-5 text-left transition-all active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:p-6 ${
+                    isSelected
+                      ? 'border-[#047857]/40 bg-white/80 shadow-tactile-card backdrop-blur-xl dark:border-emerald-500/40 dark:bg-zinc-900/70 dark:shadow-tactile-card-dark'
+                      : 'border-zinc-200/80 bg-white/50 backdrop-blur-md hover:border-zinc-300 hover:bg-white/80 dark:border-white/10 dark:bg-zinc-900/40 dark:hover:border-zinc-700 dark:hover:bg-zinc-900/65'
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
                     <span
-                      key={tool}
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         isSelected
-                          ? 'bg-[#047857]/10 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300'
-                          : 'bg-zinc-200/60 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                          ? 'bg-[#047857] text-white'
+                          : 'bg-zinc-200/70 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
                       }`}
                     >
-                      {tool}
+                      {pillarIcons[idx]}
                     </span>
-                  ))}
-                </div>
-              </button>
-            );
-          })}
+                    <span className="font-mono text-xs font-medium text-[#b45309] dark:text-amber-400">
+                      {pillar.highlightMetric}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-base font-bold text-zinc-950 dark:text-zinc-100 sm:text-lg">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-sm">
+                    {pillar.summary}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {pillar.tools.map((tool) => (
+                      <span
+                        key={tool}
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-xs ${
+                          isSelected
+                            ? 'bg-[#047857]/10 text-[#047857] dark:bg-emerald-500/15 dark:text-emerald-300'
+                            : 'bg-zinc-200/60 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300'
+                        }`}
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
       {/* Full-Width Deep Emerald (#047857) Showcase Block */}
-      <div className="relative mt-8 overflow-hidden rounded-2xl bg-[#047857] p-6 text-white shadow-tactile-card sm:p-10 lg:p-12">
+      <div
+        ref={showcaseRef}
+        className="relative mt-12 overflow-hidden rounded-2xl bg-[#047857] p-6 text-white shadow-tactile-card transition-shadow duration-300 hover:shadow-tactile-card-hover dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark sm:p-10 lg:mt-16 lg:p-12"
+      >
         {/* Subtle geometric surface accent inside color-block */}
-        <div
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(255,255,255,0.16),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(217,119,6,0.22),transparent_42%)]"
+          style={prefersReducedMotion ? undefined : { y: showcaseParallaxY }}
+          className="pointer-events-none absolute -inset-4 will-change-transform bg-[radial-gradient(circle_at_85%_15%,rgba(255,255,255,0.16),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(217,119,6,0.22),transparent_42%)]"
         />
 
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -169,10 +205,13 @@ export function About() {
                 href={showcaseHighlight.handleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#047857] shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:text-sm"
+                className="group/handle inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#047857] shadow-sm transition-all hover:-translate-y-0.5 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:text-sm"
               >
                 <span>{showcaseHighlight.handle}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover/handle:-translate-y-0.5 group-hover/handle:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
 
               <div className="flex flex-wrap items-center gap-4 sm:border-l sm:border-white/25 sm:pl-4">
@@ -196,7 +235,7 @@ export function About() {
               type="button"
               onClick={() => setReelOpen(true)}
               aria-label="Open interactive engineering architecture overview"
-              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:p-6"
+              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:p-6"
             >
               {/* Stylized Window Bar */}
               <div className="flex items-center justify-between border-b border-white/15 pb-3">
@@ -237,7 +276,11 @@ export function About() {
               <div className="flex items-center justify-between border-t border-white/15 pt-3 text-xs text-emerald-50/90">
                 <span className="font-mono">{showcaseHighlight.fileLabel}</span>
                 <span className="inline-flex items-center gap-1 font-semibold text-white">
-                  Open <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Open{' '}
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </button>

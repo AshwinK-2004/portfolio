@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { siteConfig } from '@/data/portfolioData';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { TextReveal } from '@/components/ui/TextReveal';
+import { MagneticButton } from '@/components/ui/MagneticButton';
 import {
   ArrowUpRight,
   Check,
@@ -153,11 +155,11 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       {/* Oversized Editorial Typographic Feature Banner */}
-      <div className="relative mb-20 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/90 bg-white px-4 py-14 text-center shadow-tactile-card dark:border-zinc-800 dark:bg-[#121215] sm:py-20">
-        <p className="font-handwriting text-3xl font-bold text-zinc-700 dark:text-zinc-300 sm:text-4xl">
+      <div className="group/banner relative mb-20 flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/75 px-4 py-14 text-center shadow-tactile-card backdrop-blur-xl transition-shadow duration-300 hover:shadow-tactile-card-hover dark:border-white/10 dark:bg-zinc-900/65 dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark sm:py-20">
+        <p className="font-handwriting text-3xl font-bold text-zinc-700 transition-[letter-spacing] duration-300 group-hover/banner:tracking-[0.02em] dark:text-zinc-300 sm:text-4xl">
           Always shipping what matters
         </p>
 
@@ -165,7 +167,7 @@ export function Contact() {
         <div className="relative mt-2 flex w-full items-center justify-center">
           <span
             aria-hidden="true"
-            className="select-none text-[22vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#047857] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
+            className="select-none text-[22vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#047857] transition-[letter-spacing,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/banner:scale-[1.015] group-hover/banner:tracking-[-0.02em] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
           >
             {siteConfig.editorialWordmark}
           </span>
@@ -176,20 +178,46 @@ export function Contact() {
               href={siteConfig.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-zinc-950 transition-transform hover:-translate-y-0.5 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:px-5 sm:py-2.5 sm:text-sm"
+              className="glass-pill group/gh inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-zinc-950 transition-all hover:-translate-y-0.5 hover:text-[#047857] active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:text-white dark:hover:text-emerald-400 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <Github className="h-4 w-4" aria-hidden="true" />
-              <span>View GitHub</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-grid overflow-hidden align-top">
+                <span className="col-start-1 row-start-1 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/gh:-translate-y-full">
+                  View GitHub
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="col-start-1 row-start-1 translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/gh:translate-y-0"
+                >
+                  View GitHub
+                </span>
+              </span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/gh:-translate-y-0.5 group-hover/gh:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-xs font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#b45309] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-amber-400 sm:px-5 sm:py-2.5 sm:text-sm"
+              className="group/all inline-flex items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-xs font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#b45309] active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-amber-400 sm:px-5 sm:py-2.5 sm:text-sm"
             >
               <FolderGit2 className="h-4 w-4" aria-hidden="true" />
-              <span>All Projects</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <span className="inline-grid overflow-hidden align-top">
+                <span className="col-start-1 row-start-1 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/all:-translate-y-full">
+                  All Projects
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="col-start-1 row-start-1 translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/all:translate-y-0"
+                >
+                  All Projects
+                </span>
+              </span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/all:-translate-y-0.5 group-hover/all:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -200,12 +228,14 @@ export function Contact() {
         <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
           Start a conversation
         </p>
-        <h2
-          id="contact-heading"
-          className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
-        >
-          Connect
-        </h2>
+        <TextReveal className="mt-1">
+          <h2
+            id="contact-heading"
+            className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
+          >
+            Connect
+          </h2>
+        </TextReveal>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
           Interested in software engineering internships, AI projects, or technical collaborations in {siteConfig.location}? Copy my email directly or send a message below.
         </p>
@@ -253,7 +283,7 @@ export function Contact() {
               aria-label={
                 copied ? 'Email address copied to clipboard' : 'Copy email address'
               }
-              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-4 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 sm:text-sm"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-4 py-3 text-xs font-semibold text-white transition-all active:scale-[0.97] hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 sm:text-sm"
             >
               {copied ? (
                 <>
@@ -285,11 +315,14 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Connect with Ashwin Ketheeswaran on LinkedIn"
-                className="btn-primary px-4 py-3 text-xs sm:text-sm"
+                className="btn-primary group/soc px-4 py-3 text-xs sm:text-sm"
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
                 <span>LinkedIn</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/soc:-translate-y-0.5 group-hover/soc:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
 
               <a
@@ -297,11 +330,14 @@ export function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View Ashwin Ketheeswaran on GitHub"
-                className="btn-secondary px-4 py-3 text-xs sm:text-sm"
+                className="btn-secondary group/soc px-4 py-3 text-xs sm:text-sm"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover/soc:-translate-y-0.5 group-hover/soc:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </div>
@@ -440,31 +476,33 @@ export function Contact() {
                   )}
               </div>
 
-              <button
-                type="submit"
-                disabled={formState === 'submitting'}
-                className="btn-primary w-full px-5 py-3.5 text-sm disabled:opacity-60"
-              >
-                {formState === 'submitting' ? (
-                  <>
-                    <Loader2
-                      className="h-4 w-4 animate-spin"
-                      aria-hidden="true"
-                    />
-                    <span>Sending message...</span>
-                  </>
-                ) : formState === 'submitted' ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    <span>Message sent</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Send message</span>
-                  </>
-                )}
-              </button>
+              <MagneticButton className="w-full">
+                <button
+                  type="submit"
+                  disabled={formState === 'submitting'}
+                  className="btn-primary w-full px-5 py-3.5 text-sm disabled:opacity-60"
+                >
+                  {formState === 'submitting' ? (
+                    <>
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Sending message...</span>
+                    </>
+                  ) : formState === 'submitted' ? (
+                    <>
+                      <Check className="h-4 w-4" aria-hidden="true" />
+                      <span>Message sent</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send message</span>
+                    </>
+                  )}
+                </button>
+              </MagneticButton>
             </form>
           </SpotlightCard>
         </div>

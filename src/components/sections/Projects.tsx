@@ -13,6 +13,8 @@ import { projects } from '@/data/portfolioData';
 import { Project, ProjectCategory } from '@/types/portfolio';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import { Badge } from '@/components/ui/Badge';
+import { ProjectDiagram } from '@/components/ui/ProjectDiagrams';
+import { TextReveal } from '@/components/ui/TextReveal';
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -167,7 +169,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <Suspense fallback={null}>
         <ProjectQueryReader onSlugChange={syncSlugFromUrl} />
@@ -179,12 +181,14 @@ export function Projects() {
           <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
             Selected engineering &amp; AI builds
           </p>
-          <h2
-            id="projects-heading"
-            className="mt-1 text-3xl font-extrabold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50 sm:text-5xl"
-          >
-            Projects
-          </h2>
+          <TextReveal className="mt-1">
+            <h2
+              id="projects-heading"
+              className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
+            >
+              Projects
+            </h2>
+          </TextReveal>
         </div>
 
         {/* Category Filter Pills */}
@@ -202,7 +206,7 @@ export function Projects() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:text-sm ${
+                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-all active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950 sm:text-sm ${
                   isSelected
                     ? 'text-white dark:text-zinc-950'
                     : 'border border-zinc-200/90 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-white'
@@ -222,10 +226,20 @@ export function Projects() {
         </div>
       </div>
 
-      {/* 2-Column SpotlightCard Grid */}
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {/* Alternating Editorial Bento Grid (2+1 / 1+2 on lg when showing All) */}
+      <div
+        className={`mt-10 grid grid-cols-1 gap-6 ${
+          selectedCategory === 'All' && filteredProjects.length >= 4
+            ? 'md:grid-cols-2 lg:grid-cols-3'
+            : 'md:grid-cols-2'
+        }`}
+      >
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, index) => {
+            const isBentoAll =
+              selectedCategory === 'All' && filteredProjects.length >= 4;
+            const isWideBento = isBentoAll && (index === 0 || index === 3);
+
             const previewGradient =
               project.previewAccent === 'emerald'
                 ? 'from-emerald-50 via-[#fafafa] to-emerald-100/60 dark:from-emerald-950/40 dark:via-zinc-900 dark:to-emerald-900/20'
@@ -234,7 +248,173 @@ export function Projects() {
                 : 'from-zinc-100 via-[#fafafa] to-zinc-200/50 dark:from-zinc-900 dark:via-[#141418] dark:to-zinc-800/40';
 
             const dotAccent =
-              project.previewAccent === 'amber' ? 'bg-[#b45309] dark:bg-amber-400' : 'bg-[#047857] dark:bg-emerald-400';
+              project.previewAccent === 'amber'
+                ? 'bg-[#b45309] dark:bg-amber-400'
+                : 'bg-[#047857] dark:bg-emerald-400';
+
+            const previewFrame = (
+              <div
+                className={`relative w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-gradient-to-br p-4 dark:border-zinc-800/90 ${previewGradient} ${
+                  isWideBento
+                    ? 'mb-5 min-h-[215px] sm:aspect-[16/10] lg:mb-0 lg:aspect-auto lg:h-full lg:min-h-[260px]'
+                    : 'mb-5 min-h-[215px] sm:aspect-[16/10]'
+                }`}
+              >
+                {/* Architectural dot grid inside preview frame */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(9,9,11,0.08)_1px,transparent_1px)] [background-size:18px_18px] dark:bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)]"
+                />
+
+                <div className="relative z-10 flex h-full flex-col justify-between">
+                  {/* Top preview chrome */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-2.5 py-1 font-mono text-xs font-medium text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/90 dark:text-zinc-300">
+                      <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
+                      {project.category}
+                    </span>
+                    <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      {project.year}
+                    </span>
+                  </div>
+
+                  {/* Truthful project mini-diagram centerpiece */}
+                  <div className="mx-auto my-2 w-full max-w-[92%] rounded-xl border border-zinc-200/90 bg-white/95 p-3 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-900/95">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="truncate font-mono text-xs font-semibold tracking-wider text-zinc-600 dark:text-zinc-400">
+                        {project.previewLabel}
+                      </span>
+                      <div className="flex shrink-0 gap-1" aria-hidden="true">
+                        <span className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                        <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
+                      </div>
+                    </div>
+                    <ProjectDiagram slug={project.slug} />
+                  </div>
+
+                  {/* Bottom preview metric */}
+                  {project.metrics ? (
+                    <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-zinc-950/90 px-3 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-950">
+                      <TrendingUp
+                        className="h-3.5 w-3.5 text-[#34d399] dark:text-[#047857]"
+                        aria-hidden="true"
+                      />
+                      <span>{project.metrics}</span>
+                    </div>
+                  ) : (
+                    <span />
+                  )}
+                </div>
+              </div>
+            );
+
+            const detailsAndFooter = (
+              <div
+                className={`flex h-full flex-col justify-between ${
+                  isWideBento ? 'lg:col-span-6' : ''
+                }`}
+              >
+                <div>
+                  {/* Role + Title + Description */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      {project.role}
+                    </span>
+                    {project.featured && (
+                      <Badge variant="amber" size="sm">
+                        Featured
+                      </Badge>
+                    )}
+                  </div>
+
+                  <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-[#047857] dark:text-zinc-50 dark:group-hover:text-emerald-400 sm:text-xl">
+                    <button
+                      type="button"
+                      onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
+                      className="text-left focus:outline-none focus-visible:underline"
+                    >
+                      {project.title}
+                    </button>
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {project.description}
+                  </p>
+
+                  {/* Top 2 architecture highlights on wide Bento flagship tiles */}
+                  {isWideBento && project.architectureHighlights?.length > 0 && (
+                    <ul className="mt-3.5 hidden space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 lg:block">
+                      {project.architectureHighlights.slice(0, 2).map((point) => (
+                        <li key={point} className="flex items-start gap-2">
+                          <span
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#047857] dark:bg-emerald-400"
+                            aria-hidden="true"
+                          />
+                          <span className="leading-relaxed">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Tech Stack Chips */}
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="default" size="sm">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Card Footer: Case Study Trigger + Optional Live Demo + GitHub Link */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
+                  <button
+                    type="button"
+                    onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
+                    aria-label={`Open architecture case study for ${project.title}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-all active:scale-[0.97] hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Case Study</span>
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open live demo for ${project.title}`}
+                        className="btn-secondary group/link px-3 py-1.5 text-xs"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View GitHub repository for ${project.title}`}
+                        className="btn-secondary group/link px-3.5 py-1.5 text-xs"
+                      >
+                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>GitHub</span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
 
             return (
               <motion.article
@@ -244,7 +424,7 @@ export function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.24 }}
-                className="h-full"
+                className={`h-full ${isWideBento ? 'lg:col-span-2' : ''}`}
               >
                 <SpotlightCard
                   onClick={(e) => {
@@ -253,144 +433,19 @@ export function Projects() {
                     openCaseStudy(project.slug, e.currentTarget);
                   }}
                   className="h-full cursor-pointer"
-                  contentClassName="p-5 sm:p-6 justify-between"
+                  contentClassName="p-5 sm:p-6"
                 >
-                  <div>
-                    {/* Crisp Visual Preview Frame */}
-                    <div
-                      className={`relative mb-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-zinc-200/80 bg-gradient-to-br p-4 dark:border-zinc-800/90 ${previewGradient}`}
-                    >
-                      {/* Architectural dot grid inside preview frame */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(9,9,11,0.08)_1px,transparent_1px)] [background-size:18px_18px] dark:bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)]"
-                      />
-
-                      <div className="relative z-10 flex h-full flex-col justify-between">
-                        {/* Top preview chrome */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/90 px-2.5 py-1 font-mono text-xs font-medium text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-900/90 dark:text-zinc-300">
-                            <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
-                            {project.category}
-                          </span>
-                          <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
-                            {project.year}
-                          </span>
-                        </div>
-
-                        {/* Stylized interactive wireframe/mockup centerpiece */}
-                        <div className="mx-auto my-2 w-full max-w-[85%] rounded-xl border border-zinc-200/90 bg-white/90 p-3 shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 dark:border-zinc-700/70 dark:bg-zinc-900/90">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="truncate font-mono text-xs font-semibold tracking-wider text-zinc-600 dark:text-zinc-400">
-                              {project.previewLabel}
-                            </span>
-                            <div className="flex shrink-0 gap-1" aria-hidden="true">
-                              <span className="h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-                              <span className={`h-1.5 w-1.5 rounded-full ${dotAccent}`} />
-                            </div>
-                          </div>
-                          <div className="mt-2.5 space-y-1.5" aria-hidden="true">
-                            <div className="h-2 w-3/4 rounded-full bg-zinc-200/90 dark:bg-zinc-800" />
-                            <div className="grid grid-cols-3 gap-1.5">
-                              <div className="h-7 rounded-lg bg-zinc-100 dark:bg-zinc-800/80" />
-                              <div className="h-7 rounded-lg bg-[#047857]/15 dark:bg-emerald-500/15" />
-                              <div className="h-7 rounded-lg bg-[#d97706]/15 dark:bg-amber-500/15" />
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Bottom preview metric */}
-                        {project.metrics ? (
-                          <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-zinc-950/90 px-3 py-1 text-xs font-medium text-white dark:bg-zinc-100 dark:text-zinc-950">
-                            <TrendingUp
-                              className="h-3.5 w-3.5 text-[#34d399] dark:text-[#047857]"
-                              aria-hidden="true"
-                            />
-                            <span>{project.metrics}</span>
-                          </div>
-                        ) : (
-                          <span />
-                        )}
-                      </div>
+                  {isWideBento ? (
+                    <div className="flex h-full flex-col lg:grid lg:grid-cols-12 lg:items-stretch lg:gap-6">
+                      <div className="lg:col-span-6">{previewFrame}</div>
+                      {detailsAndFooter}
                     </div>
-
-                    {/* Role + Title + Description */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
-                        {project.role}
-                      </span>
-                      {project.featured && (
-                        <Badge variant="amber" size="sm">
-                          Featured
-                        </Badge>
-                      )}
+                  ) : (
+                    <div className="flex h-full flex-col">
+                      {previewFrame}
+                      {detailsAndFooter}
                     </div>
-
-                    <h3 className="mt-2 text-lg font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-[#047857] dark:text-zinc-50 dark:group-hover:text-emerald-400 sm:text-xl">
-                      <button
-                        type="button"
-                        onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
-                        className="text-left focus:outline-none focus-visible:underline"
-                      >
-                        {project.title}
-                      </button>
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                      {project.description}
-                    </p>
-
-                    {/* Tech Stack Chips */}
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <Badge key={tag} variant="default" size="sm">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Card Footer: Case Study Trigger + Optional Live Demo + GitHub Link */}
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
-                    <button
-                      type="button"
-                      onClick={(e) => openCaseStudy(project.slug, e.currentTarget)}
-                      aria-label={`Open architecture case study for ${project.title}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Case Study</span>
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Open live demo for ${project.title}`}
-                          className="btn-secondary px-3 py-1.5 text-xs"
-                        >
-                          <span>Live Demo</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`View GitHub repository for ${project.title}`}
-                          className="btn-secondary px-3.5 py-1.5 text-xs"
-                        >
-                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>GitHub</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                  )}
                 </SpotlightCard>
               </motion.article>
             );
@@ -589,10 +644,13 @@ export function Projects() {
                       href={activeProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-secondary px-4 py-2 text-xs"
+                      className="btn-secondary group/link px-4 py-2 text-xs"
                     >
                       <span>Live Demo</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   )}
 
@@ -601,7 +659,7 @@ export function Projects() {
                       href={activeProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-primary px-4 py-2 text-xs"
+                      className="btn-primary group/link px-4 py-2 text-xs"
                     >
                       <Github className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>
@@ -609,7 +667,10 @@ export function Projects() {
                           ? 'View Repository'
                           : 'GitHub Profile'}
                       </span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   )}
                 </div>

@@ -94,7 +94,7 @@ export function FloatingBottomDock() {
                   type="button"
                   onClick={handleConnectClick}
                   aria-label="Scroll to contact section and copy email address"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400"
+                  className="group/dock inline-flex items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-1.5 text-xs font-semibold text-white transition-all active:scale-[0.97] hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400"
                 >
                   {copied ? (
                     <>
@@ -104,7 +104,10 @@ export function FloatingBottomDock() {
                   ) : (
                     <>
                       <span>Connect</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/dock:-translate-y-0.5 group-hover/dock:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </>
                   )}
                 </button>
@@ -113,7 +116,7 @@ export function FloatingBottomDock() {
                   type="button"
                   onClick={() => setDismissed(true)}
                   aria-label="Dismiss quick connect dock"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-600 transition-all active:scale-[0.97] hover:bg-zinc-200/70 hover:text-zinc-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

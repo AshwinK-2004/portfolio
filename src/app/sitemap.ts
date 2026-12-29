@@ -5,7 +5,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
-    'https://ashwin-ketheeswaran.vercel.app';
+    'https://portfolio.ashwin-dev.workers.dev';
 
   return [
     {

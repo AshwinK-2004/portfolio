@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --background: #fafafa;
+  --background: #f8faf9;
   --foreground: #09090b;
   --surface: #ffffff;
   --border: #e4e4e7;
@@ -26,11 +26,22 @@ html {
   scroll-behavior: smooth;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
 }
 
 h1,
@@ -45,15 +56,15 @@ p {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-[#047857] font-semibold text-white shadow-sm transition-colors hover:bg-[#065f46] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-[#047857] font-semibold text-white shadow-sm transition-all active:scale-[0.97] hover:bg-[#065f46] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-zinc-200 bg-white font-semibold text-zinc-800 transition-colors hover:border-[#047857]/40 hover:bg-zinc-50 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-zinc-800 dark:hover:text-emerald-300 dark:focus-visible:ring-offset-zinc-950;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-zinc-200 bg-white font-semibold text-zinc-800 transition-all active:scale-[0.97] hover:border-[#047857]/40 hover:bg-zinc-50 hover:text-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:border-zinc-800 dark:bg-[#121215] dark:text-zinc-200 dark:hover:border-emerald-500/40 dark:hover:bg-zinc-800 dark:hover:text-emerald-300 dark:focus-visible:ring-offset-zinc-950;
   }
 
   .btn-icon {
-    @apply inline-flex items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/90 text-zinc-700 transition-colors hover:bg-zinc-200/80 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus-visible:ring-offset-zinc-950;
+    @apply inline-flex items-center justify-center rounded-full border border-zinc-200/80 bg-zinc-100/90 text-zinc-700 transition-all active:scale-[0.97] hover:bg-zinc-200/80 hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:border-zinc-700/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700 dark:hover:text-white dark:focus-visible:ring-offset-zinc-950;
   }
 
   .btn-link {
@@ -62,12 +73,106 @@ p {
 }
 
 @layer utilities {
+  .ambient-mesh {
+    background-color: #f8faf9;
+    background-image:
+      radial-gradient(ellipse 68% 52% at 14% 12%, rgba(16, 185, 129, 0.11), transparent 62%),
+      radial-gradient(ellipse 62% 54% at 86% 24%, rgba(100, 116, 139, 0.11), transparent 64%),
+      radial-gradient(ellipse 58% 48% at 52% 88%, rgba(5, 150, 105, 0.07), transparent 66%);
+  }
+
+  .dark .ambient-mesh {
+    background-color: #09090b;
+    background-image:
+      radial-gradient(ellipse 65% 50% at 16% 12%, rgba(16, 185, 129, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 52% at 84% 28%, rgba(63, 63, 70, 0.24), transparent 64%),
+      radial-gradient(ellipse 56% 48% at 48% 90%, rgba(5, 150, 105, 0.09), transparent 66%);
+  }
+
+  .film-grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
   .glass-pill {
-    @apply bg-white/80 backdrop-blur-md border border-zinc-200/80 shadow-glass-pill dark:bg-zinc-900/80 dark:border-zinc-800/90 dark:shadow-glass-pill-dark;
+    @apply bg-white/70 backdrop-blur-xl border border-zinc-200/80 shadow-glass-pill dark:bg-zinc-900/60 dark:border-white/10 dark:shadow-glass-pill-dark;
   }
 
   .tactile-surface {
-    @apply bg-white border border-zinc-200 shadow-tactile-card dark:bg-[#121215] dark:border-zinc-800;
+    @apply bg-white/75 backdrop-blur-xl border border-zinc-200/80 shadow-tactile-card dark:bg-zinc-900/60 dark:border-white/10 dark:shadow-tactile-card-dark;
+  }
+
+  .text-display-hero {
+    font-size: clamp(2.5rem, 4.6vw + 1rem, 4.25rem);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+  }
+
+  .text-display-banner {
+    font-size: clamp(2rem, 3.6vw + 0.85rem, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .text-section-heading {
+    font-size: clamp(1.875rem, 2.8vw + 0.9rem, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .animate-marquee {
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+
+  .group\/marquee:hover .animate-marquee,
+  .group\/marquee:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  .skeleton-shimmer {
+    background-color: #e4ece9;
+    background-image: linear-gradient(
+      110deg,
+      rgba(228, 236, 233, 0) 25%,
+      rgba(255, 255, 255, 0.72) 48%,
+      rgba(16, 185, 129, 0.08) 54%,
+      rgba(228, 236, 233, 0) 75%
+    );
+    background-size: 220% 100%;
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+
+  .dark .skeleton-shimmer {
+    background-color: #18181b;
+    background-image: linear-gradient(
+      110deg,
+      rgba(24, 24, 27, 0) 25%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(16, 185, 129, 0.14) 54%,
+      rgba(24, 24, 27, 0) 75%
+    );
+    background-size: 220% 100%;
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
   }
 }
 
@@ -107,5 +212,10 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
   }
 }

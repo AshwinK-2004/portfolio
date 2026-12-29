@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { MagneticButton } from '@/components/ui/MagneticButton';
 import { Menu, X, ArrowUpRight, Check, Mail } from 'lucide-react';
 import { siteConfig } from '@/data/portfolioData';
 
@@ -21,7 +22,18 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedCta, setCopiedCta] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const avatarImgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    if (
+      avatarImgRef.current?.complete &&
+      avatarImgRef.current.naturalWidth > 0
+    ) {
+      setAvatarLoaded(true);
+    }
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -123,14 +135,29 @@ export function Navbar() {
             <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#047857] via-emerald-600 to-[#b45309] p-[1.5px] shadow-sm transition-transform duration-200 group-hover:scale-105">
               <span className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-zinc-950 font-mono text-xs font-bold tracking-tight text-white dark:bg-zinc-900">
                 {!avatarError ? (
-                  <Image
-                    src="/images/portrait.jpg"
-                    alt={`${siteConfig.name} avatar`}
-                    fill
-                    sizes="36px"
-                    className="object-cover object-top"
-                    onError={() => setAvatarError(true)}
-                  />
+                  <>
+                    {!avatarLoaded && (
+                      <span
+                        aria-hidden="true"
+                        className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 rounded-full motion-reduce:animate-none"
+                      />
+                    )}
+                    <Image
+                      ref={avatarImgRef}
+                      src="/images/portrait.jpg"
+                      alt={`${siteConfig.name} avatar`}
+                      fill
+                      sizes="36px"
+                      className={`object-cover object-top transition-opacity duration-300 ${
+                        avatarLoaded ? 'opacity-100' : 'opacity-0'
+                      }`}
+                      onLoad={() => setAvatarLoaded(true)}
+                      onError={() => {
+                        setAvatarError(true);
+                        setAvatarLoaded(true);
+                      }}
+                    />
+                  </>
                 ) : (
                   siteConfig.initials
                 )}
@@ -171,24 +198,29 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <ThemeToggle />
 
-          <button
-            type="button"
-            onClick={handleGetInTouch}
-            aria-live="polite"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:px-4 sm:text-sm"
-          >
-            {copiedCta ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-[#047857]" aria-hidden="true" />
-                <span>Email copied!</span>
-              </>
-            ) : (
-              <>
-                <span>Get in touch</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </>
-            )}
-          </button>
+          <MagneticButton>
+            <button
+              type="button"
+              onClick={handleGetInTouch}
+              aria-live="polite"
+              className="group/navcta inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-all active:scale-[0.97] hover:bg-[#047857] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950 dark:focus-visible:ring-offset-zinc-950 sm:px-4 sm:text-sm"
+            >
+              {copiedCta ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400 dark:text-[#047857]" aria-hidden="true" />
+                  <span>Email copied!</span>
+                </>
+              ) : (
+                <>
+                  <span>Get in touch</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover/navcta:-translate-y-0.5 group-hover/navcta:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </>
+              )}
+            </button>
+          </MagneticButton>
         </div>
       </nav>
 

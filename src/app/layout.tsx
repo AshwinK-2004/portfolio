@@ -7,11 +7,10 @@ import { siteConfig } from '@/data/portfolioData';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
-  'https://ashwin-ketheeswaran.vercel.app';
+  'https://portfolio.ashwin-dev.workers.dev';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
   display: 'swap',
   variable: '--font-sans',
 });
@@ -25,7 +24,6 @@ const caveat = Caveat({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
   variable: '--font-mono',
 });
@@ -34,7 +32,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: light)', color: '#f8faf9' },
     { media: '(prefers-color-scheme: dark)', color: '#09090b' },
   ],
 };
