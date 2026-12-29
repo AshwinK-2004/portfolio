@@ -8,25 +8,22 @@ import { Experience } from '@/components/sections/Experience';
 import { Contact } from '@/components/sections/Contact';
 import { Footer } from '@/components/sections/Footer';
 import { FloatingBottomDock } from '@/components/ui/FloatingBottomDock';
-import { HeroIntroProvider } from '@/components/ui/HeroIntroContext';
 
 export default function Home() {
   return (
-    <HeroIntroProvider>
-      <div className="relative flex min-h-screen flex-col">
-        <Navbar />
-        <main id="main-content" className="relative z-20 flex-1">
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Writing />
-          <Experience />
-          <Contact />
-        </main>
-        <Footer />
-        <FloatingBottomDock />
-      </div>
-    </HeroIntroProvider>
+    <div className="relative flex min-h-screen flex-col">
+      <Navbar />
+      <main id="main-content" className="relative z-20 flex-1">
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Writing />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingBottomDock />
+    </div>
   );
 }
