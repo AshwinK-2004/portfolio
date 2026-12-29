@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { siteConfig, socialLinks, keyMetrics } from '@/data/portfolioData';
 import { MagneticButton } from '@/components/ui/MagneticButton';
+import { TiltCard } from '@/components/ui/TiltCard';
 import {
   Github,
   Linkedin,
@@ -260,51 +261,50 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.06, ease: 'easeOut' }}
           className="mx-auto w-full max-w-[410px] lg:col-span-5 lg:ml-auto lg:mr-0"
         >
-          <div className="relative">
-            <div
-              ref={portraitCardRef}
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/75 p-3 shadow-tactile-card backdrop-blur-xl transition-shadow duration-300 hover:shadow-tactile-card-hover dark:border-white/10 dark:bg-zinc-900/65 dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark"
-            >
-              <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#dce4e9] dark:bg-[#0f172a]">
-                {!portraitError ? (
-                  <>
-                    {!portraitLoaded && (
+          <div ref={portraitCardRef} className="relative">
+            <TiltCard className="relative z-10 rounded-3xl">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/75 p-3 shadow-tactile-card backdrop-blur-xl transition-shadow duration-300 hover:shadow-tactile-card-hover dark:border-white/10 dark:bg-zinc-900/65 dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark">
+                <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#dce4e9] dark:bg-[#0f172a]">
+                  {!portraitError ? (
+                    <>
+                      {!portraitLoaded && (
+                        <div
+                          aria-hidden="true"
+                          className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 motion-reduce:animate-none"
+                        />
+                      )}
+                      <motion.div
+                        style={prefersReducedMotion ? undefined : { y: portraitParallaxY }}
+                        className="absolute -inset-y-4 inset-x-0 will-change-transform"
+                      >
+                        <Image
+                          ref={portraitImgRef}
+                          src={siteConfig.portraitUrl}
+                          alt={`${siteConfig.name} portrait`}
+                          fill
+                          priority
+                          sizes="(max-width: 1024px) 410px, 390px"
+                          className={`object-cover object-[center_18%] transition-opacity duration-300 ${
+                            portraitLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
+                          onLoad={() => setPortraitLoaded(true)}
+                          onError={() => {
+                            setPortraitError(true);
+                            setPortraitLoaded(true);
+                          }}
+                        />
+                      </motion.div>
                       <div
                         aria-hidden="true"
-                        className="skeleton-shimmer pointer-events-none absolute inset-0 z-10 motion-reduce:animate-none"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-zinc-950/30 via-transparent to-transparent"
                       />
-                    )}
-                    <motion.div
-                      style={prefersReducedMotion ? undefined : { y: portraitParallaxY }}
-                      className="absolute -inset-y-4 inset-x-0 will-change-transform"
-                    >
-                      <Image
-                        ref={portraitImgRef}
-                        src={siteConfig.portraitUrl}
-                        alt={`${siteConfig.name} portrait`}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 410px, 390px"
-                        className={`object-cover object-[center_18%] transition-opacity duration-300 ${
-                          portraitLoaded ? 'opacity-100' : 'opacity-0'
-                        }`}
-                        onLoad={() => setPortraitLoaded(true)}
-                        onError={() => {
-                          setPortraitError(true);
-                          setPortraitLoaded(true);
-                        }}
-                      />
-                    </motion.div>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-zinc-950/30 via-transparent to-transparent"
-                    />
-                  </>
-                ) : (
-                  <HeroPortraitFallback />
-                )}
+                    </>
+                  ) : (
+                    <HeroPortraitFallback />
+                  )}
+                </div>
               </div>
-            </div>
+            </TiltCard>
 
             {/* Bottom-right corner status CTA pill */}
             <a
