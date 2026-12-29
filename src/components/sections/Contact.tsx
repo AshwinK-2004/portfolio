@@ -228,17 +228,19 @@ export function Contact() {
 
       {/* Connect Header */}
       <div className="max-w-2xl">
-        <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-          Start a conversation
-        </p>
-        <TextReveal className="mt-1">
-          <h2
-            id="contact-heading"
-            className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
-          >
-            Connect
-          </h2>
-        </TextReveal>
+        <div className="group/heading w-fit">
+          <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+            Start a conversation
+          </p>
+          <TextReveal className="mt-1">
+            <h2
+              id="contact-heading"
+              className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+            >
+              Connect
+            </h2>
+          </TextReveal>
+        </div>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
           Interested in software engineering internships, AI projects, or technical collaborations in {siteConfig.location}? Copy my email directly or send a message below.
         </p>
@@ -483,27 +485,50 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={formState === 'submitting'}
-                  className="btn-primary w-full px-5 py-3.5 text-sm disabled:opacity-60"
+                  className={`btn-primary group/send relative w-full overflow-hidden px-5 py-3.5 text-sm disabled:opacity-60 ${
+                    formState !== 'submitted' ? 'btn-send-liquid' : ''
+                  }`}
                 >
-                  {formState === 'submitting' ? (
-                    <>
-                      <Loader2
-                        className="h-4 w-4 animate-spin"
-                        aria-hidden="true"
-                      />
-                      <span>Sending message...</span>
-                    </>
-                  ) : formState === 'submitted' ? (
-                    <>
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      <span>Message sent</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Send message</span>
-                    </>
+                  {formState !== 'submitting' && formState !== 'submitted' && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex h-[165%] translate-y-full flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/send:translate-y-0 motion-reduce:transition-none"
+                    >
+                      <svg
+                        viewBox="0 0 280 20"
+                        preserveAspectRatio="none"
+                        className="-ml-[15%] block h-5 w-[130%] shrink-0 fill-[#10b981] transition-transform duration-700 ease-out group-hover/send:translate-x-[6%]"
+                      >
+                        <path d="M0,12 C45,2 95,20 140,10 C185,0 235,18 280,8 L280,20 L0,20 Z" />
+                      </svg>
+                      <span className="-mt-px block flex-1 bg-gradient-to-b from-[#10b981] via-[#059669] to-[#047857]" />
+                    </span>
                   )}
+
+                  <span className="relative z-10 inline-flex items-center justify-center gap-1.5">
+                    {formState === 'submitting' ? (
+                      <>
+                        <Loader2
+                          className="h-4 w-4 animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Sending message...</span>
+                      </>
+                    ) : formState === 'submitted' ? (
+                      <>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>Message sent</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send
+                          className="h-4 w-4 transition-transform duration-300 group-hover/send:-translate-y-0.5 group-hover/send:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                        <span>Send message</span>
+                      </>
+                    )}
+                  </span>
                 </button>
               </MagneticButton>
             </form>

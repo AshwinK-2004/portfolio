@@ -118,17 +118,19 @@ export function Writing() {
       className="mx-auto max-w-6xl scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-32"
     >
       <div className="max-w-2xl">
-        <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-          Notes from building
-        </p>
-        <TextReveal className="mt-1">
-          <h2
-            id="writing-heading"
-            className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
-          >
-            Technical Notes
-          </h2>
-        </TextReveal>
+        <div className="group/heading w-fit">
+          <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+            Notes from building
+          </p>
+          <TextReveal className="mt-1">
+            <h2
+              id="writing-heading"
+              className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+            >
+              Technical Notes
+            </h2>
+          </TextReveal>
+        </div>
         <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
           Short notes on backend locking, ESP32 serial firmware, and ML data prep.
         </p>

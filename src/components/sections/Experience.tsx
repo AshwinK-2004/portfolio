@@ -40,17 +40,19 @@ export function Experience() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Sticky Left Anchor */}
           <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-            <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-              My academic journey
-            </p>
-            <TextReveal className="mt-1">
-              <h2
-                id="education-heading"
-                className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
-              >
-                Education
-              </h2>
-            </TextReveal>
+            <div className="group/heading w-fit">
+              <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+                My academic journey
+              </p>
+              <TextReveal className="mt-1">
+                <h2
+                  id="education-heading"
+                  className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+                >
+                  Education
+                </h2>
+              </TextReveal>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               Structured coursework in algorithms, databases, and machine learning paired with applied engineering projects.
             </p>
@@ -234,17 +236,19 @@ export function Experience() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Sticky Left Anchor */}
           <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
-            <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-              Engineering focus &amp; independent building
-            </p>
-            <TextReveal className="mt-1">
-              <h2
-                id="experience-heading"
-                className="text-section-heading font-extrabold text-zinc-950 dark:text-zinc-50"
-              >
-                Experience
-              </h2>
-            </TextReveal>
+            <div className="group/heading w-fit">
+              <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+                Engineering focus &amp; independent building
+              </p>
+              <TextReveal className="mt-1">
+                <h2
+                  id="experience-heading"
+                  className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+                >
+                  Experience
+                </h2>
+              </TextReveal>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               Hands-on software engineering across backend transactions, machine learning pipelines, and embedded hardware.
             </p>

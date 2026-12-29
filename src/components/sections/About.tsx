@@ -65,17 +65,19 @@ export function About() {
       {/* Asymmetric Sticky Split: Statement Anchor (Left) + Capability Pillars (Right) */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <p className="font-handwriting text-3xl font-bold text-[#047857] dark:text-emerald-400 sm:text-4xl">
-            What drives me
-          </p>
-          <TextReveal className="mt-2">
-            <h2
-              id="about-heading"
-              className="text-display-banner font-extrabold text-zinc-950 dark:text-zinc-50"
-            >
-              {siteConfig.headlineBanner}
-            </h2>
-          </TextReveal>
+          <div className="group/heading">
+            <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+              What drives me
+            </p>
+            <TextReveal className="mt-2">
+              <h2
+                id="about-heading"
+                className="text-display-banner inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.02em] dark:text-zinc-50"
+              >
+                {siteConfig.headlineBanner}
+              </h2>
+            </TextReveal>
+          </div>
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
             {siteConfig.bio}
           </p>
