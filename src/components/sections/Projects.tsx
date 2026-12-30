@@ -177,14 +177,14 @@ export function Projects() {
 
       {/* Editorial Section Header + Filter Pills */}
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div className="group/heading w-fit">
-          <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+        <div className="group/heading pointer-events-none w-fit">
+          <p className="pointer-events-auto w-fit font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
             Selected engineering &amp; AI builds
           </p>
           <TextReveal className="mt-1">
             <h2
               id="projects-heading"
-              className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+              className="text-section-heading pointer-events-auto inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
             >
               Projects
             </h2>

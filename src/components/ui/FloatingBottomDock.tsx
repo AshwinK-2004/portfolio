@@ -7,8 +7,33 @@ import { X, Check, ArrowUpRight } from 'lucide-react';
 
 export function FloatingBottomDock() {
   const [dismissed, setDismissed] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const heroEl = document.getElementById('hero');
+    if (heroEl) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) {
+            setPastHero(!entry.isIntersecting);
+          }
+        },
+        { threshold: 0.15 }
+      );
+      heroObserver.observe(heroEl);
+      return () => heroObserver.disconnect();
+    }
+
+    const handleScroll = () => {
+      setPastHero(window.scrollY > 360);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const footerEl = document.getElementById('site-footer');
@@ -40,7 +65,7 @@ export function FloatingBottomDock() {
     contactEl?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const isVisible = !dismissed && !footerVisible;
+  const isVisible = pastHero && !dismissed && !footerVisible;
 
   return (
     <>
@@ -84,8 +109,11 @@ export function FloatingBottomDock() {
               </span>
 
               {/* Dock Message */}
-              <p className="truncate text-xs font-medium text-zinc-800 dark:text-zinc-200 sm:text-sm">
+              <p className="hidden truncate text-sm font-medium text-zinc-800 dark:text-zinc-200 sm:block">
                 {siteConfig.dockMessage}
+              </p>
+              <p className="text-xs font-medium text-zinc-800 dark:text-zinc-200 sm:hidden">
+                Let&apos;s talk
               </p>
 
               {/* Primary CTA (scrolls to #contact & copies email) + Dismiss */}

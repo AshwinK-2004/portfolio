@@ -167,7 +167,7 @@ export function Contact() {
         </p>
 
         {/* Giant Display Wordmark in Deep Emerald with Overlapping Floating Pill Action Buttons */}
-        <div className="relative z-10 mt-2 flex w-full items-center justify-center">
+        <div className="relative z-10 mt-2 flex w-full flex-col items-center justify-center sm:flex-row">
           <span
             aria-hidden="true"
             className="select-none text-[22vw] font-extrabold leading-[0.84] tracking-[-0.06em] text-[#047857] transition-[letter-spacing,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/banner:scale-[1.015] group-hover/banner:tracking-[-0.02em] dark:text-emerald-500 sm:text-[18vw] lg:text-[13.5rem]"
@@ -176,7 +176,7 @@ export function Contact() {
           </span>
 
           {/* Overlapping Floating Glass Pill Action Buttons */}
-          <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-2.5 px-2 sm:gap-3">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 px-2 sm:absolute sm:inset-0 sm:mt-0 sm:gap-3">
             <a
               href={siteConfig.githubUrl}
               target="_blank"
@@ -228,14 +228,14 @@ export function Contact() {
 
       {/* Connect Header */}
       <div className="max-w-2xl">
-        <div className="group/heading w-fit">
-          <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+        <div className="group/heading pointer-events-none w-fit">
+          <p className="pointer-events-auto w-fit font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
             Start a conversation
           </p>
           <TextReveal className="mt-1">
             <h2
               id="contact-heading"
-              className="text-section-heading inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
+              className="text-section-heading pointer-events-auto inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.015em] dark:text-zinc-50"
             >
               Connect
             </h2>

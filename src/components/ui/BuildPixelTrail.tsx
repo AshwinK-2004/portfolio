@@ -88,9 +88,13 @@ export function BuildPixelTrail() {
     let isDark = document.documentElement.classList.contains('dark');
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = motionQuery.matches;
+    const coarseQuery = window.matchMedia('(pointer: coarse)');
+    let isCoarse = coarseQuery.matches;
+    let isVisible = true;
 
     const activeCells = new Map<string, PixelCell>();
     let rafId: number | null = null;
+    let ambientTimer: number | null = null;
     let lastCell: { col: number; row: number } | null = null;
 
     const drawGrid = () => {
@@ -177,7 +181,8 @@ export function BuildPixelTrail() {
       col: number,
       row: number,
       isNeighbor: boolean,
-      now: number
+      now: number,
+      options?: { duration?: number; maxAlpha?: number }
     ) => {
       if (
         col < 0 ||
@@ -192,10 +197,10 @@ export function BuildPixelTrail() {
       const shadeIndex = isNeighbor
         ? Math.floor(Math.random() * Math.max(2, paletteLength - 2))
         : Math.floor(Math.random() * paletteLength);
-      const duration = isNeighbor
-        ? 740 + Math.random() * 60
-        : 840 + Math.random() * 60;
-      const maxAlpha = isNeighbor ? 0.38 : 0.68;
+      const duration =
+        options?.duration ??
+        (isNeighbor ? 740 + Math.random() * 60 : 840 + Math.random() * 60);
+      const maxAlpha = options?.maxAlpha ?? (isNeighbor ? 0.38 : 0.68);
 
       activeCells.set(`${col},${row}`, {
         col,
@@ -205,6 +210,89 @@ export function BuildPixelTrail() {
         shadeIndex,
         maxAlpha,
       });
+    };
+
+    const clearAmbientTimer = () => {
+      if (ambientTimer !== null) {
+        window.clearTimeout(ambientTimer);
+        ambientTimer = null;
+      }
+    };
+
+    const scheduleAmbientRipple = () => {
+      clearAmbientTimer();
+      if (!isCoarse || reducedMotion || !isVisible || document.hidden) return;
+
+      const delay = 900 + Math.random() * 300;
+      ambientTimer = window.setTimeout(() => {
+        ambientTimer = null;
+        if (!isCoarse || reducedMotion || !isVisible || document.hidden) return;
+
+        const cols = Math.floor(width / CELL_SIZE);
+        const rows = Math.floor(height / CELL_SIZE);
+        if (cols > 0 && rows > 0) {
+          const count = Math.random() < 0.5 ? 1 : 2;
+          const now = performance.now();
+
+          for (let i = 0; i < count; i++) {
+            const col = Math.floor(Math.random() * cols);
+            const row = Math.floor(Math.random() * rows);
+            spawnCell(col, row, false, now, {
+              maxAlpha: 0.28 + Math.random() * 0.1,
+              duration: 1050 + Math.random() * 250,
+            });
+          }
+
+          ensureRunning();
+        }
+
+        scheduleAmbientRipple();
+      }, delay);
+    };
+
+    const syncAmbientRipple = () => {
+      if (isCoarse && !reducedMotion && isVisible && !document.hidden) {
+        if (ambientTimer === null) {
+          scheduleAmbientRipple();
+        }
+      } else {
+        clearAmbientTimer();
+      }
+    };
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (reducedMotion || (e.pointerType !== 'touch' && !isCoarse)) return;
+
+      const rect = parent.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return;
+
+      const col = Math.floor(x / CELL_SIZE);
+      const row = Math.floor(y / CELL_SIZE);
+      const now = performance.now();
+
+      spawnCell(col, row, false, now, {
+        maxAlpha: 0.62,
+        duration: 820,
+      });
+
+      const neighborPool = [...NEIGHBOR_OFFSETS];
+      for (let i = neighborPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [neighborPool[i], neighborPool[j]] = [neighborPool[j], neighborPool[i]];
+      }
+
+      const neighborCount = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < neighborCount; i++) {
+        const [ox, oy] = neighborPool[i];
+        spawnCell(col + ox, row + oy, true, now, {
+          maxAlpha: 0.4,
+          duration: 740 + Math.random() * 100,
+        });
+      }
+
+      ensureRunning();
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -270,6 +358,7 @@ export function BuildPixelTrail() {
     const handleMotionChange = (e: MediaQueryListEvent) => {
       reducedMotion = e.matches;
       if (reducedMotion) {
+        clearAmbientTimer();
         activeCells.clear();
         lastCell = null;
         if (rafId !== null) {
@@ -277,11 +366,34 @@ export function BuildPixelTrail() {
           rafId = null;
         }
         renderFrame(performance.now());
+      } else {
+        syncAmbientRipple();
       }
+    };
+
+    const handleCoarseChange = (e: MediaQueryListEvent) => {
+      isCoarse = e.matches;
+      syncAmbientRipple();
+    };
+
+    const handleVisibilityChange = () => {
+      syncAmbientRipple();
     };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(parent);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          isVisible = entry.isIntersecting;
+          syncAmbientRipple();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(parent);
 
     const themeObserver = new MutationObserver(() => {
       const nextIsDark = document.documentElement.classList.contains('dark');
@@ -297,18 +409,27 @@ export function BuildPixelTrail() {
       attributeFilter: ['class'],
     });
 
+    parent.addEventListener('pointerdown', handlePointerDown, { passive: true });
     parent.addEventListener('pointermove', handlePointerMove, { passive: true });
     parent.addEventListener('pointerleave', handlePointerLeave, { passive: true });
     motionQuery.addEventListener('change', handleMotionChange);
+    coarseQuery.addEventListener('change', handleCoarseChange);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     resize();
+    syncAmbientRipple();
 
     return () => {
+      clearAmbientTimer();
       resizeObserver.disconnect();
+      intersectionObserver.disconnect();
       themeObserver.disconnect();
+      parent.removeEventListener('pointerdown', handlePointerDown);
       parent.removeEventListener('pointermove', handlePointerMove);
       parent.removeEventListener('pointerleave', handlePointerLeave);
       motionQuery.removeEventListener('change', handleMotionChange);
+      coarseQuery.removeEventListener('change', handleCoarseChange);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }

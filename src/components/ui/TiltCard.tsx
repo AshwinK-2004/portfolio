@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   motion,
   useMotionValue,
@@ -26,7 +26,21 @@ export function TiltCard({
   perspective = 1000,
 }: TiltCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const touchResetTimerRef = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  const clearTouchResetTimer = () => {
+    if (touchResetTimerRef.current !== null) {
+      window.clearTimeout(touchResetTimerRef.current);
+      touchResetTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      clearTouchResetTimer();
+    };
+  }, []);
 
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
@@ -77,6 +91,71 @@ export function TiltCard({
     return true;
   };
 
+  const isTouchPress = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion) return false;
+    if (e.pointerType === 'touch') return true;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: coarse)').matches &&
+      e.pointerType !== 'mouse' &&
+      e.pointerType !== 'pen'
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const resetTilt = () => {
+    clearTouchResetTimer();
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+    rawGlareOpacity.set(0);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isTouchPress(e) || !containerRef.current) {
+      return;
+    }
+
+    const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+    const touchMaxTilt = Math.min(maxTilt, 2.75);
+
+    let tiltX = clamp(
+      (0.5 - ny) * 2 * touchMaxTilt,
+      -touchMaxTilt,
+      touchMaxTilt
+    );
+    const tiltY = clamp(
+      (nx - 0.5) * 2 * touchMaxTilt,
+      -touchMaxTilt,
+      touchMaxTilt
+    );
+
+    if (Math.hypot(tiltX, tiltY) < 1.2) {
+      tiltX = -2.2;
+    }
+
+    rawRotateX.set(tiltX);
+    rawRotateY.set(tiltY);
+    rawGlareX.set(nx * 100);
+    rawGlareY.set(ny * 100);
+    rawGlareOpacity.set(0.75);
+
+    clearTouchResetTimer();
+    touchResetTimerRef.current = window.setTimeout(resetTilt, 420);
+  };
+
+  const handlePointerRelease = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isTouchPress(e)) {
+      return;
+    }
+    resetTilt();
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isInteractivePointer(e) || !containerRef.current) {
       return;
@@ -96,9 +175,7 @@ export function TiltCard({
   };
 
   const handlePointerLeave = () => {
-    rawRotateX.set(0);
-    rawRotateY.set(0);
-    rawGlareOpacity.set(0);
+    resetTilt();
   };
 
   if (prefersReducedMotion) {
@@ -109,6 +186,9 @@ export function TiltCard({
     <div
       ref={containerRef}
       style={{ perspective: `${perspective}px` }}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerRelease}
+      onPointerCancel={handlePointerRelease}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={className}

@@ -65,14 +65,14 @@ export function About() {
       {/* Asymmetric Sticky Split: Statement Anchor (Left) + Capability Pillars (Right) */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <div className="group/heading">
-            <p className="font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
+          <div className="group/heading pointer-events-none w-fit">
+            <p className="pointer-events-auto w-fit font-handwriting text-3xl font-bold text-[#047857] transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:-translate-y-0.5 group-hover/heading:tracking-[0.02em] dark:text-emerald-400 sm:text-4xl">
               What drives me
             </p>
             <TextReveal className="mt-2">
               <h2
                 id="about-heading"
-                className="text-display-banner inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.02em] dark:text-zinc-50"
+                className="text-display-banner pointer-events-auto inline-block font-extrabold text-zinc-950 transition-[letter-spacing,transform] duration-300 ease-out group-hover/heading:translate-x-0.5 group-hover/heading:tracking-[-0.02em] dark:text-zinc-50"
               >
                 {siteConfig.headlineBanner}
               </h2>
@@ -165,7 +165,7 @@ export function About() {
       {/* Full-Width Deep Emerald (#047857) Showcase Block */}
       <div
         ref={showcaseRef}
-        className="relative mt-12 overflow-hidden rounded-2xl bg-[#047857] p-6 text-white shadow-tactile-card transition-shadow duration-300 hover:shadow-tactile-card-hover dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark sm:p-10 lg:mt-16 lg:p-12"
+        className="relative mt-12 overflow-hidden rounded-2xl bg-[#065f46] p-6 text-white shadow-tactile-card transition-shadow duration-300 hover:shadow-tactile-card-hover dark:bg-[#047857] dark:shadow-tactile-card-dark dark:hover:shadow-tactile-card-hover-dark sm:p-10 lg:mt-16 lg:p-12"
       >
         {/* Subtle geometric surface accent inside color-block */}
         <motion.div
@@ -177,7 +177,7 @@ export function About() {
         <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           {/* Left copy + handle pill */}
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-2 rounded-full bg-black/20 px-3.5 py-1 font-mono text-xs font-medium text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#fbbf24]" />
               {showcaseHighlight.badge}
             </span>
@@ -207,7 +207,7 @@ export function About() {
                 href={showcaseHighlight.handleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/handle inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#047857] shadow-sm transition-all hover:-translate-y-0.5 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:text-sm"
+                className="group/handle inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#065f46] shadow-sm transition-all hover:-translate-y-0.5 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#065f46] dark:text-[#047857] dark:focus-visible:ring-offset-[#047857] sm:text-sm"
               >
                 <span>{showcaseHighlight.handle}</span>
                 <ArrowUpRight
@@ -222,7 +222,7 @@ export function About() {
                     <span className="font-mono text-sm font-bold text-white">
                       {stat.value}
                     </span>
-                    <span className="text-xs text-emerald-100/90">
+                    <span className="text-xs text-emerald-50">
                       {stat.label}
                     </span>
                   </div>
@@ -237,7 +237,7 @@ export function About() {
               type="button"
               onClick={() => setReelOpen(true)}
               aria-label="Open interactive engineering architecture overview"
-              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#047857] sm:p-6"
+              className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-zinc-950/25 p-5 text-left backdrop-blur-md transition-all hover:border-white/45 hover:bg-zinc-950/35 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#065f46] dark:focus-visible:ring-offset-[#047857] sm:p-6"
             >
               {/* Stylized Window Bar */}
               <div className="flex items-center justify-between border-b border-white/15 pb-3">
@@ -246,7 +246,7 @@ export function About() {
                   <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
                   <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]" />
                 </div>
-                <span className="font-mono text-xs text-emerald-100/90">
+                <span className="font-mono text-xs text-emerald-50">
                   {showcaseHighlight.duration}
                 </span>
               </div>
@@ -269,7 +269,7 @@ export function About() {
                 <span className="mt-4 text-sm font-semibold text-white">
                   Inspect System Highlights
                 </span>
-                <span className="mt-0.5 text-xs text-emerald-100/85">
+                <span className="mt-0.5 text-xs text-emerald-50">
                   Interactive overview of Backend, ML &amp; ESP32 builds
                 </span>
               </div>
